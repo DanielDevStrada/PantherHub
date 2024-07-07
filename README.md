@@ -1,5 +1,5 @@
 # MyDjangoProject
-# test change for PRs
+
 A brief description of what this project does and its purpose.
 
 ## Table of Contents
