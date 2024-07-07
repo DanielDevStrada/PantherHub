@@ -3,6 +3,8 @@ trigger:
     include:
       - main  # Adjust as per your branch setup
 
+pool:
+  vmImage: 'PC1'
 
 variables:
   SONAR_TOKEN: $(SONAR_TOKEN)
