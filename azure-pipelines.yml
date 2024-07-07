@@ -1,0 +1,46 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  SONAR_TOKEN: $(SONAR_TOKEN)
+
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.x'
+    addToPath: true
+
+- script: |
+    curl -sSL https://install.python-poetry.org | python3 -
+    echo "export PATH=$HOME/.local/bin:$PATH" >> ~/.bashrc
+    source ~/.bashrc
+  displayName: 'Install Poetry'
+
+- script: |
+    python -m venv venv
+    source venv/bin/activate
+    poetry install
+  displayName: 'Install dependencies'
+
+- task: SonarCloudPrepare@1
+  inputs:
+    SonarCloud: 'Your SonarCloud Service Connection'
+    organization: 'your_organization'
+    scannerMode: 'CLI'
+    configMode: 'manual'
+    cliProjectKey: 'your_project_key'
+    cliProjectName: 'your_project_name'
+    cliSources: '.'
+
+- script: |
+    source venv/bin/activate
+    poetry run flake8
+  displayName: 'Run flake8'
+
+- task: SonarCloudAnalyze@1
+- task: SonarCloudPublish@1
+  inputs:
+    pollingTimeoutSec: '300'
