@@ -20,6 +20,7 @@ steps:
     inputs:
       versionSpec: '3.x'
       addToPath: true
+      architecture: 'x64'
       disableDownloadFromRegistry: true
 
   - script: |
@@ -36,7 +37,7 @@ steps:
 
   - task: SonarCloudPrepare@1
     inputs:
-      SonarCloud: 'SONARCLOUD'  # Update to match the name of your SonarCloud service connection
+      SonarCloud: 'SonarCloud'  # Update to match the name of your SonarCloud service connection
       organization: 'uwm-capstone'  # Replace with your SonarCloud organization key
       scannerMode: 'CLI'
       configMode: 'manual'
