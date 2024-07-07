@@ -6,10 +6,11 @@ trigger:
 pool:
   name: Default
   demands:
+    - java
     - Agent.Version -gtVersion 3.241.0
 
 variables:
-  sonarToken: $(SONAR_TOKEN)
+  SONAR_TOKEN: $(SONAR_TOKEN)
 
 steps:
   - checkout: self
@@ -20,14 +21,13 @@ steps:
       versionSpec: '3.x'
       addToPath: true
       architecture: 'x64'
-      disableDownloadFromRegistry: true
+      disableDownloadFromRegistry: false  # Allow download if not found locally
 
   - script: |
       curl -sSL https://install.python-poetry.org | python3 -
       echo "export PATH=$HOME/.local/bin:$PATH" >> ~/.bashrc
       source ~/.bashrc
     displayName: 'Install Poetry'
-
 
   - script: |
       python -m venv venv
@@ -42,7 +42,7 @@ steps:
 
   - task: SonarCloudPrepare@1
     inputs:
-      SonarCloud: 'SonarCloud' 
+      SonarCloud: 'SonarCloud'  # Update to match the name of your SonarCloud service connection
       organization: 'uwm-capstone'  # Replace with your SonarCloud organization key
       scannerMode: 'CLI'
       configMode: 'manual'
@@ -50,7 +50,9 @@ steps:
       cliProjectName: 'PantherHub'  # Replace with your SonarCloud project name
       cliSources: '.'  # Specify the source directory for SonarCloud analysis
       extraProperties: |
-        sonar.login=$(sonarToken)
+        sonar.login=$(SONAR_TOKEN)
+        sonar.python.coverage.reportPaths=coverage.xml
+        sonar.python.xunit.reportPath=report.xml
     displayName: 'Prepare Analysis Configuration'
     condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))  # Condition to run only on non-PR builds
 
@@ -64,6 +66,6 @@ steps:
 
   - task: SonarCloudPublish@1
     displayName: 'Publish Quality Gate Result'
-    condition: succeededOrFailed()  
+    condition: succeededOrFailed()  # Condition to always run this task after SonarCloudAnalyze
     inputs:
       pollingTimeoutSec: '300'
