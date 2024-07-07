@@ -9,13 +9,15 @@ pool:
     - java
     - Agent.Version -gtVersion 3.241.0
 
+variable: 
+  SONAR_TOKEN: $(SONAR_TOKEN)
 steps:
   - checkout: self
     fetchDepth: 0  # Set fetch depth to 0 to fetch the entire history for accurate analysis
 
   - task: UsePythonVersion@0
     inputs:
-      versionSpec: '3.12.4'
+      versionSpec: '3.x'
       addToPath: true
       disableDownloadFromRegistry: true  
   - script: |
