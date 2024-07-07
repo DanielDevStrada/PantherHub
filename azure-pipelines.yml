@@ -9,9 +9,6 @@ pool:
     - java
     - Agent.Version -gtVersion 3.241.0
 
-variables:
-  SONAR_TOKEN: $(SONAR_TOKEN)
-
 steps:
   - checkout: self
     fetchDepth: 0  # Set fetch depth to 0 to fetch the entire history for accurate analysis
