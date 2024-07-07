@@ -4,7 +4,7 @@ trigger:
       - main  # Adjust as per your branch setup
 
 pool:
-  vmImage: 'PC1'
+  name: Default
 
 variables:
   SONAR_TOKEN: $(SONAR_TOKEN)
