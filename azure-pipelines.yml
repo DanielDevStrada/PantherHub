@@ -21,7 +21,7 @@ steps:
       versionSpec: '3.12'
       addToPath: true
       architecture: 'x64'
-      disableDownloadFromRegistry: true
+
 
   - script: |
       curl -sSL https://install.python-poetry.org | python3 -
