@@ -7,7 +7,7 @@ pool:
   name: PC1
   demands:
     - java
-    - Agent.Version -gtVersion 2.182.1
+    - Agent.Version -gtVersion 3.241.0 
 
 variables:
   SONAR_TOKEN: $(SONAR_TOKEN)
