@@ -3,8 +3,11 @@ trigger:
     include:
       - main  # Adjust as per your branch setup
 
-pool: 
+pool:
   name: PC1
+  demands:
+    - java
+    - Agent.Version -gtVersion 2.182.1
 
 variables:
   SONAR_TOKEN: $(SONAR_TOKEN)
