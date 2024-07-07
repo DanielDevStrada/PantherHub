@@ -20,9 +20,7 @@ steps:
     inputs:
       versionSpec: '3.12.4'
       addToPath: true
-      architecture: 'x64'
-      disableDownloadFromRegistry: true  # Allow download if not found locally
-
+      disableDownloadFromRegistry: true  
   - script: |
       curl -sSL https://install.python-poetry.org | python3 -
       echo "export PATH=$HOME/.local/bin:$PATH" >> ~/.bashrc
