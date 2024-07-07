@@ -3,8 +3,8 @@ trigger:
     include:
       - main  # Adjust as per your branch setup
 
-pool:
-  name: Default
+pool: Default
+  name: PC1
 
 variables:
   SONAR_TOKEN: $(SONAR_TOKEN)
