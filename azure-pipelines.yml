@@ -7,7 +7,7 @@ pool:
   name: Default
   demands:
     - java
-    - Agent.Version -gtVersion 3.241.0 
+    - Agent.Version -gtVersion 3.241.0
 
 variables:
   SONAR_TOKEN: $(SONAR_TOKEN)
@@ -16,7 +16,7 @@ steps:
   - checkout: self
     fetchDepth: 0  # Set fetch depth to 0 to fetch the entire history for accurate analysis
 
- - task: UsePythonVersion@0
+  - task: UsePythonVersion@0
     inputs:
       versionSpec: '3.12'
       addToPath: true
@@ -28,6 +28,7 @@ steps:
       echo "export PATH=$HOME/.local/bin:$PATH" >> ~/.bashrc
       source ~/.bashrc
     displayName: 'Install Poetry'
+
 
   - script: |
       python -m venv venv
