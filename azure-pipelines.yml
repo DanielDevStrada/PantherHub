@@ -21,7 +21,7 @@ steps:
       versionSpec: '3.x'
       addToPath: true
       architecture: 'x64'
-      disableDownloadFromRegistry: false  # Allow download if not found locally
+      disableDownloadFromRegistry: true  # Allow download if not found locally
 
   - script: |
       curl -sSL https://install.python-poetry.org | python3 -
