@@ -10,7 +10,7 @@ pool:
     - Agent.Version -gtVersion 3.241.0
 
 variables:
-  SONAR_TOKEN: $(SONAR_TOKEN)
+  sonarToken: $(SONAR_TOKEN)
 
 steps:
   - checkout: self
@@ -51,7 +51,7 @@ steps:
       cliProjectName: 'PantherHub'  # Replace with your SonarCloud project name
       cliSources: '.'  # Specify the source directory for SonarCloud analysis
       extraProperties: |
-        sonar.login=$(SONAR_TOKEN)
+        sonar.login=sonarToken
     displayName: 'Prepare Analysis Configuration'
     condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))  # Condition to run only on non-PR builds
 
