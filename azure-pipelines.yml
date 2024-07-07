@@ -4,7 +4,7 @@ trigger:
       - main  # Adjust as per your branch setup
 
 pool:
-  name: PC1
+  name: Default
   demands:
     - java
     - Agent.Version -gtVersion 3.241.0 
