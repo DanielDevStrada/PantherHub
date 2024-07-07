@@ -51,7 +51,7 @@ steps:
       cliProjectName: 'PantherHub'  # Replace with your SonarCloud project name
       cliSources: '.'  # Specify the source directory for SonarCloud analysis
       extraProperties: |
-        sonar.login=sonarToken
+        sonar.login=$(sonarToken)
     displayName: 'Prepare Analysis Configuration'
     condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))  # Condition to run only on non-PR builds
 
