@@ -2,7 +2,7 @@
 
 [[package]]
 name = "asgiref"
-version = "3.8.1"
+version = "3.12"
 description = "ASGI specs, helper code, and adapters"
 optional = false
 python-versions = ">=3.8"
