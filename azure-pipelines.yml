@@ -4,7 +4,7 @@ trigger:
       - main  # Adjust as per your branch setup
 
 pool:
-  vmImage: 'ubuntu-latest'
+  vmImage: 'PC1'
 
 variables:
   SONAR_TOKEN: $(SONAR_TOKEN)
