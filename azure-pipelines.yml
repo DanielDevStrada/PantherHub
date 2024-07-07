@@ -18,7 +18,7 @@ steps:
 
   - task: UsePythonVersion@0
     inputs:
-      versionSpec: '3.12'
+      versionSpec: '3.x'
       addToPath: true
       disableDownloadFromRegistry: true
 
