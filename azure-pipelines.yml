@@ -20,7 +20,6 @@ steps:
     inputs:
       versionSpec: '3.12'
       addToPath: true
-      architecture: 'x64'
       disableDownloadFromRegistry: true
 
   - script: |
