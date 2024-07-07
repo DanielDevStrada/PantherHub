@@ -10,7 +10,7 @@ pool:
     - Agent.Version -gtVersion 3.241.0 
 
 variables:
-  SONAR_TOKEN: $(SONAR_TOKEN)
+  SONAR_TOKEN: ${env:SONAR_TOKEN}
 
 steps:
   - checkout: self
