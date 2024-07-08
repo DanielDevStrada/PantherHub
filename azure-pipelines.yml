@@ -21,6 +21,8 @@ steps:
     inputs:
       versionSpec: 'global'  # Use 'global' to refer to the globally installed Python
       addToPath: true
+      disableDownloadFromRegistry: false
+      
 
   - script: |
       curl -sSL https://install.python-poetry.org | python3 -
