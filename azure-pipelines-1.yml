@@ -4,10 +4,11 @@
 # https://docs.microsoft.com/azure/devops/pipelines/languages/python
 
 trigger:
-- main
+  - main
 
 pool:
-  vmImage: Default
+  name: Default
+
 strategy:
   matrix:
     Python35:
@@ -18,41 +19,68 @@ strategy:
       PYTHON_VERSION: '3.12.4'
   maxParallel: 3
 
+variables:
+  SONAR_TOKEN: 0d6e629a4f62a52b2a70b234e756c2c26ccca208
+
 steps:
-- task: UsePythonVersion@0
-  inputs:
-    versionSpec: '$(PYTHON_VERSION)'
-    architecture: 'x64'
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '$(PYTHON_VERSION)'
+      architecture: 'x64'
 
-- task: PythonScript@0
-  displayName: 'Export project path'
-  inputs:
-    scriptSource: 'inline'
-    script: |
-      """Search all subdirectories for `manage.py`."""
-      from glob import iglob
-      from os import path
-      # Python >= 3.5
-      manage_py = next(iglob(path.join('**', 'manage.py'), recursive=True), None)
-      if not manage_py:
-          raise SystemExit('Could not find a Django project')
-      project_location = path.dirname(path.abspath(manage_py))
-      print('Found Django project in', project_location)
-      print('##vso[task.setvariable variable=projectRoot]{}'.format(project_location))
+  - task: PythonScript@0
+    displayName: 'Export project path'
+    inputs:
+      scriptSource: 'inline'
+      script: |
+        """Search all subdirectories for `manage.py`."""
+        from glob import iglob
+        from os import path
+        # Python >= 3.5
+        manage_py = next(iglob(path.join('**', 'manage.py'), recursive=True), None)
+        if not manage_py:
+            raise SystemExit('Could not find a Django project')
+        project_location = path.dirname(path.abspath(manage_py))
+        print('Found Django project in', project_location)
+        print('##vso[task.setvariable variable=projectRoot]{}'.format(project_location))
 
-- script: |
-    python -m pip install --upgrade pip setuptools wheel
-    pip install -r requirements.txt
-    pip install unittest-xml-reporting
-  displayName: 'Install prerequisites'
+  - script: |
+      python -m pip install --upgrade pip setuptools wheel
+      pip install -r requirements.txt
+      pip install unittest-xml-reporting
+    displayName: 'Install prerequisites'
 
-- script: |
-    pushd '$(projectRoot)'
-    python manage.py test --testrunner xmlrunner.extra.djangotestrunner.XMLTestRunner --no-input
-  displayName: 'Run tests'
+  - script: |
+      pushd '$(projectRoot)'
+      python manage.py test --testrunner xmlrunner.extra.djangotestrunner.XMLTestRunner --no-input
+    displayName: 'Run tests'
 
-- task: PublishTestResults@2
-  inputs:
-    testResultsFiles: "**/TEST-*.xml"
-    testRunTitle: 'Python $(PYTHON_VERSION)'
-  condition: succeededOrFailed()
+  - task: PublishTestResults@2
+    inputs:
+      testResultsFiles: "**/TEST-*.xml"
+      testRunTitle: 'Python $(PYTHON_VERSION)'
+    condition: succeededOrFailed()
+
+  - task: SonarCloudPrepare@2
+    inputs:
+      SonarCloud: 'SONARCLOUD'
+      organization: 'uwm-capstone'
+      scannerMode: 'CLI'
+      configMode: 'file'
+      extraProperties: |
+        sonar.login=$(SONAR_TOKEN)
+        sonar.python.coverage.reportPaths=coverage.xml
+        sonar.python.xunit.reportPath=report.xml
+    displayName: 'Prepare Analysis Configuration'
+    condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+
+  - task: SonarCloudAnalyze@2
+    inputs:
+      jdkVersion: 'JAVA_HOME_21_X64'
+    displayName: 'Run Code Analysis'
+
+  - task: SonarCloudPublish@2
+    displayName: 'Publish Quality Gate Result'
+    condition: succeededOrFailed()
+    inputs:
+      pollingTimeoutSec: '300'
