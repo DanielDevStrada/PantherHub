@@ -11,11 +11,7 @@ pool:
 
 strategy:
   matrix:
-    Python35:
-      PYTHON_VERSION: '3.5'
-    Python36:
-      PYTHON_VERSION: '3.6'
-    Python37:
+    Python312:
       PYTHON_VERSION: '3.12.4'
   maxParallel: 3
 
@@ -23,10 +19,13 @@ variables:
   SONAR_TOKEN: 0d6e629a4f62a52b2a70b234e756c2c26ccca208
 
 steps:
+  - checkout: self
+    fetchDepth: 0  # Set fetch depth to 0 to fetch the entire history for accurate analysis
+
   - task: UsePythonVersion@0
     inputs:
       versionSpec: '$(PYTHON_VERSION)'
-      architecture: 'x64'
+      addToPath: true
 
   - task: PythonScript@0
     displayName: 'Export project path'
