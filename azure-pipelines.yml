@@ -1,7 +1,7 @@
 trigger:
   branches:
     include:
-      - main  # Adjust as per your branch setup
+      - main
 
 pool:
   name: Default
@@ -13,16 +13,12 @@ steps:
   - checkout: self
     fetchDepth: 0  # Set fetch depth to 0 to fetch the entire history for accurate analysis
 
-
   - task: UsePythonVersion@0
     inputs:
-      versionSpec: '3.x'  
-      addToPath: true
-      architecture: 'x86'
+      versionSpec: '3.x'
       disableDownloadFromRegistry: true
-      pythonPath: 'C:\Program Files\Python312\'
-
-      
+      addToPath: true
+      architecture: 'x64'
 
   - script: |
       curl -sSL https://install.python-poetry.org | python3 -
@@ -48,18 +44,15 @@ steps:
       scannerMode: 'CLI'
       configMode: 'file'
       extraProperties: |
-        # Additional properties that will be passed to the scanner, 
-        # Put one key=value per line, example:
-        # sonar.exclusions=**/*.bin
         sonar.login=$(SONAR_TOKEN)
         sonar.python.coverage.reportPaths=coverage.xml
         sonar.python.xunit.reportPath=report.xml
     displayName: 'Prepare Analysis Configuration'
-    condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))  # Condition to run only on non-PR builds
+    condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
 
   - task: SonarCloudAnalyze@2
     inputs:
-      jdkversion: 'JAVA_HOME_21_X64'
+      jdkVersion: 'JAVA_HOME_21_X64'
 
   - task: SonarCloudPublish@2
     displayName: 'Publish Quality Gate Result'
@@ -71,5 +64,3 @@ steps:
       source venv/bin/activate
       poetry run flake8
     displayName: 'Run flake8'
-
-
