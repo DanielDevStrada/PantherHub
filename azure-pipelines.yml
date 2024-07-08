@@ -21,7 +21,7 @@ steps:
     inputs:
       versionSpec: 'global'  # Use 'global' to refer to the globally installed Python
       addToPath: true
-      disableDownloadFromRegistry: false
+      disableDownloadFromRegistry: true
       
 
   - script: |
