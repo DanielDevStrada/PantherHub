@@ -19,6 +19,7 @@ steps:
       versionSpec: 3.x  # Use 'global' to refer to the globally installed Python
       pythonPath: 'C:\Program Files\Python312\Scripts'
       addToPath: true
+      architecture: x86
       disableDownloadFromRegistry: true
       
 
