@@ -16,10 +16,12 @@ steps:
   - checkout: self
     fetchDepth: 0  # Set fetch depth to 0 to fetch the entire history for accurate analysis
 
-- task: UsePythonVersion@0
-  inputs:
-    versionSpec: '3.12'  
-    addToPath: true
+ - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.x'  # Adjust as per your global Python version
+      addToPath: true
+      architecture: 'x64'
+      pythonLocation: 'global'
 
   - script: |
       curl -sSL https://install.python-poetry.org | python3 -
