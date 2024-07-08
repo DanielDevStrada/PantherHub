@@ -17,7 +17,7 @@ steps:
   - task: UsePythonVersion@0
     inputs:
       versionSpec: 3.x  # Use 'global' to refer to the globally installed Python
-      pythonPath: 'global'
+      pythonPath: 'C:\Program Files\Python312'
       addToPath: true
       disableDownloadFromRegistry: true
       
