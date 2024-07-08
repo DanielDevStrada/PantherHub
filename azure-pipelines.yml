@@ -19,6 +19,7 @@ steps:
       disableDownloadFromRegistry: true
       addToPath: true
       architecture: 'x64'
+      toolpath: 'C:\Program Files\Python312\python.exe'
 
   - script: |
       curl -sSL https://install.python-poetry.org | python3 -
