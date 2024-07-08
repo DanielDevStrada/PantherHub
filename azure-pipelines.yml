@@ -16,7 +16,7 @@ steps:
 
   - task: UsePythonVersion@0
     inputs:
-      versionSpec: 'global'  # Use 'global' to refer to the globally installed Python
+      versionSpec: 3.x  # Use 'global' to refer to the globally installed Python
       addToPath: true
       disableDownloadFromRegistry: true
       
