@@ -40,32 +40,35 @@ steps:
       python manage.py migrate
     displayName: 'Run Migrations'
 
-  - task: SonarCloudPrepare@1
+  - task: SonarCloudPrepare@2
     inputs:
-      SonarCloud: 'SONARCLOUD'  # Update to match the name of your SonarCloud service connection
-      organization: 'uwm-capstone'  # Replace with your SonarCloud organization key
+      SonarCloud: 'SONARCLOUD'
+      organization: 'uwm-capstone'
       scannerMode: 'CLI'
-      configMode: 'manual'
-      cliProjectKey: 'UWM-Capstone_PantherHub'  # Replace with your SonarCloud project key
-      cliProjectName: 'PantherHub'  # Replace with your SonarCloud project name
-      cliSources: '.'  # Specify the source directory for SonarCloud analysis
+      configMode: 'file'
       extraProperties: |
+        # Additional properties that will be passed to the scanner, 
+        # Put one key=value per line, example:
+        # sonar.exclusions=**/*.bin
         sonar.login=$(SONAR_TOKEN)
         sonar.python.coverage.reportPaths=coverage.xml
         sonar.python.xunit.reportPath=report.xml
     displayName: 'Prepare Analysis Configuration'
     condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))  # Condition to run only on non-PR builds
 
+  - task: SonarCloudAnalyze@2
+    inputs:
+      jdkversion: 'JAVA_HOME_21_X64'
+
+  - task: SonarCloudPublish@2
+    displayName: 'Publish Quality Gate Result'
+    condition: succeededOrFailed()
+    inputs:
+      pollingTimeoutSec: '300'
+
   - script: |
       source venv/bin/activate
       poetry run flake8
     displayName: 'Run flake8'
 
-  - task: SonarCloudAnalyze@1
-    displayName: 'Run Code Analysis'
 
-  - task: SonarCloudPublish@1
-    displayName: 'Publish Quality Gate Result'
-    condition: succeededOrFailed()  # Condition to always run this task after SonarCloudAnalyze
-    inputs:
-      pollingTimeoutSec: '300'
