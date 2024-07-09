@@ -1,3 +1,7 @@
+trigger:
+  branches:
+    include:
+      - main
 
 pool:
   name: Default
@@ -12,7 +16,7 @@ steps:
   - task: UsePythonVersion@0
     inputs:
       versionSpec: '3.x'
-      disableDownloadFromRegistry: true
+      disableDownloadFromRegistry: false
       addToPath: true
       architecture: 'x64'
 
