@@ -4,45 +4,52 @@ trigger:
       - main
 
 pool:
-  name: Default
+  vmImage: 'ubuntu-latest'
 
 variables:
   SONAR_TOKEN: 0d6e629a4f62a52b2a70b234e756c2c26ccca208
+  pythonVersion: '3.11'
+  POETRY_VERSION: '1.4.0'
 
-steps:
-  - checkout: self
-    fetchDepth: 0  # Set fetch depth to 0 to fetch the entire history for accurate analysis
+jobs:
+- job: Build
+  displayName: 'Build and Test Django Project'
 
+  steps:
   - task: UsePythonVersion@0
     inputs:
-      versionSpec: '3.x'
-      disableDownloadFromRegistry: false
-      addToPath: true
-      architecture: 'x64'
+      versionSpec: '$(pythonVersion)'
+    displayName: 'Use Python $(pythonVersion)'
 
   - script: |
-      curl -sSL https://install.python-poetry.org | python3 -
-      echo "export PATH=$HOME/.local/bin:$PATH" >> ~/.bashrc
-      source ~/.bashrc
+      python -m pip install --upgrade pip
+      pip install poetry==$(POETRY_VERSION)
     displayName: 'Install Poetry'
 
   - script: |
-      python -m venv venv
-      source venv/bin/activate
       poetry install
     displayName: 'Install dependencies'
 
   - script: |
-      source venv/bin/activate
-      python manage.py migrate
-    displayName: 'Run Migrations'
+      poetry run flake8 .
+    displayName: 'Run linter'
 
-  - task: SonarCloudPrepare@2
+  - script: |
+      poetry run pytest --junitxml=pytest-results.xml
+    displayName: 'Run tests'
+  
+  - task: PublishTestResults@2
+    inputs:
+      testResultsFiles: 'pytest-results.xml'
+    displayName: 'Publish test results'
+
+
+  - task: SonarCloudPrepare@1
     inputs:
       SonarCloud: 'SONARCLOUD'
       organization: 'uwm-capstone'
       scannerMode: 'CLI'
-      configMode: 'file'
+      configMode: 'manual'
       extraProperties: |
         sonar.login=$(SONAR_TOKEN)
         sonar.python.coverage.reportPaths=coverage.xml
@@ -50,17 +57,10 @@ steps:
     displayName: 'Prepare Analysis Configuration'
     condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
 
-  - task: SonarCloudAnalyze@2
-    inputs:
-      jdkVersion: 'JAVA_HOME_21_X64'
+  - task: SonarCloudAnalyze@1
+    displayName: 'Run SonarCloud analysis'
 
-  - task: SonarCloudPublish@2
-    displayName: 'Publish Quality Gate Result'
-    condition: succeededOrFailed()
+  - task: SonarCloudPublish@1
     inputs:
       pollingTimeoutSec: '300'
-
-  - script: |
-      source venv/bin/activate
-      poetry run flake8
-    displayName: 'Run flake8'
+    displayName: 'Publish SonarCloud results'
