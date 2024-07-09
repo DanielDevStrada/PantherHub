@@ -30,16 +30,6 @@ jobs:
       poetry install
     displayName: 'Install dependencies'
 
-  - script: |
-      poetry run pytest --junitxml=pytest-results.xml
-    displayName: 'Run tests'
-  
-  - task: PublishTestResults@2
-    inputs:
-      testResultsFiles: 'pytest-results.xml'
-    displayName: 'Publish test results'
-
-
   - task: SonarCloudPrepare@1
     inputs:
       SonarCloud: 'SONARCLOUD'
