@@ -1,15 +1,20 @@
 [tool.poetry]
 name = "pantherhub"
 version = "0.1.0"
-description = ""
+description = "Resource Finder: Assisting in connecting Panthers to UWM's services"
 authors = ["Daniel <88170820+SleepingLink1@users.noreply.github.com>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
 python = "^3.12"
 django = "^5.0.6"
+flake8 = "^7.1.0"
 
 
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.flake8]
+max-line-length = 88
+exclude = ["tests/*"]
