@@ -36,6 +36,7 @@ jobs:
       organization: 'uwm-capstone'
       scannerMode: 'CLI'
       configMode: 'manual'
+      cliProjectKey: 'UWM-Capstone_PantherHub'
       extraProperties: |
         sonar.login=$(SONAR_TOKEN)
         sonar.python.coverage.reportPaths=coverage.xml
