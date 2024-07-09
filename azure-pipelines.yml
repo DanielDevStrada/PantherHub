@@ -8,7 +8,7 @@ pool:
 
 variables:
   SONAR_TOKEN: 0d6e629a4f62a52b2a70b234e756c2c26ccca208
-  pythonVersion: '3.11'
+  pythonVersion: '3.12.x'
   POETRY_VERSION: '1.4.0'
 
 jobs:
