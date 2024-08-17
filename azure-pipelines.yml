@@ -51,3 +51,15 @@ jobs:
     inputs:
       pollingTimeoutSec: '300'
     displayName: 'Publish SonarCloud results'
+
+  - script: |
+      echo "Checking quality gate status..."
+      STATUS=$(curl -s -u $(SONAR_TOKEN): "https://sonarcloud.io/api/qualitygates/project_status?projectKey=UWM-Capstone_PantherHub" | jq -r .projectStatus.status)
+      if [ "$STATUS" != "OK" ]; then
+        echo "Quality gate failed: $STATUS"
+        exit 1
+      else
+        echo "Quality gate passed"
+      fi
+    displayName: 'Check Quality Gate'
+    condition: always()
