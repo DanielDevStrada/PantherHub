@@ -14,7 +14,7 @@ A brief description of what this project does and its purpose.
 
 1. **Clone the repository:**
 
-   ```bash
+bash
 https://dev.azure.com/UWM-Capstone/PantherHub/_git/PantherHub
 cd C:\repos
 Install Poetry:
