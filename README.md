@@ -13,42 +13,31 @@ A brief description of what this project does and its purpose.
 ## Installation
 
 1. **Clone the repository:**
-
-bash
-https://dev.azure.com/UWM-Capstone/PantherHub/_git/PantherHub
+```bash
+git clone https://dev.azure.com/UWM-Capstone/PantherHub/_git/PantherHub
 cd C:\repos
+
 Install Poetry:
 
 Follow the official Poetry installation guide or use the following command:
 
-bash
-Copy code
 (Invoke-WebRequest -Uri https://install.python-poetry.org -UseBasicParsing).Content | python -
 
 Install project dependencies:
-bash
-Copy code
 poetry install
 
 Activate the virtual environment:
-bash
-Copy code
 poetry shell
 
 Set up the database:
-bash
-Copy code
 python manage.py migrate
 
 Create a superuser:
-bash
-Copy code
 python manage.py createsuperuser
 
 Run the development server:
-bash
-Copy code
 python manage.py runserver
+
 Usage
 
 Access the application:
