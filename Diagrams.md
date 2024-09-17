@@ -5,7 +5,7 @@
  A --> |New account| C[Survey]
  C --> |Add to DB|B
  B --> H(Campus map)
- B --- E(Recently viewed)
+ B --- E(Favorites)
  B --- F(Search bar)
  B --- G(Suggested resources)
  B --> D(Account info)
