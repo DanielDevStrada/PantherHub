@@ -1,0 +1,20 @@
+# Ignore Directories
+/__pycache__/
+
+# Environment-specific
+.env
+local_settings.py
+
+# Django specific
+.DS_Store
+db.sqlite3
+*.pyc
+*.pyo
+
+# Temporary files
+*.swp
+*.bak
+
+# IDE Specific
+/.idea/
+/.vscode/
