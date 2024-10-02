@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UWM PantherHub</title>
+	<link rel="icon" type="image/x-icon" href="{% static 'pantherhub-favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'homepage.css' %}" type="text/css">
+</head>
+<body>
+    <header>
+        <div class="title">
+            <a href="index.html"><img class="titleimg" src="{% static 'pantherhub-logo-black.png' %}" alt="UWM PantherHub logo"></a>
+        </div>
+        <p>Welcome, (Name)!</p>
+        <div class="login">
+            <form action="/homepage/" method="post">
+                {% csrf_token %}
+                <button type="submit" name="navigation" value="login">Login</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+			<ul>
+				<h2 class="sidebar-title">Campus Resources</h2>
+				<li><button class="folder-btn">Enrollment <span class="arrow">&#9654;</span></button>
+					<ul class="nested">
+						<li><a href="#">Registrar's Office</a></li>
+						<li><a href="#">Bursar's Office</a></li>
+					</ul>
+				</li>
+				<li><button class="folder-btn">Academic <span class="arrow">&#9654;</span></button>
+					<ul class="nested">
+						<li><a href="#">Student Success Center</a></li>
+						<li><a href="#">Writing Center</a></li>
+					</ul>
+				</li>
+				<li><button class="folder-btn">Health <span class="arrow">&#9654;</span></button>
+					<ul class="nested">
+						<li><a href="#">Health & Wellness Center</a></li>
+					</ul>
+				</li>
+				<li><button class="folder-btn">Resource <span class="arrow">&#9654;</span></button>
+				<ul class="nested">
+						<li><a href="#">Women's Resource Center</a></li>
+						<li><a href="#">LGBT+ Resource Center</a></li>
+						<li><a href="#">Military/Veterans Resource Center</a></li>
+					</ul>
+				</li>
+				<li><button class="folder-btn">Online <span class="arrow">&#9654;</span></button>
+					<ul class="nested">
+						<li><a href="#">Canvas</a></li>
+						<li><a href="#">PAWS</a></li>
+						<li><a href="#">MyHousing Portal</a></li>
+						<li><a href="#">Books by eCampus</a></li>
+						<li><a href="#">Campus Map</a></li>
+					</ul>
+				</li>
+				<li><button class="folder-btn">Other <span class="arrow">&#9654;</span></button>
+					<ul class="nested">
+						<li><a href="#">Food Pantry</a></li>
+						<li><a href="#">Transportation Services</a></li>
+						<li><a href="#">B.O.S.S.</a></li>
+						<li><a href="#">PantherCard Office</a></li>
+					</ul>
+				</li>
+			</ul>
+		</aside>
+
+        <main>
+            <section class="search">
+                <input type="text" placeholder="Search..." class="search-bar">
+                <select class="filter">
+                    <option value="all">All</option>
+                    <option value="on-campus">On-Campus</option>
+                    <option value="online">Online</option>
+                </select>
+                <button class="search-btn">Search</button>
+            </section>
+
+            <section class="info-boxes">
+                <div class="box" id="survey-box">
+                    <h3>Survey</h3>
+                    <p>Participate in our latest surveys!</p>
+                </div>
+                <div class="box" id="news-box">
+                    <h3>News</h3>
+                    <p>Stay up to date with campus news.</p>
+                </div>
+                <div class="box" id="suggested-resources-box">
+                    <h3>Suggested Resources</h3>
+                    <p>Check out these recommended resources for you.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+	<footer>
+        <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
+    </footer>
+
+    <script src="{% static 'homepage.js' %}"></script>
+</body>
+</html>
