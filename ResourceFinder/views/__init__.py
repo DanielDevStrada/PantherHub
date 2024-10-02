@@ -1,1 +1,1 @@
-from ResourceFinder.views.resource_view import *
+from ResourceFinder.views.resource_view import ResourceView

@@ -17,11 +17,12 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path
-
 from ResourceFinder.views import ResourceView
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-
-    path('resource/<int:pk>/', ResourceView.as_view(template_name='resource.html'), name='resource'),
+    path('resources/', ResourceView.as_view(), name='resources'),
+    path('resources/<int:pk>/', ResourceView.as_view(template_name='resource.html'), name='resources_detail'),
 ]
+
