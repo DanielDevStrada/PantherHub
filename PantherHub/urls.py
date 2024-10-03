@@ -23,6 +23,6 @@ from ResourceFinder.views import ResourceView
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('resources/', ResourceView.as_view(), name='resources'),
-    path('resources/<int:pk>/', ResourceView.as_view(template_name='resource.html'), name='resources_detail'),
+    path('resources/<int:pk>/', ResourceView.as_view(template_name='resources.html'), name='resources_detail'),
 ]
 

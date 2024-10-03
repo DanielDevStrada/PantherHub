@@ -5,7 +5,7 @@ from ResourceFinder.models.resource import Resource
 
 #pragma: no cover
 class ResourceView(View):
-    template_name = 'resource.html'
+    template_name = 'resources.html'
 
     def get(self, request, pk=None):
         if pk is not None:
