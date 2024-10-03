@@ -1,11 +1,10 @@
 import os
 import django
 from django.test import TestCase
-from ResourceFinder.models.departmentHoursOfOperation import DepartmentHoursOfOperation
-from ResourceFinder.models.department import Department
-
 os.environ['DJANGO_SETTINGS_MODULE'] = 'PantherHub.settings'
 django.setup()
+from ResourceFinder.models.departmentHoursOfOperation import DepartmentHoursOfOperation
+from ResourceFinder.models.department import Department
 
 
 class DepartmentHoursOfOperationIntegrationTest(TestCase):
