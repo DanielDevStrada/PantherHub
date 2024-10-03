@@ -8,12 +8,11 @@ class ResourceViewsTest(TestCase):
     def setUp(self):
         self.client = Client()
         self.survey = Survey.objects.create(
-            departmentID="01",
-            resourceID="02",
+            resourceName=None,
             isActive=True
         )
         self.resource = Resource.objects.create(
-            surveyID=self.survey,
+            resourceID=1,
             resourcePhone="(098)765-4321",
             resourceAddress="001 W. Test Rd."
         )

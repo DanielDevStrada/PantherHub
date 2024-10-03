@@ -1,5 +1,7 @@
 from django.views import View
 from django.shortcuts import render, get_object_or_404
+
+
 from ResourceFinder.models.resource import Resource
 
 
