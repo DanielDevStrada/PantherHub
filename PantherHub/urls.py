@@ -18,11 +18,14 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from ResourceFinder.views import ResourceView
+from ResourceFinder.views import SurveyView
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('resources/', ResourceView.as_view(), name='resources'),
     path('resources/<int:pk>/', ResourceView.as_view(template_name='resources.html'), name='resources_detail'),
+    path('surveys/', SurveyView.as_view(), name='surveys'),
+    path('surveys/<int:pk>/', SurveyView.as_view(template_name='surveys.html'), name='surveys_detail'),
 ]
 

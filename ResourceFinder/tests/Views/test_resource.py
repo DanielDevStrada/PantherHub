@@ -25,3 +25,7 @@ class ResourceViewsTest(TestCase):
     def test_get_single_resource(self):
         response = self.client.get(reverse('resources_detail', kwargs={'pk': self.resource.pk}))
         self.assertEqual(response.status_code, 200)
+
+    def test_get_resource_returns_404_for_nonexistent_key(self):
+        response = self.client.get(reverse('resources_detail', kwargs={'pk': 999}))  # Assume 999 doesn't exist
+        self.assertEqual(response.status_code, 404, msg="Nonexistent resource should return a 404 status")

@@ -1,5 +1,5 @@
 from django.views import View
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from ResourceFinder.models.resource import Resource
 
 
@@ -18,5 +18,5 @@ class ResourceView(View):
         return render(request, self.template_name, {'resources': resources})
 
     def get_single_resource(self, request, pk):
-        resource = Resource.objects.get(pk=pk)
+        resource = get_object_or_404(Resource, pk=pk)
         return render(request, self.template_name, {'resource': resource})

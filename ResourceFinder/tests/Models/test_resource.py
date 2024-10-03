@@ -26,12 +26,10 @@ class ResourceModelTest(TestCase):
         )
 
     def test_string_representation(self):
-        """Test the __str__ method of Resource"""
         self.assertEqual(str(self.resource), "Resource: 123 Main St (Survey ID: 1)",
                          msg="String representation of the Resource model is incorrect.")
 
     def test_resource_creation(self):
-        """Test if a Resource object is correctly created"""
         self.assertEqual(self.resource.resourcePhone, "123-456-7890",
                          msg="Resource phone number was not set correctly.")
         self.assertEqual(self.resource.resourceAddress, "123 Main St",
@@ -40,7 +38,6 @@ class ResourceModelTest(TestCase):
                          msg="Survey foreign key was not set correctly.")
 
     def test_relationship_with_survey(self):
-        """Test the ForeignKey relationship with the Survey model"""
         self.assertEqual(self.resource.surveyID.resourceID, "abc123",
                          msg="ForeignKey relationship with Survey model failed to return correct resourceID.")
 
