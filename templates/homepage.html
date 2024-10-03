@@ -12,7 +12,7 @@
 <body>
     <header>
         <div class="title">
-            <a href="index.html"><img class="titleimg" src="{% static 'pantherhub-logo-black.png' %}" alt="UWM PantherHub logo"></a>
+            <a href="{% url 'index' %}"><img class="titleimg" src="{% static 'pantherhub-logo-black.png' %}" alt="UWM PantherHub logo"></a>
         </div>
         <p>Welcome, (Name)!</p>
         <div class="login">
@@ -25,51 +25,23 @@
 
     <div class="container">
         <aside class="sidebar">
-			<ul>
-				<h2 class="sidebar-title">Campus Resources</h2>
-				<li><button class="folder-btn">Enrollment <span class="arrow">&#9654;</span></button>
-					<ul class="nested">
-						<li><a href="#">Registrar's Office</a></li>
-						<li><a href="#">Bursar's Office</a></li>
-					</ul>
-				</li>
-				<li><button class="folder-btn">Academic <span class="arrow">&#9654;</span></button>
-					<ul class="nested">
-						<li><a href="#">Student Success Center</a></li>
-						<li><a href="#">Writing Center</a></li>
-					</ul>
-				</li>
-				<li><button class="folder-btn">Health <span class="arrow">&#9654;</span></button>
-					<ul class="nested">
-						<li><a href="#">Health & Wellness Center</a></li>
-					</ul>
-				</li>
-				<li><button class="folder-btn">Resource <span class="arrow">&#9654;</span></button>
-				<ul class="nested">
-						<li><a href="#">Women's Resource Center</a></li>
-						<li><a href="#">LGBT+ Resource Center</a></li>
-						<li><a href="#">Military/Veterans Resource Center</a></li>
-					</ul>
-				</li>
-				<li><button class="folder-btn">Online <span class="arrow">&#9654;</span></button>
-					<ul class="nested">
-						<li><a href="#">Canvas</a></li>
-						<li><a href="#">PAWS</a></li>
-						<li><a href="#">MyHousing Portal</a></li>
-						<li><a href="#">Books by eCampus</a></li>
-						<li><a href="#">Campus Map</a></li>
-					</ul>
-				</li>
-				<li><button class="folder-btn">Other <span class="arrow">&#9654;</span></button>
-					<ul class="nested">
-						<li><a href="#">Food Pantry</a></li>
-						<li><a href="#">Transportation Services</a></li>
-						<li><a href="#">B.O.S.S.</a></li>
-						<li><a href="#">PantherCard Office</a></li>
-					</ul>
-				</li>
-			</ul>
-		</aside>
+            <ul>
+                <h2 class="sidebar-title">Campus Resources</h2>
+
+                {% for department in departments %}
+                <li>
+                    <button class="folder-btn">{{ department.departmentName }} <span class="arrow">&#9654;</span></button>
+                    <ul class="nested">
+                        {% for resource in department.resource_set.all %}
+                        <li><a href="{% url 'resources_detail' resource.pk %}">{{ resource.resourceName }}</a></li>
+                        {% empty %}
+                        <li>No resources available for this department.</li>
+                        {% endfor %}
+                    </ul>
+                </li>
+                {% endfor %}
+            </ul>
+   		</aside>
 
         <main>
             <section class="search">
@@ -83,17 +55,43 @@
             </section>
 
             <section class="info-boxes">
+                <!-- Surveys -->
                 <div class="box" id="survey-box">
                     <h3>Survey</h3>
                     <p>Participate in our latest surveys!</p>
+                    <ul>
+                        {% for survey in recent_surveys %}
+                        <li><a href="{% url 'surveys_detail' survey.pk %}">Survey {{ survey.surveyID }}</a></li>
+                        {% empty %}
+                        <li>No surveys available at the moment.</li>
+                        {% endfor %}
+                    </ul>
                 </div>
+
+                <!-- News -->
                 <div class="box" id="news-box">
                     <h3>News</h3>
                     <p>Stay up to date with campus news.</p>
+                    <ul>
+                        {% for news in news_updates %}
+                        <li>{{ news }}</li>
+                        {% empty %}
+                        <li>No news available at the moment.</li>
+                        {% endfor %}
+                    </ul>
                 </div>
+
+                <!-- Suggested Resources -->
                 <div class="box" id="suggested-resources-box">
                     <h3>Suggested Resources</h3>
                     <p>Check out these recommended resources for you.</p>
+                    <ul>
+                        {% for resource in suggested_resources %}
+                        <li><a href="{% url 'resources_detail' resource.pk %}">{{ resource.resourceName }}</a></li>
+                        {% empty %}
+                        <li>No resources to suggest at the moment.</li>
+                        {% endfor %}
+                    </ul>
                 </div>
             </section>
         </main>
