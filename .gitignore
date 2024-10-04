@@ -1,5 +1,8 @@
 # Ignore Directories
 /__pycache__/
+/migrations/**
+!/migrations/__init__.py
+/venv/
 
 # Environment-specific
 .env

@@ -2,17 +2,18 @@ trigger:
   branches:
     include:
       - main
+      - development
 
 pr:
   branches:
     include:
       - main
-      
+      - development
+
 pool:
   vmImage: 'ubuntu-latest'
 
 variables:
-  SONAR_TOKEN: 0d6e629a4f62a52b2a70b234e756c2c26ccca208
   pythonVersion: '3.12.x'
   POETRY_VERSION: '1.4.0'
 
@@ -35,6 +36,20 @@ jobs:
       poetry install
     displayName: 'Install dependencies'
 
+  - script: |
+      export DJANGO_SETTINGS_MODULE='PantherHub.settings'
+      poetry run python manage.py makemigrations
+      poetry run python manage.py migrate
+      poetry run pytest --junitxml=report.xml --cov=./ --cov-report=xml:coverage.xml
+    displayName: 'Run Migrations and Unit Tests'
+
+
+  # Check if tests passed
+  - task: PublishTestResults@2
+    inputs:
+      testResultsFiles: '**/report.xml'
+    displayName: 'Publish Unit Test Results'
+
   - task: SonarCloudPrepare@1
     inputs:
       SonarCloud: 'SONARCLOUD'
@@ -47,7 +62,9 @@ jobs:
         sonar.python.coverage.reportPaths=coverage.xml
         sonar.python.xunit.reportPath=report.xml
     displayName: 'Prepare Analysis Configuration'
-    condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+    condition: succeeded()
+    env:
+      SONAR_TOKEN: $(SONAR_TOKEN)
 
   - task: SonarCloudAnalyze@1
     displayName: 'Run SonarCloud analysis'

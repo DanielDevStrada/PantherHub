@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Name</title>
+    <link rel="stylesheet" href="{% static 'resources.css' %}">
+</head>
+<body>
+    <div class="banner">
+        <a href="{% url 'resources' %}"> <!-- modify this href to point to
+         homepage after homepage is complete -->
+        <img src="{% static 'pantherhub_logo.png' %}" alt="UWM PantherHub">
+        </a>
+    </div>
+
+    <h1>Resource Title</h1>
+
+    <div class="container">
+        <div class="resource-background">
+            <span class="resource-info">Link: </span>
+            <p><span class="resource-info">Phone Number: </span></p>
+            <p class="resource-description">Description of Resource goes here.</p>
+        </div>
+        <div class="similar-container">
+            <h2>Similar Resources</h2>
+            <div class="similar-resources">
+                <ul>
+                    <li>
+                        <span class="resource-info">Similar Resource 1</span>
+                    </li>
+                    <li>
+                        <span class="resource-info">Similar Resource 2</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
+    </footer>
+</body>
+</html>
