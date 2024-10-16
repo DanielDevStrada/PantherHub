@@ -7,12 +7,11 @@ from ResourceFinder.models.question import Question
 
 
 class QuestionModelTest(TestCase):
-
+    testQuestion = "What is your favorite color?"
     def setUp(self):
-        testQuestion = "What is your favorite color?"
         self.question = Question.objects.create(
             questionID=1,
-            questionText=testQuestion,
+            questionText=self.testQuestion,
             replies=["Red", "Blue", "Green"],
             questionType="Multiple Choice"
         )
