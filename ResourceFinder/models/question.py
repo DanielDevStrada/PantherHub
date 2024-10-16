@@ -1,0 +1,14 @@
+from django.db import models
+from .base import BaseModel
+
+
+class Question(BaseModel):
+    questionID = models.AutoField(primary_key=True)
+    questionText = models.CharField(max_length=255)
+    replies = models.JSONField()
+    questionType = models.CharField(max_length=50)
+    isActive = models.BooleanField(default=True)
+    createdOn = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.questionText
