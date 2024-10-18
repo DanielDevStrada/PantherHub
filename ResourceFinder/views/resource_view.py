@@ -1,8 +1,9 @@
 from django.views import View
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 
 
 from ResourceFinder.models.resource import Resource
+from ResourceFinder.forms.resourceForm import ResourceModelForm
 
 
 #pragma: no cover
@@ -22,3 +23,49 @@ class ResourceView(View):
     def get_single_resource(self, request, pk):
         resource = get_object_or_404(Resource, pk=pk)
         return render(request, self.template_name, {'resource': resource})
+
+class ResourceUpdateView(View):
+    template_name = 'resource_edit.html'
+
+    def get(self, request, pk):
+        resource_model = get_object_or_404(Resource, pk=pk)
+        resource = ResourceModelForm(instance=resource_model)
+        return render(request, self.template_name, {'resource_form': resource})
+
+    def post(self, request, pk):
+        resource_model = get_object_or_404(Resource, pk=pk)
+        resource = ResourceModelForm(request.POST, instance=resource_model)
+
+        if resource.is_valid():
+            resource.save()
+            return redirect('resources_detail', pk=pk)
+        else:
+            return render(request, self.template_name, {'resource_form': resource})
+
+class ResourceCreateView(View):
+    template_name = 'resource_create.html'
+
+    def get(self, request):
+        resource = ResourceModelForm()
+        return render(request, self.template_name, {'resource_form': resource})
+
+    def post(self, request):
+        resource = ResourceModelForm(request.POST)
+
+        if resource.is_valid():
+            resource = resource.save()
+            return redirect('resources_detail', resource.pk)
+        else:
+            return render(request, self.template_name, {'resource_form': resource})
+
+class ResourceDeleteView(View):
+    template_name = 'resource_delete.html'
+
+    def get(self, request, pk):
+        resource = get_object_or_404(Resource, pk=pk)
+        return render(request, self.template_name, {'resource_form': resource})
+
+    def post(self, request, pk):
+        resource =  get_object_or_404(Resource, pk=pk)
+        resource.delete()
+        return redirect('index')
