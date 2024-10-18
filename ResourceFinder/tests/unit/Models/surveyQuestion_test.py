@@ -20,7 +20,7 @@ class SurveyQuestionModelTest(TestCase):
             questionID=1,
             questionText="What is your favorite color?",
             replies=["Red", "Blue", "Green"],
-            questionType="Multiple Choice"
+            questionType=Question.QuestionTypes.MULTIPLE_CHOICE
         )
         self.surveyQuestion = SurveyQuestion.objects.create(
             surveyQuestionID=1,
