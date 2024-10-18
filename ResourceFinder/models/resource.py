@@ -1,5 +1,7 @@
 from django.db import models
 
+from django.forms import ModelForm
+
 from ResourceFinder.models.department import Department
 from .base import BaseModel
 
