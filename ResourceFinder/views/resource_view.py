@@ -22,7 +22,14 @@ class ResourceView(View):
 
     def get_single_resource(self, request, pk):
         resource = get_object_or_404(Resource, pk=pk)
-        return render(request, self.template_name, {'resource': resource})
+
+        other_resources = Resource.objects.exclude(pk=pk)
+        suggested_resources = other_resources.filter(department=resource.department)[:2]
+
+        return render(request, self.template_name, {
+            'resource': resource,
+            'suggestions': suggested_resources
+        })
 
 class ResourceUpdateView(View):
     template_name = 'resource_edit.html'

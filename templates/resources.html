@@ -15,24 +15,24 @@
         </a>
     </div>
 
-    <h1>Resource Title</h1>
+    <h1>{{ resource.resourceName }}</h1>
 
     <div class="container">
         <div class="resource-background">
-            <span class="resource-info">Link: </span>
-            <p><span class="resource-info">Phone Number: </span></p>
-            <p class="resource-description">Description of Resource goes here.</p>
+            <span class="resource-info">Address: {{ resource.resourceAddress }} </span>
+            <p><span class="resource-info">Phone Number: {{ resource.resourcePhone }}</span></p>
+            <p class="resource-description">{{ resource.resourceDescription }}</p>
         </div>
         <div class="similar-container">
             <h2>Similar Resources</h2>
             <div class="similar-resources">
                 <ul>
-                    <li>
-                        <span class="resource-info">Similar Resource 1</span>
-                    </li>
-                    <li>
-                        <span class="resource-info">Similar Resource 2</span>
-                    </li>
+                    {% for suggestion in suggestions %}
+                        <li>
+                            <span class="resource-info"><a
+                                    href="{% url 'resources_detail' suggestion.pk %}">{{ suggestion.resourceName }}</a></span>
+                        </li>
+                    {% endfor %}
                 </ul>
             </div>
         </div>

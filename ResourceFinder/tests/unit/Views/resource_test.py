@@ -42,8 +42,29 @@ class ResourceViewsTest(TestCase):
         response = self.client.get(reverse('resources_detail', kwargs={'pk': self.resource.pk}))
         self.assertEqual(response.status_code, 200)
 
+    def test_get_single_resource_suggestions(self):
+        correct_suggestion = Resource.objects.create(
+            resourceName="Correct Suggestion",
+            department=self.department1,
+            resourcePhone="(000)000-0001",
+            resourceAddress="001 N. Suggestion St."
+        )
+        Resource.objects.create(
+            resourceName="Incorrect Suggestion",
+            department=self.department2,
+            resourcePhone="(000)000-0002",
+            resourceAddress="001 S. Suggestion Ave."
+        )
+
+        response = self.client.get(reverse('resources_detail', kwargs={'pk': self.resource.pk}))
+        suggestions = response.context['suggestions']
+        total_resources = Resource.objects.count()
+        self.assertEqual(len(suggestions), 1)
+        self.assertEqual(total_resources, 3)
+        self.assertEqual(correct_suggestion, suggestions[0])
+
     def test_get_resource_returns_404_for_nonexistent_key(self):
-        response = self.client.get(reverse('resources_detail', kwargs={'pk': 999}))  # Assume 999 doesn't exist
+        response = self.client.get(reverse('resources_detail', kwargs={'pk': 999}))
         self.assertEqual(response.status_code, 404, msg=self.NONEXISTENT_RESOURCE_MSG)
 
     def test_get_resource_update(self):
@@ -59,7 +80,8 @@ class ResourceViewsTest(TestCase):
             'resourceName': 'New Name',
             'department': self.department2.pk,
             'resourcePhone': '(123)456-7890',
-            'resourceAddress': '123 Update St.'
+            'resourceAddress': '123 Update St.',
+            'resourceDescription': 'Updated Description'
         }
         response = self.client.post(reverse('resources_edit', kwargs={'pk': self.resource.pk}), data=update_data)
         self.assertEqual(response.status_code, 302)
@@ -70,6 +92,18 @@ class ResourceViewsTest(TestCase):
         self.assertEqual(self.resource.department.pk, update_data['department'])
         self.assertEqual(self.resource.resourcePhone, update_data['resourcePhone'])
         self.assertEqual(self.resource.resourceAddress, update_data['resourceAddress'])
+        self.assertEqual(self.resource.resourceDescription, update_data['resourceDescription'])
+
+    def test_post_resource_update_without_description(self):
+        update_data = {
+            'resourceName': 'No Description Resource',
+            'department': self.department2.pk,
+            'resourcePhone': '(123)456-7890',
+            'resourceAddress': '123 Update St.'
+        }
+
+        response = self.client.post(reverse('resources_edit', kwargs={'pk': self.resource.pk}), data=update_data)
+        self.assertEqual(response.status_code, 302)
 
     def test_get_resource_create(self):
         response = self.client.get(reverse('resources_create'))
@@ -80,7 +114,8 @@ class ResourceViewsTest(TestCase):
             'resourceName': "Created Resource",
             'department': self.department1.pk,
             'resourcePhone': "(346)651-2308",
-            'resourceAddress': "004 S. Create Rd."
+            'resourceAddress': "004 S. Create Rd.",
+            'resourceDescription': "Created Description"
         }
         response = self.client.post(reverse('resources_create'), data=create_data)
         self.assertEqual(response.status_code, 302)
@@ -91,6 +126,18 @@ class ResourceViewsTest(TestCase):
         self.assertEqual(new_resource.department.pk, create_data['department'])
         self.assertEqual(new_resource.resourcePhone, create_data['resourcePhone'])
         self.assertEqual(new_resource.resourceAddress, create_data['resourceAddress'])
+        self.assertEqual(new_resource.resourceDescription, create_data['resourceDescription'])
+
+    def test_post_resource_create_without_description(self):
+        create_data = {
+            'resourceName': "No Description Resource",
+            'department': self.department1.pk,
+            'resourcePhone': "(346)651-2308",
+            'resourceAddress': "004 S. Create Rd.",
+        }
+
+        response = self.client.post(reverse('resources_create'), data=create_data)
+        self.assertEqual(response.status_code, 302)
 
     def test_get_resource_delete(self):
         response = self.client.get(reverse('resources_delete', kwargs={'pk': self.resource.pk}))

@@ -15,6 +15,7 @@ class ResourceModelTest(TestCase):
             resourceName="abc123",
             resourcePhone="123-456-7890",
             resourceAddress="123 Main St",
+            resourceDescription="Description"
         )
 
     def test_ResourceIsCreated_ThenAllAttributesShouldExist(self):
@@ -26,3 +27,5 @@ class ResourceModelTest(TestCase):
                              msg="The createdOn field should be auto-populated but it is None.")
         self.assertEqual("Resource: abc123", str(self.resource),
                          msg="String representation of the Resource model is incorrect.")
+        self.assertEqual("Description", self.resource.resourceDescription,
+                         msg="Resource description was not set correctly.")
