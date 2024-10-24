@@ -40,15 +40,26 @@ jobs:
       export DJANGO_SETTINGS_MODULE='PantherHub.settings'
       poetry run python manage.py makemigrations
       poetry run python manage.py migrate
-      poetry run pytest --junitxml=report.xml --cov=./ --cov-report=xml:coverage.xml
-    displayName: 'Run Migrations and Unit Tests'
+    displayName: 'Run Migrations'
 
+  - script: |
+      poetry run playwright install
+    displayName: 'Install Playwright Browsers'
+
+  - script: |
+      poetry run python manage.py runserver &
+      sleep 10
+    displayName: 'Start Django Development Server'
+
+  - script: |
+      poetry run pytest --junitxml=report.xml --cov=./ --cov-report=xml:coverage.xml
+    displayName: 'Run All Tests'
 
   # Check if tests passed
   - task: PublishTestResults@2
     inputs:
       testResultsFiles: '**/report.xml'
-    displayName: 'Publish Unit Test Results'
+    displayName: 'Publish Test Results'
 
   - task: SonarCloudPrepare@1
     inputs:

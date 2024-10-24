@@ -6,7 +6,6 @@ from ResourceFinder.models.resource import Resource
 from ResourceFinder.forms.resourceForm import ResourceModelForm
 
 
-#pragma: no cover
 class ResourceView(View):
     template_name = 'resources.html'
 
