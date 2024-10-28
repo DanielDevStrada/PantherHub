@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Resources</title>
+    <link rel="stylesheet" href="{% static 'resources_all.css' %}">
+</head>
+
+<body>
+    <div class="banner">
+        <a href="{% url 'index' %}">
+        <img src="{% static 'pantherhub_logo.png' %}" alt="UWM PantherHub">
+        </a>
+    </div>
+    <h1>All Resources</h1>
+    <ul>
+        {% for resource in resources %}
+        <li>
+            <a href="{% url 'resources_detail' resource.pk %}">{{ resource.resourceName }}</a><br>
+        </li>
+        {% empty %}
+        <li>No resources available at the moment.</li>
+        {% endfor %}
+    </ul>
+
+    <footer>
+        <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

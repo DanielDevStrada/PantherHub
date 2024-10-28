@@ -1,5 +1,6 @@
 from django.views import View
 from django.shortcuts import render, get_object_or_404, redirect
+from django.db.models.functions import Lower
 
 
 from ResourceFinder.models.resource import Resource
@@ -75,3 +76,10 @@ class ResourceDeleteView(View):
         resource =  get_object_or_404(Resource, pk=pk)
         resource.delete()
         return redirect('index')
+
+class AllResourcesView(View):
+    template_name = 'resources_all.html'
+
+    def get(self, request):
+        resources = Resource.objects.all().order_by(Lower('resourceName'))
+        return render(request, self.template_name, {'resources': resources})

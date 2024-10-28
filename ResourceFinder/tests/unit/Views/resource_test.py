@@ -151,3 +151,7 @@ class ResourceViewsTest(TestCase):
         response = self.client.post(reverse('resources_delete', kwargs={'pk': self.resource.pk}))
         self.assertEqual(response.status_code, 302)
         self.assertFalse(Resource.objects.filter(pk=self.resource.pk).exists())
+
+    def test_get_resources_all(self):
+        response = self.client.get(reverse('resources_all'))
+        self.assertEqual(response.status_code, 200)

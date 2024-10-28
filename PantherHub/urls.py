@@ -20,11 +20,12 @@ from django.urls import path
 from ResourceFinder.views import ResourceView
 from ResourceFinder.views import SurveyView
 from ResourceFinder.views import HomePageView
-from ResourceFinder.views.resource_view import ResourceUpdateView, ResourceDeleteView, ResourceCreateView
+from ResourceFinder.views.resource_view import ResourceUpdateView, ResourceDeleteView, ResourceCreateView, AllResourcesView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', HomePageView.as_view(), name='index'),
+    path('resources/all/', AllResourcesView.as_view(template_name='resources_all.html'), name='resources_all'),
     path('resources/', ResourceView.as_view(), name='resources'),
     path('resources/<int:pk>/', ResourceView.as_view(template_name='resources.html'), name='resources_detail'),
     path('resources/edit/<int:pk>/', ResourceUpdateView.as_view(template_name='resources_edit.html'), name='resources_edit'),
