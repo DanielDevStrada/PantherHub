@@ -56,6 +56,33 @@ h2 {
     margin-top: 5px;
     color: #f0f0f0;
 }
+.edit-btn {
+    background-color: #333;
+    color: #fff;
+    padding: 10px 15px;
+	margin-left: 0;
+    border: none;
+    cursor: pointer;
+	font-weight: bold;
+	transition: background-color 0.3s ease;
+}
+.edit-btn:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+.delete-btn {
+    background-color: #ff0f0f;
+    color: #333;
+    padding: 10px 15px;
+	margin-left: 0px;
+    border: none;
+    cursor: pointer;
+	font-weight: bold;
+	transition: background-color 0.3s ease;
+}
+.delete-btn:hover {
+    background-color: #CC0000;
+}
 img {
     max-width: 40%;
 }

@@ -52,7 +52,9 @@
                     <option value="online">Online</option>
                 </select>
                 <button class="search-btn">Search</button>
-                <button class="search-btn"><a href="{% url 'resources_all' %}">All Resources</a></button>
+                <a href="{% url 'resources_all' %}">
+                    <button class="search-btn">All Resources</button>
+                </a>
             </section>
 
             <section class="info-boxes">
