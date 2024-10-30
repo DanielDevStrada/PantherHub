@@ -18,7 +18,7 @@ class ResourceView(View):
 
     def get_all_resources(self, request):
         resources = Resource.objects.all()
-        return render(request, self.template_name, {'resources': resources})
+        return render(request, 'resources_all.html', {'resources': resources})
 
     def get_single_resource(self, request, pk):
         resource = get_object_or_404(Resource, pk=pk)
