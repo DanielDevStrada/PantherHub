@@ -13,7 +13,8 @@ class QuestionModelTest(TestCase):
             questionID=1,
             questionText=self.testQuestion,
             replies=["Red", "Blue", "Green"],
-            questionType=Question.QuestionTypes.MULTIPLE_CHOICE
+            resourceAnswers=["Red"],
+            questionType="Multiple Choice",
         )
 
     def test_WhenQuestionIsCreated_ThenAllAttributesShouldExist(self):
@@ -23,7 +24,9 @@ class QuestionModelTest(TestCase):
                          msg="Question questionText was not set correctly.")
         self.assertEqual(["Red", "Blue", "Green"], self.question.replies,
                          msg="Question replies was not set correctly.")
-        self.assertEqual(Question.QuestionTypes.MULTIPLE_CHOICE, self.question.questionType,
+        self.assertEqual(["Red"], self.question.resourceAnswers,
+                         msg="Question resourceAnswers was not set correctly.")
+        self.assertEqual("Multiple Choice", self.question.questionType,
                          msg="Question questionType was not set correctly.")
         self.assertEqual(True, self.question.isActive,
                          msg="Question isActive did not auto-populated to True.")

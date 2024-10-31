@@ -12,7 +12,7 @@ class HomePageView(View):
 
     def get(self, request):
         context = {
-            'recent_surveys': self.get_recent_surveys(),
+            'surveys': self.get_recent_surveys(),
             'suggested_resources': self.get_suggested_resources(),
             'news_updates': self.get_news_updates(),
             'departments': self.get_departments()

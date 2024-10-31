@@ -32,5 +32,5 @@ urlpatterns = [
     path('resources/delete/<int:pk>/', ResourceDeleteView.as_view(template_name='resources_delete.html'), name='resources_delete'),
     path('resources/create/', ResourceCreateView.as_view(template_name='resources_create.html'), name='resources_create'),
     path('surveys/', SurveyView.as_view(), name='surveys'),
-    path('surveys/<int:pk>/', SurveyView.as_view(template_name='surveys.html'), name='surveys_detail'),
+    path('surveys/<int:pk>/', SurveyView.as_view(), name='survey_detail'),
 ]

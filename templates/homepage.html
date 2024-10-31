@@ -52,9 +52,8 @@
                     <option value="online">Online</option>
                 </select>
                 <button class="search-btn">Search</button>
-                <a href="{% url 'resources_all' %}">
-                    <button class="search-btn">All Resources</button>
-                </a>
+                <button class="search-btn"><a href="{% url 'resources_all' %}">All Resources</a></button>
+                <button class="search-btn"><a href="{% url 'surveys' %}">All Surveys</a></button>
             </section>
 
             <section class="info-boxes">
@@ -63,8 +62,10 @@
                     <h3>Survey</h3>
                     <p>Participate in our latest surveys!</p>
                     <ul>
-                        {% for survey in recent_surveys %}
-                        <li><a href="{% url 'surveys_detail' survey.pk %}">Survey {{ survey.surveyID }}</a></li>
+                        {% for survey in surveys %}
+                        <li>
+                            <a href="{% url 'survey_detail' survey.pk %}">Survey {{ survey.surveyID }}</a>
+                        </li>
                         {% empty %}
                         <li>No surveys available at the moment.</li>
                         {% endfor %}
