@@ -21,7 +21,8 @@ class SurveyQuestionIntegrationTest(TestCase):
             questionID=1,
             questionText="What is your favorite color?",
             replies=["Red", "Green", "Blue"],
-            questionType=Question.QuestionTypes.MULTIPLE_CHOICE,
+            resourceAnswers=["Red"],
+            questionType="Multiple Choice",
             isActive=True
         )
         self.surveyQuestion = SurveyQuestion.objects.create(

@@ -55,7 +55,7 @@ def test_homepage_links(client):
     assert reverse('index') in response.content.decode(), "The homepage link was not found in the page content."
 
     resource_url = reverse('resources_detail', args=[resource.pk])
-    survey_url = reverse('surveys_detail', args=[survey.pk])
+    survey_url = reverse('survey_detail', args=[survey.pk])
 
     assert resource_url in response.content.decode(), f"Resource link '{resource_url}' was not found in the page content."
     assert survey_url in response.content.decode(), f"Survey link '{survey_url}' was not found in the page content."

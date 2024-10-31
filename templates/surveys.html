@@ -1,10 +1,50 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surveys</title>
+    <link rel="stylesheet" href="{% static 'resources.css' %}">
 </head>
 <body>
+    <div class="banner">
+        <a href="{% url 'index' %}">
+        <img src="{% static 'pantherhub_logo.png' %}" alt="UWM PantherHub">
+        </a>
+    </div>
 
+    {% if survey %}
+    <!-- Single Survey Form -->
+    <h1>Survey {{ survey.surveyID }}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+        {% endfor %}
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if resources %}
+    <h2>Recommended Resources</h2>
+    <ul>
+        {% for resource in resources %}
+        <li><a href="{% url 'resources_detail' resource.pk %}">{{ resource.resourceName }}</a></li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% else %}
+    <!-- List of Surveys -->
+    <h1>Available Surveys</h1>
+    <ul>
+        {% for survey in surveys %}
+        <li><a href="{% url 'survey_detail' survey.pk %}">Survey {{ survey.surveyID }}</a></li>
+        {% empty %}
+        <li>No surveys available at the moment.</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
 </body>
 </html>
+

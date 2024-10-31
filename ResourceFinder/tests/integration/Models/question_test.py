@@ -16,7 +16,8 @@ class QuestionIntegrationTest(TestCase):
             questionID=1,
             questionText="What is your favorite color?",
             replies='["Red", "Green", "Blue"]',
-            questionType=Question.QuestionTypes.MULTIPLE_CHOICE,
+            resourceAnswers=["Red"],
+            questionType="Multiple Choice",
             isActive=True
         )
         self.survey = Survey.objects.create(
@@ -58,7 +59,8 @@ class QuestionIntegrationTest(TestCase):
             questionID=2,
             questionText="What is your age?",
             replies='["<18", "18-24", "25-34", "35+"]',
-            questionType=Question.QuestionTypes.MULTIPLE_CHOICE,
+            resourceAnswers=["18-24"],
+            questionType="Multiple Choice",
             isActive=True
         )
         SurveyQuestion.objects.create(
