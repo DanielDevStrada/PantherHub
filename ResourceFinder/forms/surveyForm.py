@@ -8,8 +8,17 @@ class SurveyForm(forms.Form):
             field_name = f'question_{question.pk}'
             choices = [(reply, reply) for reply in question.replies]
             label = f"{question.questionText} ({question.questionType})"
-            self.fields[field_name] = forms.MultipleChoiceField(
+
+            # multiple-choice answers
+            # self.fields[field_name] = forms.MultipleChoiceField(
+            #     label=label,
+            #     choices=choices,
+            #     widget=forms.CheckboxSelectMultiple
+            # )
+
+            # single-choice answers
+            self.fields[field_name] = forms.ChoiceField(
                 label=label,
                 choices=choices,
-                widget=forms.CheckboxSelectMultiple
+                widget=forms.RadioSelect
             )

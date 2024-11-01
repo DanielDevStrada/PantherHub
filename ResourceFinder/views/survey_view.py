@@ -46,10 +46,9 @@ class SurveyView(View):
             question_id = int(field_name.split('_')[1])
             question = Question.objects.get(pk=question_id)
 
-            if set(answer) == set(question.resourceAnswers):
+            if answer in question.resourceAnswers:
                 question_ids_with_exact_match.add(question_id)
 
-        # Find resources associated with questions that had exact matches
         resource_ids = set()
         for question_id in question_ids_with_exact_match:
             survey_questions = SurveyQuestion.objects.filter(questionID_id=question_id)
