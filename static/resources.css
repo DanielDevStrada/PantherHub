@@ -1,22 +1,31 @@
+:root {
+    --antiflash-white: #f0f0f0;
+    --jet: #333;
+    --mikado-yellow: #f8bf03;
+    --white: #fff;
+}
+
 body {
     font-family: Arial, sans-serif;
-    margin: 20px;
-    background-color: #f0f0f0;
+    background-color: var(--antiflash-white);
+    margin: 0;
+    padding: 0;
+    min-width: 607px;
 }
 .banner {
-    background-color: #333333;
+    background-color: var(--jet);
     padding: 20px;
 }
 ul li {
     margin: 20px 0;
 }
 h1 {
-    color: #333333;
+    color: var(--jet);
     text-align: center;
     width: 65%;
 }
 h2 {
-    color: #333333;
+    color: var(--jet);
     text-align: center;
     margin: 20px;
 }
@@ -32,8 +41,8 @@ h2 {
     gap: 20px;
 }
 .resource-background {
-    background-color: #f8bf03;
-    margin: 10px 0;
+    background-color: var(--mikado-yellow);
+    margin: 10px 0px 0px 30px;
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -41,8 +50,8 @@ h2 {
     width: 65%;
 }
 .similar-resources {
-    background-color: #ffffff;
-    border-color: #333333;
+    background-color: var(--white);
+    border-color: var(--jet);
     border-width: 1px;
     border-style: solid;
     margin: 10px 0;
@@ -50,11 +59,11 @@ h2 {
 }
 .resource-info {
     font-weight: bold;
-    color: #333333;
+    color: var(--jet);
 }
 .resource-description {
     margin-top: 5px;
-    color: #f0f0f0;
+    color: var(--antiflash-white);
 }
 .buttons-position {
     position: fixed;
@@ -86,11 +95,11 @@ h2 {
     background-color: #BB0000;
 }
 img {
-    max-width: 40%;
+    max-width: 30%;
 }
 footer {
-    background-color: #333;
-    color: #fff;
+    background-color: var(--jet);
+    color: var(--white);
     text-align: center;
     padding: 2px 0;
     position: fixed;

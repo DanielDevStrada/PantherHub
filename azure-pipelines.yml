@@ -55,6 +55,12 @@ jobs:
       poetry run pytest --junitxml=report.xml --cov=./ --cov-report=xml:coverage.xml
     displayName: 'Run All Tests'
 
+  - script: |
+      cd frontend/src
+      npm install
+      npm run test -- --coverage --coverageReporters=text-lcov > lcov.info
+    displayName: 'Run Jest Tests'
+
   # Check if tests passed
   - task: PublishTestResults@2
     inputs:
@@ -72,7 +78,8 @@ jobs:
         sonar.login=$(SONAR_TOKEN)
         sonar.python.coverage.reportPaths=coverage.xml
         sonar.python.xunit.reportPath=report.xml
-    displayName: 'Prepare Analysis Configuration'
+        sonar.javascript.lcov.reportPaths=frontend/src/lcov.info
+      displayName: 'Prepare Analysis Configuration'
     condition: succeeded()
     env:
       SONAR_TOKEN: $(SONAR_TOKEN)
