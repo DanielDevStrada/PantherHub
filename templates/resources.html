@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resource Name</title>
+    <title>{{ resource.resourceName }}</title>
     <link rel="stylesheet" href="{% static 'resources.css' %}">
 </head>
 <body>
     <div class="banner">
-        <a href="{% url 'index' %}"> 
+        <a href="{% url 'index' %}">
         <img src="{% static 'pantherhub_logo.png' %}" alt="UWM PantherHub">
         </a>
     </div>
@@ -36,7 +36,13 @@
             </div>
         </div>
     </div>
+    <div class="buttons-position">
+        <a href="{% url 'resources_edit' resource.pk %}">
+            <button class="edit-btn">Edit</button></a>
 
+        <a href="{% url 'resources_delete' resource.pk %}">
+            <button class="delete-btn">Delete</button></a>
+    </div>
     <footer>
         <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
     </footer>
