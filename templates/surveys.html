@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Surveys</title>
-    <link rel="stylesheet" href="{% static 'resources.css' %}">
+    <link rel="stylesheet" href="{% static 'surveys.css' %}">
 </head>
 <body>
     <div class="banner">
@@ -14,7 +14,6 @@
         </a>
     </div>
 
-    {% if survey %}
     <!-- Single Survey Form -->
     <h1>Survey {{ survey.surveyID }}</h1>
     <form method="post">
@@ -34,17 +33,7 @@
         {% endfor %}
     </ul>
     {% endif %}
-    {% else %}
-    <!-- List of Surveys -->
-    <h1>Available Surveys</h1>
-    <ul>
-        {% for survey in surveys %}
-        <li><a href="{% url 'survey_detail' survey.pk %}">Survey {{ survey.surveyID }}</a></li>
-        {% empty %}
-        <li>No surveys available at the moment.</li>
-        {% endfor %}
-    </ul>
-    {% endif %}
+
 </body>
 </html>
 

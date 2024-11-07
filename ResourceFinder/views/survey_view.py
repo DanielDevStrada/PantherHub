@@ -18,7 +18,7 @@ class SurveyView(View):
 
     def get_all_surveys(self, request):
         surveys = Survey.objects.filter(isActive=True)
-        return render(request, self.template_name, {'surveys': surveys})
+        return render(request, 'surveys_all.html', {'surveys': surveys})
 
     def get_single_survey(self, request, pk):
         survey = get_object_or_404(Survey, pk=pk)
@@ -59,3 +59,9 @@ class SurveyView(View):
         resources = Resource.objects.filter(pk__in=resource_ids)
         return resources
 
+class AllSurveys(View):
+    template_name = 'surveys_all.html'
+
+    def get(self, request):
+        surveys = Survey.objects.filter(isActive=True)
+        return render(request, self.template_name, {'surveys': surveys})

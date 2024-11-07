@@ -48,6 +48,10 @@ class SurveyViewsTest(TestCase):
         response = self.client.get(reverse('surveys'))
         self.assertEqual(response.status_code, 200)
 
+    def test_get_all_surveys_all(self):
+        response = self.client.get(reverse('surveys_all'))
+        self.assertEqual(response.status_code, 200)
+
     def test_get_single_survey(self):
         response = self.client.get(reverse('survey_detail', kwargs={'pk': self.survey.pk}))
         self.assertEqual(response.status_code, 200)
