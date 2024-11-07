@@ -3,13 +3,15 @@ import os
 import django
 from django.test import TestCase
 from django.urls import reverse
-from ResourceFinder.models.resource import Resource
-from ResourceFinder.models.survey import Survey
-from ResourceFinder.models.department import Department
+
 
 
 os.environ['DJANGO_SETTINGS_MODULE'] = 'PantherHub.settings'
 django.setup()
+from ResourceFinder.models.resource import Resource
+from ResourceFinder.models.survey import Survey
+from ResourceFinder.models.department import Department
+
 
 @pytest.mark.django_db
 def test_homepage_and_styling(client):
@@ -21,7 +23,7 @@ def test_homepage_and_styling(client):
     assert 'homepage.html' in [template.name for template in
                                response.templates], "'homepage.html' template was not used in the response"
     assert b'<link rel="stylesheet" href="/static/homepage.css"' in response.content, "Stylesheet link '/static/homepage.css' not found in response content"
-    assert b'<script type="module" src="/static/src/components/homepage.js"></script>' in response.content, "Script tag '/static/homepage.js' not found in response content"
+    assert b'<script type="module" src="/static/homepage.js"></script>' in response.content, "Script tag '/static/homepage.js' not found in response content"
 
 
 
@@ -31,7 +33,7 @@ def test_homepage_contains_dynamic_content(client):
 
     department = Department.objects.create(departmentName='Library')
     Resource.objects.create(resourceName='Books', department=department)
-    survey = Survey.objects.create(surveyID='1')
+    Survey.objects.create(surveyID='1')
 
     client.login(username='aranvsaxena', password='arnav')
 

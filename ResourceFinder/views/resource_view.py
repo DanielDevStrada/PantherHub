@@ -1,3 +1,4 @@
+from django.http import HttpResponse, JsonResponse
 from django.views import View
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models.functions import Lower
@@ -75,7 +76,7 @@ class ResourceDeleteView(View):
     def post(self, request, pk):
         resource =  get_object_or_404(Resource, pk=pk)
         resource.delete()
-        return redirect('index')
+        return redirect('resources_all')
 
 class AllResourcesView(View):
     template_name = 'resources_all.html'
@@ -83,3 +84,10 @@ class AllResourcesView(View):
     def get(self, request):
         resources = Resource.objects.all().order_by(Lower('resourceName'))
         return render(request, self.template_name, {'resources': resources})
+
+    def post(self, request):
+        form = ResourceModelForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('resources_all')
+        return render(request, 'resources_create.html', {'form': form})

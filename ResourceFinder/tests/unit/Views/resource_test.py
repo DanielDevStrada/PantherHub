@@ -155,3 +155,15 @@ class ResourceViewsTest(TestCase):
     def test_get_resources_all(self):
         response = self.client.get(reverse('resources_all'))
         self.assertEqual(response.status_code, 200)
+
+    def test_post_resources_all(self):
+        create_data = {
+            'resourceName': "Created Resource",
+            'department': self.department1.pk,
+            'resourcePhone': "(346)651-2308",
+            'resourceAddress': "004 S. Create Rd.",
+            'resourceDescription': "Created Description"
+        }
+        response = self.client.post(reverse('resources_all'), data=create_data)
+        self.assertEqual(response.status_code, 302)
+        self.assertRedirects(response, reverse('resources_all'))

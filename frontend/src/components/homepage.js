@@ -11,4 +11,4 @@ function setupFolderToggle() {
     });
 }
 
-module.exports = { setupFolderToggle };
+export { setupFolderToggle };
