@@ -38,3 +38,5 @@ class SurveyQuestionModelTest(TestCase):
                             msg="SurveyQuestion questionID was not set.")
         self.assertIsNotNone(self.surveyQuestion.createdOn,
                              msg="The createdOn field should be auto-populated but it is None.")
+        self.assertEqual("1", str(self.surveyQuestion),
+                         msg="String representation of surveyQuestion model is incorrect.")

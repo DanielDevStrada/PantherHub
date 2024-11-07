@@ -11,10 +11,6 @@ class ResourceViewsTest(TestCase):
 
     def setUp(self):
         self.client = Client()
-        self.survey = Survey.objects.create(
-            resourceName=None,
-            isActive=True
-        )
         self.department1 = Department.objects.create(
             departmentName="Dep of Testing",
             departmentPhone="(109)876-5432",
@@ -33,10 +29,6 @@ class ResourceViewsTest(TestCase):
             resourcePhone="(098)765-4321",
             resourceAddress="001 W. Test Rd."
         )
-
-    def test_get_all_resources(self):
-        response = self.client.get(reverse('resources'))
-        self.assertEqual(response.status_code, 200)
 
     def test_get_single_resource(self):
         response = self.client.get(reverse('resources_detail', kwargs={'pk': self.resource.pk}))
@@ -105,6 +97,13 @@ class ResourceViewsTest(TestCase):
         response = self.client.post(reverse('resources_edit', kwargs={'pk': self.resource.pk}), data=update_data)
         self.assertEqual(response.status_code, 302)
 
+    def test_post_resource_update_invalid_data(self):
+        update_data = {}
+
+        response = self.client.post(reverse('resources_edit', kwargs={'pk': self.resource.pk}), data=update_data)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'This field is required')
+
     def test_get_resource_create(self):
         response = self.client.get(reverse('resources_create'))
         self.assertEqual(response.status_code, 200)
@@ -138,6 +137,13 @@ class ResourceViewsTest(TestCase):
 
         response = self.client.post(reverse('resources_create'), data=create_data)
         self.assertEqual(response.status_code, 302)
+
+    def test_post_resource_create_invalid_data(self):
+        create_data = {}
+
+        response = self.client.post(reverse('resources_create'), data=create_data)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'This field is required')
 
     def test_get_resource_delete(self):
         response = self.client.get(reverse('resources_delete', kwargs={'pk': self.resource.pk}))

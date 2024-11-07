@@ -11,17 +11,7 @@ from ResourceFinder.forms.resourceForm import ResourceModelForm
 class ResourceView(View):
     template_name = 'resources.html'
 
-    def get(self, request, pk=None):
-        if pk is not None:
-            return self.get_single_resource(request, pk)
-        else:
-            return self.get_all_resources(request)
-
-    def get_all_resources(self, request):
-        resources = Resource.objects.all()
-        return render(request, 'resources_all.html', {'resources': resources})
-
-    def get_single_resource(self, request, pk):
+    def get(self, request, pk):
         resource = get_object_or_404(Resource, pk=pk)
 
         other_resources = Resource.objects.exclude(pk=pk)
