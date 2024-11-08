@@ -1,10 +1,10 @@
-const { setupFolderToggle } = require('../components/homepage.js');
+const { setupFolderToggle } = require('../pages/homepage.js');
 
 describe('setupFolderToggle', () => {
     beforeEach(() => {
         document.body.innerHTML = `
             <div>
-                <button class="folder-btn">Toggle</button>
+                <button class="folder-btn">Toggle <span class="arrow">▶</span></button>
                 <ul style="display: none;">
                     <li>Item 1</li>
                     <li>Item 2</li>
@@ -15,45 +15,53 @@ describe('setupFolderToggle', () => {
         setupFolderToggle();
     });
 
-    test('should toggle nested list display on button click', () => {
+    test('should toggle nested list display and arrow icon on button click', () => {
         const button = document.querySelector('.folder-btn');
         const nestedList = button.nextElementSibling;
+        const arrow = button.querySelector('.arrow');
 
+        // assert
         expect(nestedList.style.display).toBe('none');
-        expect(button.classList.contains('expanded')).toBe(false);
+        expect(arrow.textContent).toBe('▶');
 
+        // act
         button.click();
 
+        // assert
         expect(nestedList.style.display).toBe('block');
-        expect(button.classList.contains('expanded')).toBe(true);
+        expect(arrow.textContent).toBe('▼');
 
+        // act
         button.click();
 
+        // assert
         expect(nestedList.style.display).toBe('none');
-        expect(button.classList.contains('expanded')).toBe(false);
+        expect(arrow.textContent).toBe('▶');
     });
 
     test('should not throw error if no nested list', () => {
         document.body.innerHTML = `
             <div>
-                <button class="folder-btn">Toggle</button>
+                <button class="folder-btn">Toggle <span class="arrow">▶</span></button>
             </div>
         `;
 
         setupFolderToggle();
 
         const button = document.querySelector('.folder-btn');
+
+        // act and assert
         expect(() => button.click()).not.toThrow();
     });
 
     test('should handle multiple buttons', () => {
         document.body.innerHTML = `
             <div>
-                <button class="folder-btn">Toggle 1</button>
+                <button class="folder-btn">Toggle 1 <span class="arrow">▶</span></button>
                 <ul style="display: none;">
                     <li>Item 1</li>
                 </ul>
-                <button class="folder-btn">Toggle 2</button>
+                <button class="folder-btn">Toggle 2 <span class="arrow">▶</span></button>
                 <ul style="display: none;">
                     <li>Item 2</li>
                 </ul>
@@ -64,13 +72,20 @@ describe('setupFolderToggle', () => {
 
         const buttons = document.querySelectorAll('.folder-btn');
         const nestedLists = document.querySelectorAll('ul');
+        const arrows = document.querySelectorAll('.arrow');
 
+        // act
         buttons[0].click();
-        expect(nestedLists[0].style.display).toBe('block');
-        expect(buttons[0].classList.contains('expanded')).toBe(true);
 
+        // assert
+        expect(nestedLists[0].style.display).toBe('block');
+        expect(arrows[0].textContent).toBe('▼');
+
+        // act
         buttons[1].click();
+
+        // assert
         expect(nestedLists[1].style.display).toBe('block');
-        expect(buttons[1].classList.contains('expanded')).toBe(true);
+        expect(arrows[1].textContent).toBe('▼');
     });
 });

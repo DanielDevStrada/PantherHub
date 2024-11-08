@@ -23,7 +23,7 @@ def test_homepage_and_styling(client):
     assert 'homepage.html' in [template.name for template in
                                response.templates], "'homepage.html' template was not used in the response"
     assert b'<link rel="stylesheet" href="/static/homepage.css"' in response.content, "Stylesheet link '/static/homepage.css' not found in response content"
-    assert b'<script type="module" src="/static/homepage.js"></script>' in response.content, "Script tag '/static/homepage.js' not found in response content"
+    assert b'<script type="module" src="/static/pages/homepage.js"></script>' in response.content, "Script tag '/static/pages/homepage.js' not found in response content"
 
 
 

@@ -1,5 +1,4 @@
-import Modal from '../components/modal';
-import '../components/resources_all';
+import { initializeModal, resetModalInstance } from '../pages/resources_all';
 
 describe('resources_all.js functionality', () => {
     beforeEach(() => {
@@ -12,15 +11,22 @@ describe('resources_all.js functionality', () => {
                 </div>
             </div>
         `;
+
+        resetModalInstance();
+
+        initializeModal();
+    });
+
+    afterEach(() => {
+        document.body.innerHTML = '';  // Clear DOM
+        jest.clearAllMocks();          // Clear mocks
+        resetModalInstance();          // Reset modal instance
     });
 
     it('should instantiate Modal and open the modal on button click', async () => {
         global.fetch = jest.fn().mockResolvedValue({
             text: () => Promise.resolve('<p>Modal Content</p>'),
         });
-
-        // Simulate DOMContentLoaded event
-        document.dispatchEvent(new Event('DOMContentLoaded'));
 
         const button = document.querySelector('.create-btn');
         button.click();
@@ -31,7 +37,7 @@ describe('resources_all.js functionality', () => {
         expect(modalDialog.innerHTML).toBe('<p>Modal Content</p>');
 
         const modalElement = document.querySelector('.modal');
-        expect(modalElement.style.display).toBe('block');
+        expect(window.getComputedStyle(modalElement).display).toBe('block');
     });
 
     it('should close the modal when the close button is clicked', async () => {
@@ -39,22 +45,19 @@ describe('resources_all.js functionality', () => {
             text: () => Promise.resolve('<p>Modal Content</p>'),
         });
 
-        // Simulate DOMContentLoaded event
-        document.dispatchEvent(new Event('DOMContentLoaded'));
-
         const button = document.querySelector('.create-btn');
         button.click();
 
         await new Promise(process.nextTick);
 
         const modalElement = document.querySelector('.modal');
-        expect(modalElement.style.display).toBe('block');
+        expect(window.getComputedStyle(modalElement).display).toBe('block');
 
         const closeButton = document.querySelector('.close');
         closeButton.click();
 
         await new Promise(process.nextTick);
 
-        expect(modalElement.style.display).toBe('none');
+        expect(window.getComputedStyle(modalElement).display).toBe('none');
     });
 });

@@ -13,6 +13,11 @@ describe('Modal functionality', () => {
         `;
     });
 
+afterEach(() => {
+    document.body.innerHTML = '';  // Reset the DOM after each test
+    jest.clearAllMocks();  // Clear any mock state
+});
+
     it('should open the modal and load content on button click', async () => {
         global.fetch = jest.fn().mockResolvedValue({
             text: () => Promise.resolve('<p>Modal Content</p>'),

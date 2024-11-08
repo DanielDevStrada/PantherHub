@@ -14,13 +14,7 @@
         <div class="title">
             <a href="{% url 'index' %}"><img class="titleimg" src="{% static 'pantherhub-logo-black.png' %}" alt="UWM PantherHub logo"></a>
         </div>
-        <p>Welcome, (Name)!</p>
-        <div class="login">
-            <form action="/homepage/" method="post">
-                {% csrf_token %}
-                <button type="submit" name="navigation" value="login">Login</button>
-            </form>
-        </div>
+        <p>Welcome, panthers!</p>
     </header>
 
     <div class="container">
@@ -109,6 +103,6 @@
         <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
     </footer>
     
-    <script type="module" src="{% static 'homepage.js' %}"></script>
+    <script type="module" src="{% static '/pages/homepage.js' %}"></script>
 </body>
 </html>
