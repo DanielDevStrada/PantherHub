@@ -20,16 +20,19 @@ from django.urls import path
 from ResourceFinder.views import ResourceView
 from ResourceFinder.views import SurveyView
 from ResourceFinder.views import HomePageView
-from ResourceFinder.views.resource_view import ResourceUpdateView, ResourceDeleteView, ResourceCreateView
+from ResourceFinder.views.resource_view import ResourceUpdateView, ResourceDeleteView, ResourceCreateView, AllResourcesView
+from ResourceFinder.views.survey_view import AllSurveys
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', HomePageView.as_view(), name='index'),
+    path('resources/all/', AllResourcesView.as_view(template_name='resources_all.html'), name='resources_all'),
     path('resources/', ResourceView.as_view(), name='resources'),
     path('resources/<int:pk>/', ResourceView.as_view(template_name='resources.html'), name='resources_detail'),
-    path('resources/<int:pk>/edit/', ResourceUpdateView.as_view(template_name='resources_edit.html'), name='resources_edit'),
-    path('resources/<int:pk>/delete/', ResourceDeleteView.as_view(template_name='resources_delete.html'), name='resources_delete'),
-    path('resources/new/', ResourceCreateView.as_view(template_name='resources_create.html'), name='resources_create'),
+    path('resources/edit/<int:pk>/', ResourceUpdateView.as_view(template_name='resources_edit.html'), name='resources_edit'),
+    path('resources/delete/<int:pk>/', ResourceDeleteView.as_view(template_name='resources_delete.html'), name='resources_delete'),
+    path('resources/create/', ResourceCreateView.as_view(template_name='resources_create.html'), name='resources_create'),
+    path('surveys/all/', AllSurveys.as_view(template_name='surveys_all.html'), name='surveys_all'),
     path('surveys/', SurveyView.as_view(), name='surveys'),
-    path('surveys/<int:pk>/', SurveyView.as_view(template_name='surveys.html'), name='surveys_detail'),
+    path('surveys/<int:pk>/', SurveyView.as_view(template_name='surveys.html'), name='survey_detail'),
 ]

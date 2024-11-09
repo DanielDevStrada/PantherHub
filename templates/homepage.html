@@ -14,13 +14,7 @@
         <div class="title">
             <a href="{% url 'index' %}"><img class="titleimg" src="{% static 'pantherhub-logo-black.png' %}" alt="UWM PantherHub logo"></a>
         </div>
-        <p>Welcome, (Name)!</p>
-        <div class="login">
-            <form action="/homepage/" method="post">
-                {% csrf_token %}
-                <button type="submit" name="navigation" value="login">Login</button>
-            </form>
-        </div>
+        <p>Welcome, panthers!</p>
     </header>
 
     <div class="container">
@@ -52,6 +46,12 @@
                     <option value="online">Online</option>
                 </select>
                 <button class="search-btn">Search</button>
+                <a href="{% url 'resources_all' %}">
+                    <button class="search-btn">All Resources</button>
+                </a>
+                <a href="{% url 'surveys_all' %}">
+                    <button class="search-btn">All Surveys</button>
+                </a>
             </section>
 
             <section class="info-boxes">
@@ -60,8 +60,10 @@
                     <h3>Survey</h3>
                     <p>Participate in our latest surveys!</p>
                     <ul>
-                        {% for survey in recent_surveys %}
-                        <li><a href="{% url 'surveys_detail' survey.pk %}">Survey {{ survey.surveyID }}</a></li>
+                        {% for survey in surveys %}
+                        <li>
+                            <a href="{% url 'survey_detail' survey.pk %}">Survey {{ survey.surveyID }}</a>
+                        </li>
                         {% empty %}
                         <li>No surveys available at the moment.</li>
                         {% endfor %}
@@ -100,7 +102,7 @@
 	<footer>
         <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
     </footer>
-
-    <script src="{% static 'homepage.js' %}"></script>
+    
+    <script type="module" src="{% static '/pages/homepage.js' %}"></script>
 </body>
 </html>

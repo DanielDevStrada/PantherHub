@@ -30,6 +30,7 @@ Activate the virtual environment:
 poetry shell
 
 Set up the database:
+python manage.py makemigrations
 python manage.py migrate
 
 Create a superuser:

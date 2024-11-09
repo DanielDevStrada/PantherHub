@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Resources</title>
+    <link rel="stylesheet" href="{% static 'resources_all.css' %}">
+</head>
+
+<body>
+    <div class="banner">
+        <a href="{% url 'index' %}">
+            <img src="{% static 'pantherhub_logo.png' %}" alt="UWM PantherHub">
+        </a>
+    </div>
+    <h1>All Resources</h1>
+
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="createDialog" class="modal-dialog"></div>
+        </div>
+    </div>
+
+<button class="create-btn modal-trigger" data-url="{% url "resources_create" %}">
+    Create Resource
+</button>
+    <ul>
+        {% for resource in resources %}
+        <li>
+            <a href="{% url 'resources_detail' resource.pk %}">{{ resource.resourceName }}</a>
+        </li>
+        {% empty %}
+        <li>No resources available at the moment.</li>
+        {% endfor %}
+    </ul>
+    <footer>
+        <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
+    </footer>
+    <script type="module" src="{% static 'pages/resources_all.js' %}"></script>
+</body>
+</html>

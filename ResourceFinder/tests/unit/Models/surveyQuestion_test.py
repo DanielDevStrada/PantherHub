@@ -20,7 +20,8 @@ class SurveyQuestionModelTest(TestCase):
             questionID=1,
             questionText="What is your favorite color?",
             replies=["Red", "Blue", "Green"],
-            questionType=Question.QuestionTypes.MULTIPLE_CHOICE
+            resourceAnswers=["Red"],
+            questionType="Multiple Choice"
         )
         self.surveyQuestion = SurveyQuestion.objects.create(
             surveyQuestionID=1,
@@ -37,3 +38,5 @@ class SurveyQuestionModelTest(TestCase):
                             msg="SurveyQuestion questionID was not set.")
         self.assertIsNotNone(self.surveyQuestion.createdOn,
                              msg="The createdOn field should be auto-populated but it is None.")
+        self.assertEqual("1", str(self.surveyQuestion),
+                         msg="String representation of surveyQuestion model is incorrect.")

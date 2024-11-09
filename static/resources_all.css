@@ -1,0 +1,110 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f0f0f0;
+}
+.banner {
+    background-color: #333333;
+    padding: 20px;
+}
+
+.close {
+    position: absolute; /* Position the close button within the modal */
+    right: 15px;
+    top: 15px;
+    font-size: 28px;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.create-btn {
+    background-color: #f8bf03;
+    color: #333;
+    padding: 10px 15px;
+	margin-left: 0px;
+    border: none;
+    cursor: pointer;
+	font-weight: bold;
+	transition: background-color 0.3s ease;
+}
+.create-btn:hover {
+    background-color: #333;
+    color: #f8bf03;
+}
+ul li {
+    margin: 20px 0;
+}
+h1 {
+    color: #333333;
+    text-align: center;
+    padding-top: 10px;
+}
+img {
+    max-width: 40%;
+}
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 2px 0;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    font-weight: bold;
+}
+
+/* Add styles for the modal */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    margin: 15% auto;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #888;
+    width: 50%;
+    position: relative;
+}
+
+.cancel-btn {
+    background-color: #f44336; /* Red */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.modal-dialog form input,
+.modal-dialog form textarea,
+.modal-dialog form select {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 10px;
+    padding: 10px;
+    box-sizing: border-box;
+}

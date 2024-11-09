@@ -10,5 +10,10 @@ Are you sure you wish to delete?<br>
     {% csrf_token %}
     <button type="submit">delete</button>
 </form>
+<p>
+    <a href="{% url 'index' %}">
+        <button>Cancel</button>
+    </a>
+</p>
 </body>
 </html>
