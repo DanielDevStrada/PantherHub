@@ -99,13 +99,3 @@ jobs:
     condition: always()
 
 
-  - task: AzureWebApp@1
-    inputs:
-      azureSubscription: 'Azure for Students(c5784d85-9fa3-4667-a78d-bb6ec2e3cb2b)'
-      appType: 'webApp'
-      appName: 'pantherhub'
-      deployToSlotOrASE: true
-      resourceGroupName: 'RG-PantherHub'
-      slotName: 'production'
-      package: '$(System.DefaultWorkingDirectory)/**/*.zip'
-      deploymentMethod: 'auto'
