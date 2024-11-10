@@ -2,13 +2,7 @@ trigger:
   branches:
     include:
       - main
-      - development
 
-pr:
-  branches:
-    include:
-      - main
-      - development
 
 pool:
   vmImage: 'ubuntu-latest'
@@ -56,6 +50,11 @@ jobs:
     displayName: 'Run All Tests'
 
   - script: |
+      kill $SERVER_PID
+    displayName: 'Stop Django Development Server'
+    condition: always()
+
+  - script: |
       cd frontend/src
       npm install
       npm run test -- --coverage --coverageReporters=text-lcov > lcov.info
@@ -79,7 +78,7 @@ jobs:
         sonar.python.coverage.reportPaths=coverage.xml
         sonar.python.xunit.reportPath=report.xml
         sonar.javascript.lcov.reportPaths=frontend/src/lcov.info
-      displayName: 'Prepare Analysis Configuration'
+    displayName: 'Prepare Analysis Configuration'
     condition: succeeded()
     env:
       SONAR_TOKEN: $(SONAR_TOKEN)
@@ -103,3 +102,15 @@ jobs:
       fi
     displayName: 'Check Quality Gate'
     condition: always()
+
+
+  - task: AzureWebApp@1
+    inputs:
+      azureSubscription: 'Azure for Students(c5784d85-9fa3-4667-a78d-bb6ec2e3cb2b)'
+      appType: 'webApp'
+      appName: 'pantherhub'
+      deployToSlotOrASE: true
+      resourceGroupName: 'RG-PantherHub'
+      slotName: 'production'
+      package: '$(System.DefaultWorkingDirectory)/**/*.zip'
+      deploymentMethod: 'auto'
