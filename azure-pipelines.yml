@@ -50,11 +50,6 @@ jobs:
     displayName: 'Run All Tests'
 
   - script: |
-      kill $SERVER_PID
-    displayName: 'Stop Django Development Server'
-    condition: always()
-
-  - script: |
       cd frontend/src
       npm install
       npm run test -- --coverage --coverageReporters=text-lcov > lcov.info
