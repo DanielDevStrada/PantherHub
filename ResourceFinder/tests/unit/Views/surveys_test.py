@@ -113,6 +113,7 @@ class SurveyViewsTest(TestCase):
                 f'question_{question2.pk}': 'Red'
             }
         )
+
         self.assertEqual(response.status_code, 200)
         self.assertIn('resources', response.context, "Resources should be in context for valid matches")
         self.assertTrue(response.context['resources'].exists(), "Resources should be returned for multiple matching answers")

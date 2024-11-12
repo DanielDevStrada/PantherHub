@@ -22,6 +22,8 @@ from ResourceFinder.views import SurveyView
 from ResourceFinder.views import HomePageView
 from ResourceFinder.views.resource_view import ResourceUpdateView, ResourceDeleteView, ResourceCreateView, AllResourcesView
 from ResourceFinder.views.survey_view import AllSurveys
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -36,3 +38,7 @@ urlpatterns = [
     path('surveys/', SurveyView.as_view(), name='surveys'),
     path('surveys/<int:pk>/', SurveyView.as_view(template_name='surveys.html'), name='survey_detail'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

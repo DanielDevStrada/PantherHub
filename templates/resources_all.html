@@ -5,13 +5,14 @@
 <head>
     <meta charset="UTF-8">
     <title>All Resources</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'pantherhub-favicon.png' %}">
     <link rel="stylesheet" href="{% static 'resources_all.css' %}">
 </head>
 
 <body>
     <div class="banner">
         <a href="{% url 'index' %}">
-            <img src="{% static 'pantherhub_logo.png' %}" alt="UWM PantherHub">
+            <img src="{% static 'pantherhub-logo-yellow.png' %}" alt="UWM PantherHub">
         </a>
     </div>
     <h1>All Resources</h1>
@@ -23,14 +24,18 @@
         </div>
     </div>
 
+<div class="button-container">
 <button class="create-btn modal-trigger" data-url="{% url "resources_create" %}">
     Create Resource
 </button>
+</div>
     <ul>
         {% for resource in resources %}
-        <li>
-            <a href="{% url 'resources_detail' resource.pk %}">{{ resource.resourceName }}</a>
-        </li>
+        <a href="{% url 'resources_detail' resource.pk %}">
+            <li>
+                {{ resource.resourceName }}
+            </li>
+        </a>
         {% empty %}
         <li>No resources available at the moment.</li>
         {% endfor %}

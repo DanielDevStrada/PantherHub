@@ -1,66 +1,111 @@
+:root {
+    --antiflash-white: #f0f0f0;
+    --jet: #333;
+    --mikado-yellow: #f8bf03;
+    --palegoldenrod: #eee8aa;
+    --white: #fff;
+    --lawngreen: #7cfc00;
+    --limegreen: #32cd32;
+    --darkgray: #a9a9a9;
+    --gray: #808080;
+    --tomato: #ff6347;
+    --firebrick: #b22222;
+    --brown: #a52a2a;
+}
 body {
     font-family: Arial, sans-serif;
-    margin: 20px;
-    background-color: #f0f0f0;
+    background-color: var(--antiflash-white);
+    margin: 0;
+    padding: 0;
+    min-width: 607px;
 }
 .banner {
-    background-color: #333333;
-    padding: 20px;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: var(--jet);
 }
-
+.banner a {
+    text-decoration: none;
+}
+.banner img {
+    height: 50px;
+    width: auto;
+}
 .close {
-    position: absolute; /* Position the close button within the modal */
+    position: absolute;
     right: 15px;
     top: 15px;
     font-size: 28px;
-    color: #aaa;
+    color: var(--darkgray);
     cursor: pointer;
 }
-
 .close:hover,
 .close:focus {
     color: black;
     cursor: pointer;
     text-decoration: none;
 }
-
-.create-btn {
-    background-color: #f8bf03;
-    color: #333;
-    padding: 10px 15px;
-	margin-left: 0px;
-    border: none;
-    cursor: pointer;
-	font-weight: bold;
-	transition: background-color 0.3s ease;
-}
-.create-btn:hover {
-    background-color: #333;
-    color: #f8bf03;
-}
-ul li {
+.button-container {
+    text-align: center;
     margin: 20px 0;
 }
-h1 {
-    color: #333333;
-    text-align: center;
-    padding-top: 10px;
+.create-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--white);
+    background-color: var(--mikado-yellow);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
 }
-img {
-    max-width: 40%;
+.create-btn:hover {
+    background-color: var(--lawngreen);
+    transform: scale(1.05);
+}
+.create-btn:active {
+    background-color: var(--limegreen);
+}
+ul {
+    list-style-type: none;
+    max-width: 600px;
+    margin: 0 auto 20px;
+    padding: 0;
+}
+ul li {
+    background-color: white;
+    border: 1px solid var(--white);
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+ul li:hover {
+    background-color: var(--palegoldenrod);
+}
+ul a {
+    text-decoration: none;
+    color: var(--jet);
+    font-weight: bold;
+}
+h1 {
+    font-size: 2rem;
+    text-align: center;
+    margin: 20px 0;
+    color: var(--jet);
 }
 footer {
-    background-color: #333;
-    color: #fff;
+    background-color: var(--jet);
+    color: var(--white);
     text-align: center;
     padding: 2px 0;
-    position: fixed;
+    position: absolute;
     width: 100%;
     bottom: 0;
     font-weight: bold;
 }
-
-/* Add styles for the modal */
 .modal {
     display: none; /* Hidden by default */
     position: fixed; /* Stay in place */
@@ -74,9 +119,8 @@ footer {
     background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
     padding: 20px;
 }
-
 .modal-content {
-    background-color: #fefefe;
+    background-color: var(--white);
     display: flex;
     flex-direction: column;
     align-content: center;
@@ -84,21 +128,28 @@ footer {
     padding: 10px;
     justify-content: center;
     align-items: center;
-    border: 1px solid #888;
+    border: 2px solid var(--gray);
+    border-radius: 20px;
     width: 50%;
     position: relative;
 }
-
 .cancel-btn {
-    background-color: #f44336; /* Red */
+    background-color: var(--tomato);
     color: white;
     padding: 10px 20px;
     border: none;
+    border-radius: 5px;
     cursor: pointer;
     font-weight: bold;
     transition: background-color 0.3s ease;
 }
-
+.cancel-btn:hover {
+    background-color: var(--firebrick);
+    transform: scale(1.05);
+}
+.cancel-btn:active {
+    background-color: var(--brown);
+}
 .modal-dialog form input,
 .modal-dialog form textarea,
 .modal-dialog form select {

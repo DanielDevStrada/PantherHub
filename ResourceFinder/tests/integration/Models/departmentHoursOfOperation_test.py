@@ -17,7 +17,7 @@ class DepartmentHoursOfOperationIntegrationTest(TestCase):
         self.departmentHoursOfOperation = DepartmentHoursOfOperation.objects.create(
             departmentHoursOfOperationID=1,
             department=self.department,
-            dayOfWeek="Monday",
+            dayOfWeek="M",
             openTime="08:00",
             closeTime="17:00"
         )

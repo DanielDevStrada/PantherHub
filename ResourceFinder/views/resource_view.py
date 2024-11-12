@@ -32,7 +32,7 @@ class ResourceUpdateView(View):
 
     def post(self, request, pk):
         resource_model = get_object_or_404(Resource, pk=pk)
-        resource = ResourceModelForm(request.POST, instance=resource_model)
+        resource = ResourceModelForm(request.POST, request.FILES, instance=resource_model)
 
         if resource.is_valid():
             resource.save()
@@ -48,7 +48,7 @@ class ResourceCreateView(View):
         return render(request, self.template_name, {'resource_form': resource})
 
     def post(self, request):
-        resource = ResourceModelForm(request.POST)
+        resource = ResourceModelForm(request.POST, request.FILES)
 
         if resource.is_valid():
             resource = resource.save()
@@ -76,7 +76,7 @@ class AllResourcesView(View):
         return render(request, self.template_name, {'resources': resources})
 
     def post(self, request):
-        form = ResourceModelForm(request.POST)
+        form = ResourceModelForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
             return redirect('resources_all')
