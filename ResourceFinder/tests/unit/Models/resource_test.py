@@ -12,10 +12,14 @@ django.setup()
 from ResourceFinder.models.resource import Resource
 
 
-@override_settings(MEDIA_ROOT='/media/resource_files')
+TEMP_MEDIA_ROOT = '/tmp/media'
+@override_settings(MEDIA_ROOT=TEMP_MEDIA_ROOT)
+
 class ResourceModelTest(TestCase):
 
     def setUp(self):
+        os.makedirs(TEMP_MEDIA_ROOT, exist_ok=True)
+
         self.file_content = b'This is a test file.'
         self.file = SimpleUploadedFile("test_file.txt", self.file_content)
         self.resource = Resource.objects.create(
