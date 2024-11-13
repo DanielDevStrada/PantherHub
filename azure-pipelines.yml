@@ -60,6 +60,10 @@ jobs:
     displayName: 'Run All Tests'
 
   - script: |
+      rm -rf $(TEMP_MEDIA_ROOT)
+    displayName: 'Clean up Temporary Media Files'
+
+  - script: |
       cd frontend/src
       npm install
       npm run test -- --coverage --coverageReporters=text-lcov > lcov.info
