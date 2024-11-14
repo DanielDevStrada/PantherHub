@@ -20,6 +20,8 @@ from django.urls import path
 from ResourceFinder.views import ResourceView
 from ResourceFinder.views import SurveyView
 from ResourceFinder.views import HomePageView
+from ResourceFinder.views import QuestionView
+from ResourceFinder.views.question_view import QuestionUpdateView, QuestionCreateView, QuestionDeleteView
 from ResourceFinder.views.resource_view import ResourceUpdateView, ResourceDeleteView, ResourceCreateView, AllResourcesView
 from ResourceFinder.views.survey_view import AllSurveys
 from django.conf import settings
@@ -37,6 +39,10 @@ urlpatterns = [
     path('surveys/all/', AllSurveys.as_view(template_name='surveys_all.html'), name='surveys_all'),
     path('surveys/', SurveyView.as_view(), name='surveys'),
     path('surveys/<int:pk>/', SurveyView.as_view(template_name='surveys.html'), name='survey_detail'),
+    path('questions/all/', QuestionView.as_view(template_name='questions_all.html'), name='questions_all'),
+    path('questions/create/', QuestionCreateView.as_view(template_name='questions_create.html'), name='questions_create'),
+    path('questions/edit/<int:pk>/', QuestionUpdateView.as_view(template_name='questions_edit.html'), name='questions_edit'),
+    path('questions/delete/<int:pk>/', QuestionDeleteView.as_view(template_name='questions_delete.html'), name='questions_delete'),
 ]
 
 if settings.DEBUG:
