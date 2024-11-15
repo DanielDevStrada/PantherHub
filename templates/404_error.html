@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found</title>
+    <link rel="stylesheet" href="{% static 'surveys.css' %}">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+        }
+        .banner img {
+            display: block;
+            margin: 0 auto;
+        }
+        .container h1 {
+            margin-bottom: 20px;
+        }
+        .container button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #FFD700; /* Yellow color */
+            color: black; /* Black text */
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .container button:hover {
+            background-color: #FFC107; /* Darker yellow on hover */
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <a href="{% url 'index' %}">
+            <img src="{% static 'pantherhub_logo.png' %}" alt="UWM PantherHub">
+        </a>
+    </div>
+
+    <div class="container">
+        <h1>Oops, wrong page!</h1>
+        <button onclick="goToHomepage()">Go to Homepage</button>
+    </div>
+
+    <script>
+        function goToHomepage() {
+            window.location.href = "{% url 'index' %}";
+        }
+    </script>
+</body>
+</html>
