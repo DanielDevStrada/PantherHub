@@ -1,4 +1,8 @@
 from django import forms
+from django.forms import ModelForm
+
+from ResourceFinder.models.survey import Survey
+
 
 class SurveyForm(forms.Form):
     def __init__(self, survey, *args, **kwargs):
@@ -22,3 +26,8 @@ class SurveyForm(forms.Form):
                 choices=choices,
                 widget=forms.RadioSelect
             )
+
+class SurveyCreationForm(ModelForm):
+    class Meta:
+        model = Survey
+        fields = ['isActive', 'surveyID', 'resourceName', 'questions']

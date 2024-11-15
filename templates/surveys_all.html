@@ -14,6 +14,18 @@
         </a>
     </div>
     <h1>All Surveys</h1>
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="createDialog" class="modal-dialog"></div>
+        </div>
+    </div>
+
+    <div class="button-container">
+        <button class="create-btn modal-trigger" data-url="{% url "surveys_create" %}">
+            Create Survey
+        </button>
+    </div>
     <ul>
         {% for survey in surveys %}
         <li><a href="{% url 'survey_detail' survey.pk %}">Survey {{ survey.surveyID }}</a></li>
@@ -24,5 +36,6 @@
     <footer>
         <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
     </footer>
+    <script type="module" src="{% static 'pages/surveys_all.js' %}"></script>
 </body>
 </html>
