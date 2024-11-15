@@ -1,18 +1,25 @@
 import hashlib
 import os
+import time
+
 import django
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.files.base import ContentFile
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 os.environ['DJANGO_SETTINGS_MODULE'] = 'PantherHub.settings'
 django.setup()
 from ResourceFinder.models.resource import Resource
 
 
+TEMP_MEDIA_ROOT = '/tmp/media'
+@override_settings(MEDIA_ROOT=TEMP_MEDIA_ROOT)
+
 class ResourceModelTest(TestCase):
 
     def setUp(self):
+        os.makedirs(TEMP_MEDIA_ROOT, exist_ok=True)
+
         self.file_content = b'This is a test file.'
         self.file = SimpleUploadedFile("test_file.txt", self.file_content)
         self.resource = Resource.objects.create(
@@ -23,6 +30,20 @@ class ResourceModelTest(TestCase):
             resourceDescription="Description",
             resourceFile=self.file
         )
+
+    def tearDown(self):
+        if self.resource.pk and self.resource.resourceFile:
+            if not self.resource.resourceFile.closed:
+                self.resource.resourceFile.close()
+            retry_count = 5
+            while retry_count > 0:
+                try:
+                    self.resource.resourceFile.delete(save=False)
+                    self.resource.delete()
+                    break
+                except PermissionError:
+                    retry_count -= 1
+                    time.sleep(0.1)
 
     def test_ResourceIsCreated_ThenAllAttributesShouldExist(self):
         print(f"Resource created with ID: {self.resource.pk}")
@@ -47,7 +68,7 @@ class ResourceModelTest(TestCase):
                          msg="The file should be deleted if it is no longer in use.")
 
     def test_save_reuses_existing_file(self):
-        # Create a new file with the same content
+        # Create a new file with the same content for the second resource
         new_file_content = ContentFile(self.file_content, name="test_file.txt")
         resource2 = Resource.objects.create(
             resourceID=2,
