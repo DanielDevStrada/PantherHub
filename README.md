@@ -17,6 +17,12 @@ A brief description of what this project does and its purpose.
 git clone https://dev.azure.com/UWM-Capstone/PantherHub/_git/PantherHub
 cd C:\repos
 
+Install Python 3.12:
+https://www.python.org/downloads/
+
+Install Node.js:
+https://nodejs.org/en
+
 Install Poetry:
 
 Follow the official Poetry installation guide or use the following command:
@@ -25,6 +31,8 @@ Follow the official Poetry installation guide or use the following command:
 
 Install project dependencies:
 poetry install
+npm install
+pip install -r requirements.txt
 
 Activate the virtual environment:
 poetry shell
@@ -38,6 +46,9 @@ python manage.py createsuperuser
 
 Run the development server:
 python manage.py runserver
+
+Run Tests:
+poetry run pytest
 
 Usage
 

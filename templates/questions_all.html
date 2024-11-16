@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Questions</title>
+</head>
+<body>
+    <h1>All Questions</h1>
+        <ul>
+            {% for question in questions %}
+            <li>{{ question.questionText }}
+                <a href="{% url 'questions_edit' question.pk %}">
+                    <button type="button">Edit</button>
+                </a>
+                <a href="{% url 'questions_delete' question.pk %}">
+                    <button type="button">Delete</button>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+</body>
+</html>

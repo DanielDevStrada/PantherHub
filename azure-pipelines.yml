@@ -10,6 +10,8 @@ pool:
 variables:
   pythonVersion: '3.12.x'
   POETRY_VERSION: '1.4.0'
+  TEMP_MEDIA_ROOT: '/tmp/media_files'
+
 
 jobs:
 - job: Build
@@ -32,6 +34,8 @@ jobs:
 
   - script: |
       export DJANGO_SETTINGS_MODULE='PantherHub.settings'
+      export DJANGO_TEST_MEDIA_ROOT=$(TEMP_MEDIA_ROOT)
+      poetry run python manage.py collectstatic --noinput
       poetry run python manage.py makemigrations
       poetry run python manage.py migrate
     displayName: 'Run Migrations'
@@ -48,6 +52,10 @@ jobs:
   - script: |
       poetry run pytest --junitxml=report.xml --cov=./ --cov-report=xml:coverage.xml
     displayName: 'Run All Tests'
+
+  - script: |
+      rm -rf $(TEMP_MEDIA_ROOT)
+    displayName: 'Clean up Temporary Media Files'
 
   - script: |
       cd frontend/src

@@ -44,10 +44,6 @@ class SurveyViewsTest(TestCase):
             isActive=True
         )
 
-    def test_get_all_surveys(self):
-        response = self.client.get(reverse('surveys'))
-        self.assertEqual(response.status_code, 200)
-
     def test_get_all_surveys_all(self):
         response = self.client.get(reverse('surveys_all'))
         self.assertEqual(response.status_code, 200)
@@ -113,6 +109,52 @@ class SurveyViewsTest(TestCase):
                 f'question_{question2.pk}': 'Red'
             }
         )
+
         self.assertEqual(response.status_code, 200)
         self.assertIn('resources', response.context, "Resources should be in context for valid matches")
         self.assertTrue(response.context['resources'].exists(), "Resources should be returned for multiple matching answers")
+
+    def test_get_survey_create(self):
+        response = self.client.get(reverse('surveys_create'))
+        self.assertEqual(response.status_code, 200)
+
+    def test_post_survey_create(self):
+        create_data = {
+            'resourceName': self.resource.pk,
+            'isActive': True,
+            'questions': [self.question.pk],
+        }
+        response = self.client.post(reverse('surveys_create'), data=create_data)
+        self.assertEqual(response.status_code, 302) #should be 302
+
+        new_survey = Survey.objects.get(surveyID=self.survey.surveyID)
+
+        self.assertEqual(new_survey.resourceName.pk, create_data['resourceName'])
+        self.assertEqual(new_survey.isActive, create_data['isActive'])
+        self.assertEqual(
+            list(new_survey.questions.values_list('pk', flat=True)),
+            create_data['questions']
+        )
+
+    def test_post_survey_create_invalid_data(self):
+        create_data = {}
+
+        response = self.client.post(reverse('surveys_create'), data=create_data)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'This field is required')
+
+    def test_post_surveys_all(self):
+        create_data = {
+            'resourceName': self.resource.pk,
+            'isActive': True,
+            'questions': [self.question.pk],
+        }
+        response = self.client.post(reverse('surveys_all'), data=create_data)
+        self.assertEqual(response.status_code, 302)
+        self.assertRedirects(response, reverse('surveys_all'))
+
+    def test_post_surveys_all_invalid_data(self):
+        create_data = {}
+
+        response = self.client.post(reverse('surveys_all'), data=create_data)
+        self.assertEqual(response.status_code, 200)

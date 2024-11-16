@@ -135,8 +135,13 @@ STATICFILES_DIRS = [
     BASE_DIR / 'frontend/src/',
 ]
 
-STATIC_ROOT = BASE_DIR / "staticfiles"
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Media files
+# https://docs.djangoproject.com/en/5.0/topics/files/
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = 'media'

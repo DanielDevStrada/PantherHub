@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <th>Field Name</th>
+            <th>Input</th>
+        </tr>
+        {{ question_form.as_table }}
+    </table>
+    <button type="submit">Save changes</button>
+</form>
+<p>
+    <a href="{% url 'questions_all' %}">
+        <button>Cancel</button>
+    </a>
+</p>
+</body>
+</html>

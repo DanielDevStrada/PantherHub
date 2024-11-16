@@ -1,26 +1,17 @@
 from django.views import View
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from ResourceFinder.models.survey import Survey
 from ResourceFinder.models.question import Question
 from ResourceFinder.models.resource import Resource
 from ResourceFinder.models.surveyQuestion import SurveyQuestion
-from ResourceFinder.forms.surveyForm import SurveyForm
+from ResourceFinder.forms.surveyForm import SurveyForm, SurveyCreationForm
+
 
 #pragma: no cover
 class SurveyView(View):
     template_name = 'surveys.html'
 
-    def get(self, request, pk=None):
-        if pk is not None:
-            return self.get_single_survey(request, pk)
-        else:
-            return self.get_all_surveys(request)
-
-    def get_all_surveys(self, request):
-        surveys = Survey.objects.filter(isActive=True)
-        return render(request, 'surveys_all.html', {'surveys': surveys})
-
-    def get_single_survey(self, request, pk):
+    def get(self, request, pk):
         survey = get_object_or_404(Survey, pk=pk)
         form = SurveyForm(survey=survey)
         return render(request, self.template_name, {'survey': survey, 'form': form})
@@ -59,9 +50,32 @@ class SurveyView(View):
         resources = Resource.objects.filter(pk__in=resource_ids)
         return resources
 
-class AllSurveys(View):
+class SurveyCreateView(View):
+    template_name = 'surveys_create.html'
+
+    def get(self, request):
+        survey = SurveyCreationForm()
+        return render(request, self.template_name, {'survey_form': survey})
+
+    def post(self, request):
+        survey = SurveyCreationForm(request.POST)
+
+        if survey.is_valid():
+            survey = survey.save()
+            return redirect('survey_detail', survey.pk)
+        else:
+            return render(request, self.template_name, {'survey_form': survey})
+
+class AllSurveysView(View):
     template_name = 'surveys_all.html'
 
     def get(self, request):
         surveys = Survey.objects.filter(isActive=True)
         return render(request, self.template_name, {'surveys': surveys})
+
+    def post(self, request):
+        survey = SurveyCreationForm(request.POST)
+        if survey.is_valid():
+            survey.save()
+            return redirect('surveys_all')
+        return render(request, self.template_name, {'survey_form': survey})
