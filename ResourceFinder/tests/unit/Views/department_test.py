@@ -1,4 +1,4 @@
-# ResourceFinder/tests/test_views.py
+# ResourceFinder/tests/unit/Views/department_test.py
 from django.test import TestCase, Client
 from django.urls import reverse
 from ResourceFinder.models.department import Department
@@ -16,17 +16,15 @@ class DepartmentViewTests(TestCase):
 
     def test_departments_all_view(self):
         response = self.client.get(reverse('departments_all'))
-        self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, 'departments_all.html')
-        self.assertContains(response, 'Test Department')
+        assert response.status_code == 200, "Expected status code 200 for departments_all view"
+        assert 'departments_all.html' in [t.name for t in response.templates], "Expected template 'departments_all.html' to be used"
+        assert 'Test Department' in response.content.decode(), "Expected response to contain 'Test Department'"
 
     def test_department_create_view_get(self):
         response = self.client.get(reverse('create_department'))
-        self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, 'departments_create.html')
-        self.assertIsInstance(response.context['form'], DepartmentModelForm)
-
-    # ResourceFinder/tests/unit/Views/department_test.py
+        assert response.status_code == 200, "Expected status code 200 for create_department view"
+        assert 'departments_create.html' in [t.name for t in response.templates], "Expected template 'departments_create.html' to be used"
+        assert isinstance(response.context['form'], DepartmentModelForm), "Expected form to be an instance of DepartmentModelForm"
 
     def test_department_create_view_post(self):
         response = self.client.post(reverse('create_department'), {
@@ -35,16 +33,15 @@ class DepartmentViewTests(TestCase):
             'departmentAddress': '456 Elm St',
             'departmentHead': 'New Head'
         })
-        self.assertEqual(response.status_code, 302)
-        self.assertRedirects(response, reverse('departments_all'))
-        self.assertTrue(Department.objects.filter(departmentName='New Department').exists())
-
+        assert response.status_code == 302, "Expected status code 302 for successful department creation"
+        assert response.url == reverse('departments_all'), "Expected redirect to departments_all view"
+        assert Department.objects.filter(departmentName='New Department').exists(), "Expected 'New Department' to be created"
 
     def test_department_update_view_get(self):
         response = self.client.get(reverse('edit_department', args=[self.department.departmentID]))
-        self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, 'departments_edit.html')
-        self.assertIsInstance(response.context['form'], DepartmentModelForm)
+        assert response.status_code == 200, "Expected status code 200 for edit_department view"
+        assert 'departments_edit.html' in [t.name for t in response.templates], "Expected template 'departments_edit.html' to be used"
+        assert isinstance(response.context['form'], DepartmentModelForm), "Expected form to be an instance of DepartmentModelForm"
 
     def test_department_update_view_post(self):
         response = self.client.post(reverse('edit_department', args=[self.department.departmentID]), {
@@ -53,19 +50,18 @@ class DepartmentViewTests(TestCase):
             'departmentAddress': '456 Elm St',
             'departmentHead': 'Updated Head'
         })
-        self.assertEqual(response.status_code, 302)
-        self.assertRedirects(response, reverse('departments_all'))
+        assert response.status_code == 302, "Expected status code 302 for successful department update"
+        assert response.url == reverse('departments_all'), "Expected redirect to departments_all view"
         self.department.refresh_from_db()
-        self.assertEqual(self.department.departmentName, 'Updated Department')
-
+        assert self.department.departmentName == 'Updated Department', "Expected department name to be updated to 'Updated Department'"
 
     def test_department_delete_view_get(self):
         response = self.client.get(reverse('delete_department', args=[self.department.departmentID]))
-        self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, 'departments_delete.html')
+        assert response.status_code == 200, "Expected status code 200 for delete_department view"
+        assert 'departments_delete.html' in [t.name for t in response.templates], "Expected template 'departments_delete.html' to be used"
 
     def test_department_delete_view_post(self):
         response = self.client.post(reverse('delete_department', args=[self.department.departmentID]))
-        self.assertEqual(response.status_code, 302)
-        self.assertRedirects(response, reverse('departments_all'))
-        self.assertFalse(Department.objects.filter(departmentID=self.department.departmentID).exists())
+        assert response.status_code == 302, "Expected status code 302 for successful department deletion"
+        assert response.url == reverse('departments_all'), "Expected redirect to departments_all view"
+        assert not Department.objects.filter(departmentID=self.department.departmentID).exists(), "Expected department to be deleted"
