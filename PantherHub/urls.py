@@ -24,12 +24,17 @@ from ResourceFinder.views import QuestionView
 from ResourceFinder.views.question_view import QuestionUpdateView, QuestionCreateView, QuestionDeleteView
 from ResourceFinder.views.resource_view import ResourceUpdateView, ResourceDeleteView, ResourceCreateView, AllResourcesView
 from ResourceFinder.views.survey_view import AllSurveysView, SurveyCreateView
+from ResourceFinder.views.department_view import DepartmentCreateView, DepartmentUpdateView, DepartmentDeleteView, DepartmentListView
 from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', HomePageView.as_view(), name='index'),
+    path('departments/all/', DepartmentListView.as_view(template_name='departments_all.html'), name='departments_all'),
+    path('departments/create/', DepartmentCreateView.as_view(), name='create_department'),
+    path('departments/edit/<int:pk>/', DepartmentUpdateView.as_view(), name='edit_department'),
+    path('departments/delete/<int:pk>/', DepartmentDeleteView.as_view(), name='delete_department'),
     path('resources/all/', AllResourcesView.as_view(template_name='resources_all.html'), name='resources_all'),
     path('resources/', ResourceView.as_view(), name='resources'),
     path('resources/<int:pk>/', ResourceView.as_view(template_name='resources.html'), name='resources_detail'),
