@@ -1,57 +1,63 @@
 {% load static %}
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ resource.resourceName }}</title>
     <link rel="icon" type="image/x-icon" href="{% static 'pantherhub-favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+    <link rel="stylesheet" href="{% static 'resources_all.css' %}">
     <link rel="stylesheet" href="{% static 'resources.css' %}">
 </head>
 <body>
-    <div class="banner">
-        <a href="{% url 'index' %}">
+<div class="banner">
+    <a href="{% url 'index' %}">
         <img src="{% static 'pantherhub-logo-yellow.png' %}" alt="UWM PantherHub">
-        </a>
+    </a>
+</div>
+
+<h1>{{ resource.resourceName }}</h1>
+
+<div class="container">
+    <div class="resource-background">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% if resource.resourceFile %}
+                <img src="{{ resource.resourceFile.url }}" alt="{{ resource.resourceName }}" class="resource-file"
+                     width="100%">
+            {% endif %}
+        </form>
+        <span class="resource-info">Address: {{ resource.resourceAddress }} </span>
+        <p><span class="resource-info">Phone Number: {{ resource.resourcePhone }}</span></p>
+        <p class="resource-description">{{ resource.resourceDescription }}</p>
     </div>
-
-    <h1>{{ resource.resourceName }}</h1>
-
-    <div class="container">
-        <div class="resource-background">
-            <form method="post" enctype="multipart/form-data">
-                {% csrf_token %}
-                {% if resource.resourceFile %}
-                    <img src="{{ resource.resourceFile.url }}" alt="{{ resource.resourceName }}" class="resource-file" width="100%">
-                {% endif %}
-            </form>
-            <span class="resource-info">Address: {{ resource.resourceAddress }} </span>
-            <p><span class="resource-info">Phone Number: {{ resource.resourcePhone }}</span></p>
-            <p class="resource-description">{{ resource.resourceDescription }}</p>
-        </div>
-        <div class="similar-container">
-            <h2>Similar Resources</h2>
-            <div class="similar-resources">
-                <ul>
-                    {% for suggestion in suggestions %}
-                        <li>
+    <div class="similar-container">
+        <h2>Similar Resources</h2>
+        <div class="similar-resources">
+            <ul>
+                {% for suggestion in suggestions %}
+                    <li>
                             <span class="resource-info"><a
                                     href="{% url 'resources_detail' suggestion.pk %}">{{ suggestion.resourceName }}</a></span>
-                        </li>
-                    {% endfor %}
-                </ul>
-            </div>
+                    </li>
+                {% endfor %}
+            </ul>
         </div>
     </div>
-    <div class="buttons-position">
-        <a href="{% url 'resources_edit' resource.pk %}">
-            <button class="edit-btn">Edit</button></a>
+</div>
+<div class="buttons-position">
+    <a href="{% url 'resources_edit' resource.pk %}">
+        <button class="edit-btn">Edit</button>
+    </a>
 
-        <a href="{% url 'resources_delete' resource.pk %}">
-            <button class="delete-btn">Delete</button></a>
-    </div>
-    <footer>
-        <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
-    </footer>
+    <a href="{% url 'resources_delete' resource.pk %}">
+        <button class="delete-btn">Delete</button>
+    </a>
+</div>
+<footer>
+    <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
+</footer>
 </body>
 </html>

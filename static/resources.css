@@ -1,8 +1,4 @@
 :root {
-    --antiflash-white: #f0f0f0;
-    --jet: #333;
-    --mikado-yellow: #f8bf03;
-    --white: #fff;
     --dimgray: #696969;
     --gainsboro: #dcdcdc;
     --royalblue: #4169e1;
@@ -12,37 +8,12 @@
     --red: #ff0000;
     --firebrick: #b22222;
 }
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: var(--antiflash-white);
-    color: var(--jet);
-    margin: 0;
-    padding: 0;
-    min-width: 607px;
     box-sizing: border-box;
 }
-.banner {
-    display: flex;
-    align-items: center;
-    padding: 10px 20px;
-    background-color: var(--jet);
-}
-.banner a {
-    text-decoration: none;
-}
-.banner img {
-    height: 50px;
-    width: auto;
-}
-ul li {
-    margin: 20px 0;
-}
-h1 {
-    font-size: 2rem;
-    text-align: center;
-    margin: 20px 0;
-    color: var(--jet);
-}
+
+/* Container */
 .container {
     max-width: 800px;
     margin: 20px auto;
@@ -52,90 +23,101 @@ h1 {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     overflow: hidden;
 }
+
+/* Resource */
 .resource-background {
     margin-bottom: 20px;
 }
+
 .resource-info {
     font-weight: bold;
     color: var(--jet);
 }
+
 .resource-image {
     max-width: 100%;
     display: block;
     margin: 0;
     object-fit: cover;
 }
+
 .resource-description {
     margin-top: 10px;
     line-height: 1.6;
     color: var(--dimgray);
 }
+
+/* Similar Resources */
 .similar-container {
     margin-top: 20px;
     border-top: 1px solid var(--gainsboro);
     padding-top: 15px;
 }
+
 .similar-container h2 {
     font-size: 1.3rem;
     color: var(--jet);
     text-align: center;
 }
+
 .similar-resources ul {
     list-style-type: none;
     padding: 0;
 }
+
 .similar-resources li {
     margin: 10px 0;
 }
+
 .similar-resources li a {
     text-decoration: none;
     color: var(--royalblue);
     transition: color 0.3s;
 }
+
 .similar-resources li a:hover {
     color: var(--darkslateblue);
 }
-.button-container {
-    text-align: center;
+
+/* List */
+ul li {
     margin: 20px 0;
 }
+
+/* Buttons */
 .buttons-position {
     position: sticky;
     bottom: 82%;
     margin-left: 20px;
 }
+
+/* Edit Button */
 .edit-btn {
     background-color: var(--jet);
     color: var(--mikado-yellow);
     padding: 10px 15px;
-	margin-left: 0;
+    margin-left: 0;
     border: none;
     cursor: pointer;
-	font-weight: bold;
+    font-weight: bold;
 }
+
 .edit-btn:hover {
     background-color: var(--mikado-yellow);
     color: var(--jet);
 }
+
+/* Delete Button */
 .delete-btn {
     background-color: var(--red);
     color: var(--white);
     padding: 10px 15px;
-	margin-left: 0;
+    margin-left: 0;
     border: none;
     cursor: pointer;
-	font-weight: bold;
+    font-weight: bold;
 }
+
 .delete-btn:hover {
     background-color: var(--firebrick);
-}
-footer {
-    background-color: var(--jet);
-    color: var(--white);
-    text-align: center;
-    padding: 2px 0;
-    position: fixed;
-    width: 100%;
-    bottom: 0;
-    font-weight: bold;
 }
