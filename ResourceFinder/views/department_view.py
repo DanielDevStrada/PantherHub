@@ -14,6 +14,7 @@ class DepartmentListView(View):
         departments = Department.objects.all()
         return render(request, self.template_name, {'departments': departments})
 
+
 class DepartmentCreateView(View):
     template_name = 'departments_create.html'
 
@@ -31,11 +32,13 @@ class DepartmentCreateView(View):
                 form.add_error(None, 'A department with this information already exists.')
         return render(request, self.template_name, {'form': form})
 
+
 class DepartmentUpdateView(generic.edit.UpdateView):
     model = Department
     form_class = DepartmentModelForm
     template_name = 'departments_edit.html'
     success_url = reverse_lazy('departments_all')
+
 
 class DepartmentDeleteView(generic.edit.DeleteView):
     model = Department
