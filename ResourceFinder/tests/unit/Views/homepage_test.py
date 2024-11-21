@@ -13,21 +13,18 @@ class HomePageViewTest(TestCase):
             departmentName="Test Department",
             departmentPhone="(123)456-7890",
             departmentAddress="123 Test Street",
-            departmentHead="John Doe"
+            departmentHead="John Doe",
         )
 
         self.resource = Resource.objects.create(
             resourceName="Test Resource",
             department=self.department,
             resourcePhone="(123)456-7890",
-            resourceAddress="123 Test Street"
+            resourceAddress="123 Test Street",
         )
 
-        self.survey = Survey.objects.create(
-            resourceName=self.resource,
-            isActive=True
-        )
+        self.survey = Survey.objects.create(resourceName=self.resource, isActive=True)
 
     def test_get_all_models(self):
-        response = self.client.get(reverse('index'))
+        response = self.client.get(reverse("index"))
         self.assertEqual(response.status_code, 200)

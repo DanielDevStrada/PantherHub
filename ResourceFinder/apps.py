@@ -2,5 +2,5 @@ from django.apps import AppConfig
 
 
 class ResourcefinderConfig(AppConfig):
-    default_auto_field = 'django.db.models.BigAutoField'
-    name = 'ResourceFinder'
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "ResourceFinder"
