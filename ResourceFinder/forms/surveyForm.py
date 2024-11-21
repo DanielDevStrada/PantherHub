@@ -9,7 +9,7 @@ class SurveyForm(forms.Form):
         super(SurveyForm, self).__init__(*args, **kwargs)
         questions = survey.questions.filter(isActive=True)
         for question in questions:
-            field_name = f'question_{question.pk}'
+            field_name = f"question_{question.pk}"
             choices = [(reply, reply) for reply in question.replies]
             label = f"{question.questionText} ({question.questionType})"
 
@@ -22,12 +22,11 @@ class SurveyForm(forms.Form):
 
             # single-choice answers
             self.fields[field_name] = forms.ChoiceField(
-                label=label,
-                choices=choices,
-                widget=forms.RadioSelect
+                label=label, choices=choices, widget=forms.RadioSelect
             )
+
 
 class SurveyCreationForm(ModelForm):
     class Meta:
         model = Survey
-        fields = ['isActive', 'surveyID', 'resourceName', 'questions']
+        fields = ["isActive", "surveyID", "resourceName", "questions"]

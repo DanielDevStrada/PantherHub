@@ -7,7 +7,7 @@ class Question(BaseModel):
     questionText = models.CharField(max_length=255)
     replies = models.JSONField(default=list)
     resourceAnswers = models.JSONField(default=list)
-    questionType =  models.CharField(max_length=255)
+    questionType = models.CharField(max_length=255)
     isActive = models.BooleanField(default=True)
     createdOn = models.DateTimeField(auto_now_add=True)
 
