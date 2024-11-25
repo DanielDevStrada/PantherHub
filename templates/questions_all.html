@@ -1,23 +1,50 @@
 <!DOCTYPE html>
 {% load static %}
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Questions</title>
+    <title>All Questions</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'pantherhub-favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'questions_all.css' %}">
 </head>
+
 <body>
+    <div class="banner">
+        <a href="{% url 'index' %}">
+            <img src="{% static 'pantherhub-logo-yellow.png' %}" alt="UWM PantherHub">
+        </a>
+    </div>
     <h1>All Questions</h1>
-        <ul>
-            {% for question in questions %}
-            <li>{{ question.questionText }}
-                <a href="{% url 'questions_edit' question.pk %}">
-                    <button type="button">Edit</button>
-                </a>
-                <a href="{% url 'questions_delete' question.pk %}">
-                    <button type="button">Delete</button>
-                </a>
-            </li>
-            {% endfor %}
-        </ul>
+
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="createDialog" class="modal-dialog"></div>
+        </div>
+    </div>
+
+<div class="button-container">
+<button class="create-btn modal-trigger" data-url="{% url "questions_create" %}">
+    Create Question
+</button>
+</div>
+    <ul>
+        {% for question in questions %}
+        <li>
+            <span>{{ question.questionText }}</span>
+            <div class="button-align">
+                <a href="{% url 'questions_edit' question.pk %}" class="edit-btn">Edit</a>
+                <a href="{% url 'questions_delete' question.pk %}" class="delete-btn">Delete</a>
+            </div>
+        </li>
+        {% empty %}
+        <li>No questions available at the moment.</li>
+        {% endfor %}
+    </ul>
+    <footer>
+        <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
+    </footer>
+    <script type="module" src="{% static 'pages/questions_all.js' %}"></script>
 </body>
 </html>

@@ -23,6 +23,12 @@ class QuestionView(View):
         form = QuestionModelForm()
         return render(request, self.template_name, {"question": question, "form": form})
 
+    def post(self, request):
+        question = QuestionModelForm(request.POST)
+        if question.is_valid():
+            question.save()
+            return redirect('questions_all')
+        return render(request, self.template_name, {'question_form': question})
 
 class QuestionCreateView(View):
     template_name = "questions_create.html"

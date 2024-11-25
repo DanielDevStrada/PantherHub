@@ -1,7 +1,10 @@
 from django.test import TestCase, Client
 from django.urls import reverse
+import json
 
 from ResourceFinder.models.question import Question
+from ResourceFinder.models.resource import Resource
+from ResourceFinder.models.department import Department
 
 
 class QuestionViewsTest(TestCase):
@@ -9,14 +12,27 @@ class QuestionViewsTest(TestCase):
 
     def setUp(self):
         self.client = Client()
+        self.department = Department.objects.create(
+            departmentName="Dep of Testing",
+            departmentPhone="(109)876-5432",
+            departmentAddress="002. E. Test St.",
+            departmentHead="John Test",
+        )
+        self.resource = Resource.objects.create(
+            resourceName="Testing Resource",
+            department=self.department,
+            resourcePhone="(098)765-4321",
+            resourceAddress="001 W. Test Rd.",
+        )
         self.question = Question.objects.create(
             questionID=1,
             questionText="Are you in need of tutoring?",
-            replies=[{"option1": "Yes"}, {"option2": "No"}],
-            resourceAnswers=[{"resource": "Navigate360"}],
+            replies="yes, no",
+            resourceAnswers=[self.resource.pk],
             questionType="Multiple Choice",
             isActive=True,
         )
+
 
     def test_get_all_questions(self):
         response = self.client.get(reverse("questions_all"))
@@ -26,11 +42,23 @@ class QuestionViewsTest(TestCase):
         response = self.client.get(reverse("questions_create"))
         self.assertEqual(response.status_code, 200)
 
+    def test_post_questions_all(self):
+        create_data = {
+            "questionText": "What is your favorite color?",
+            "replies": 'red, blue, green',
+            "resourceAnswers": [self.resource.pk],
+            "questionType": "Multiple Choice",
+            "isActive": True,
+        }
+        response = self.client.post(reverse("questions_all"), data=create_data)
+        self.assertEqual(response.status_code, 302)
+        self.assertRedirects(response, reverse("questions_all"))
+
     def test_post_question_create(self):
         create_data = {
             "questionText": "What is your favorite color?",
-            "replies": '[{"r": "Red"}, {"b": "Blue"}, {"g": "Green"}]',
-            "resourceAnswers": '[{"resource": "Colors"}]',
+            "replies": 'red, blue, green',
+            "resourceAnswers": [self.resource.pk],
             "questionType": "Multiple Choice",
             "isActive": True,
         }
@@ -41,9 +69,13 @@ class QuestionViewsTest(TestCase):
         new_question = Question.objects.get(questionText="What is your favorite color?")
 
         self.assertEqual(
-            new_question.replies, [{"r": "Red"}, {"b": "Blue"}, {"g": "Green"}]
+            json.loads(new_question.replies),
+            ["red", "blue", "green"]
         )
-        self.assertEqual(new_question.resourceAnswers, [{"resource": "Colors"}])
+        self.assertEqual(
+            json.loads(new_question.resourceAnswers),
+            [{"id": self.resource.resourceID, "name": self.resource.resourceName}]
+        )
         self.assertEqual(new_question.questionType, "Multiple Choice")
         self.assertEqual(new_question.isActive, True)
 
@@ -63,8 +95,8 @@ class QuestionViewsTest(TestCase):
     def test_post_question_edit(self):
         edit_data = {
             "questionText": "Are you in need of tutoring?",
-            "replies": '[{"option1": "Yes"}, {"option2": "No"}]',
-            "resourceAnswers": '[{"resource": "Navigate360"}, {"resource": "Student Success Center"}]',
+            "replies": "yes, no, maybe",
+            "resourceAnswers": [self.resource.pk],
             "questionType": "Multiple Choice",
             "isActive": True,
         }
@@ -76,10 +108,10 @@ class QuestionViewsTest(TestCase):
         self.question.refresh_from_db()
 
         self.assertEqual(self.question.questionText, edit_data["questionText"])
-        self.assertEqual(self.question.replies, [{"option1": "Yes"}, {"option2": "No"}])
+        self.assertEqual(self.question.replies, '["yes", "no", "maybe"]')
         self.assertEqual(
             self.question.resourceAnswers,
-            [{"resource": "Navigate360"}, {"resource": "Student Success Center"}],
+            '[{"id": 1, "name": "Testing Resource"}]',
         )
         self.assertEqual(self.question.questionType, edit_data["questionType"])
         self.assertEqual(self.question.isActive, edit_data["isActive"])
