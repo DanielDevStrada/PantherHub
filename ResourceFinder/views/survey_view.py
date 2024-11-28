@@ -55,6 +55,24 @@ class SurveyView(View):
         return resources
 
 
+class SurveyUpdateView(View):
+    template_name = 'survey_edit.html'
+
+    def get(self, request, pk):
+        survey_model = get_object_or_404(Survey, pk=pk)
+        survey_form = SurveyCreationForm(instance=survey_model)
+        return render(request, self.template_name, {'survey_form': survey_form, 'survey': survey_model})
+
+    def post(self, request, pk):
+        survey_model = get_object_or_404(Survey, pk=pk)
+        survey_form = SurveyCreationForm(request.POST, instance=survey_model)
+
+        if survey_form.is_valid():
+            survey_form.save()
+            return redirect('surveys_detail', pk=pk)
+        else:
+            return render(request, self.template_name, {'survey_form': survey_form, 'survey': survey_model})
+
 class SurveyCreateView(View):
     template_name = "surveys_create.html"
 
@@ -67,10 +85,21 @@ class SurveyCreateView(View):
 
         if survey.is_valid():
             survey = survey.save()
-            return redirect("survey_detail", survey.pk)
+            return redirect("surveys_detail", survey.pk)
         else:
             return render(request, self.template_name, {"survey_form": survey})
 
+class SurveyDeleteView(View):
+    template_name = "surveys_delete.html"
+
+    def get(self, request, pk):
+        survey = get_object_or_404(Survey, pk=pk)
+        return render(request, self.template_name, {"survey": survey})
+
+    def post(self, request, pk):
+        survey = get_object_or_404(Survey, pk=pk)
+        survey.delete()
+        return redirect("surveys_all")
 
 class AllSurveysView(View):
     template_name = "surveys_all.html"

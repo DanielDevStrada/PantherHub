@@ -23,7 +23,7 @@ from ResourceFinder.views import HomePageView
 from ResourceFinder.views import QuestionView
 from ResourceFinder.views.question_view import QuestionUpdateView, QuestionCreateView, QuestionDeleteView
 from ResourceFinder.views.resource_view import ResourceUpdateView, ResourceDeleteView, ResourceCreateView, AllResourcesView
-from ResourceFinder.views.survey_view import AllSurveysView, SurveyCreateView
+from ResourceFinder.views.survey_view import AllSurveysView, SurveyCreateView, SurveyUpdateView, SurveyDeleteView
 from ResourceFinder.views.department_view import DepartmentCreateView, DepartmentUpdateView, DepartmentDeleteView, DepartmentListView
 from django.conf import settings
 from django.conf.urls.static import static
@@ -43,8 +43,10 @@ urlpatterns = [
     path('resources/create/', ResourceCreateView.as_view(template_name='resources_create.html'), name='resources_create'),
     path('surveys/all/', AllSurveysView.as_view(template_name='surveys_all.html'), name='surveys_all'),
     path('surveys/', SurveyView.as_view(), name='surveys'),
-    path('surveys/<int:pk>/', SurveyView.as_view(template_name='surveys.html'), name='survey_detail'),
+    path('surveys/<int:pk>/', SurveyView.as_view(template_name='surveys.html'), name='surveys_detail'),
     path('surveys/create/', SurveyCreateView.as_view(template_name='surveys_create.html'), name='surveys_create'),
+    path('surveys/edit/<int:pk>/', SurveyUpdateView.as_view(template_name='surveys_edit.html'), name='surveys_edit'),
+    path('surveys/delete/<int:pk>/', SurveyDeleteView.as_view(template_name='surveys_delete.html'), name='surveys_delete'),
     path('questions/all/', QuestionView.as_view(template_name='questions_all.html'), name='questions_all'),
     path('questions/create/', QuestionCreateView.as_view(template_name='questions_create.html'), name='questions_create'),
     path('questions/edit/<int:pk>/', QuestionUpdateView.as_view(template_name='questions_edit.html'), name='questions_edit'),

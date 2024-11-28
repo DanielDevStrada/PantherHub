@@ -28,7 +28,7 @@
     </div>
     <ul>
         {% for survey in surveys %}
-        <li><a href="{% url 'survey_detail' survey.pk %}">Survey {{ survey.surveyID }}</a></li>
+        <li><a href="{% url 'surveys_detail' survey.pk %}">Survey {{ survey.surveyID }}</a></li>
         {% empty %}
         <li>No surveys available at the moment.</li>
         {% endfor %}

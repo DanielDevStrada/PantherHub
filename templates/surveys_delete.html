@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+Are you sure you wish to delete?<br>
+<form action="" method="post">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+</form>
+<p>
+    <a href="{% url 'surveys_detail' survey.pk %}">
+        <button>Cancel</button>
+    </a>
+</p>
+</body>
+</html>

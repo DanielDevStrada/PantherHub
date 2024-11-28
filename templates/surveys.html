@@ -13,6 +13,13 @@
         <img src="{% static 'pantherhub_logo.png' %}" alt="UWM PantherHub">
         </a>
     </div>
+    
+    <a href="{% url 'surveys_edit' survey.pk %}">
+        <button>Edit</button></a>
+
+    <a href="{% url 'surveys_delete' survey.pk %}">
+        <button>Delete</button>
+    </a>
 
     <!-- Single Survey Form -->
     <h1>Survey {{ survey.surveyID }}</h1>
