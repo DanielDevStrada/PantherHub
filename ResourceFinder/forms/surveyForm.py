@@ -12,7 +12,9 @@ class SurveyForm(forms.Form):
         questions = survey.questions.filter(isActive=True)
         for question in questions:
             field_name = f"question_{question.pk}"
-            choices = [(reply, reply) for reply in json.loads(question.replies)]
+            choices = [(reply, reply) for reply in (
+                json.loads(question.replies) if isinstance(question.replies, str) else question.replies
+            )]
             label = f"{question.questionText} ({question.questionType})"
 
             # multiple-choice answers

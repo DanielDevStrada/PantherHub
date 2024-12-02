@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="{% static 'base.css' %}">
     <link rel="stylesheet" href="{% static 'resources_all.css' %}">
     <link rel="stylesheet" href="{% static 'resources.css' %}">
+    <link rel="stylesheet" href="{% static 'modal.css' %}">
 </head>
 <body>
 <div class="banner">
@@ -19,20 +20,19 @@
 </div>
 
 <h1>{{ resource.resourceName }}</h1>
-
+<div class="button-container">
+    <button class="edit-btn modal-trigger" data-url="{% url 'resources_edit' resource.pk %}">Edit</button>
+    <button class="delete-btn modal-trigger" data-url="{% url 'resources_delete' resource.pk %}">Delete</button>
+</div>
 <div class="container">
     <div class="resource-background">
-        <form method="post" enctype="multipart/form-data">
-            {% csrf_token %}
-            {% if resource.resourceFile %}
-                <img src="{{ resource.resourceFile.url }}" alt="{{ resource.resourceName }}" class="resource-file"
-                     width="100%">
-            {% endif %}
-        </form>
-        <span class="resource-info">Address: {{ resource.resourceAddress }} </span>
-        <p><span class="resource-info">Phone Number: {{ resource.resourcePhone }}</span></p>
-        <p class="resource-description">{{ resource.resourceDescription }}</p>
-    </div>
+    {% if resource.resourceFile %}
+        <img src="{{ resource.resourceFile.url }}" alt="{{ resource.resourceName }}" class="resource-file" width="100%">
+    {% endif %}
+    <span class="resource-info">Address: {{ resource.resourceAddress }}</span>
+    <p><span class="resource-info">Phone Number: {{ resource.resourcePhone }}</span></p>
+    <p class="resource-description">{{ resource.resourceDescription }}</p>
+</div>
     <div class="similar-container">
         <h2>Similar Resources</h2>
         <div class="similar-resources">
@@ -46,10 +46,6 @@
             </ul>
         </div>
     </div>
-</div>
-<div class="buttons-position">
-    <button class="edit-btn modal-trigger" data-url="{% url 'resources_edit' resource.pk %}">Edit</button>
-    <button class="delete-btn modal-trigger" data-url="{% url 'resources_delete' resource.pk %}">Delete</button>
 </div>
 
 <div id="createModal" class="modal">

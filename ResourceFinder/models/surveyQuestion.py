@@ -1,6 +1,8 @@
 from django.db import models
-from .base import BaseModel
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 
+from .base import BaseModel
 
 class SurveyQuestion(BaseModel):
     surveyQuestionID = models.AutoField(primary_key=True)
@@ -14,3 +16,8 @@ class SurveyQuestion(BaseModel):
 
     class Meta:
         unique_together = ("surveyID", "questionID")
+
+
+@receiver(post_delete, sender="ResourceFinder.survey")
+def delete_survey_questions(sender, instance, **kwargs):
+    SurveyQuestion.objects.filter(surveyID=instance).delete()

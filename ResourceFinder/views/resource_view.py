@@ -30,7 +30,7 @@ class ResourceUpdateView(View):
     def get(self, request, pk):
         resource_model = get_object_or_404(Resource, pk=pk)
         resource = ResourceModelForm(instance=resource_model)
-        return render(request, self.template_name, {"resource_form": resource})
+        return render(request, self.template_name, {"form": resource})
 
     def post(self, request, pk):
         resource_model = get_object_or_404(Resource, pk=pk)
@@ -42,7 +42,7 @@ class ResourceUpdateView(View):
             resource.save()
             return redirect("resources_detail", pk=pk)
         else:
-            return render(request, self.template_name, {"resource_form": resource})
+            return render(request, self.template_name, {"form": resource})
 
 
 class ResourceCreateView(View):
@@ -50,7 +50,7 @@ class ResourceCreateView(View):
 
     def get(self, request):
         resource = ResourceModelForm()
-        return render(request, self.template_name, {"resource_form": resource})
+        return render(request, self.template_name, {"form": resource})
 
     def post(self, request):
         resource = ResourceModelForm(request.POST, request.FILES)
@@ -59,7 +59,7 @@ class ResourceCreateView(View):
             resource = resource.save()
             return redirect("resources_detail", resource.pk)
         else:
-            return render(request, self.template_name, {"resource_form": resource})
+            return render(request, self.template_name, {"form": resource})
 
 
 class ResourceDeleteView(View):
@@ -67,7 +67,7 @@ class ResourceDeleteView(View):
 
     def get(self, request, pk):
         resource = get_object_or_404(Resource, pk=pk)
-        return render(request, self.template_name, {"resource_form": resource})
+        return render(request, self.template_name, {"form": resource})
 
     def post(self, request, pk):
         resource = get_object_or_404(Resource, pk=pk)

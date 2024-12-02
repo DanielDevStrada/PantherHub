@@ -33,7 +33,7 @@
     <ul>
         {% for survey in surveys %}
         <li>
-            <a href="{% url 'survey_detail' survey.pk %}">Survey {{ survey.surveyID }}</a>
+            <a href="{% url 'survey_detail' survey.pk %}">{{ survey.resourceName }}</a>
             <button class="edit-btn modal-trigger" data-url="{% url 'surveys_edit' survey.pk %}">Edit</button>
             <button class="delete-btn modal-trigger" data-url="{% url 'surveys_delete' survey.pk %}">Delete</button>
         </li>

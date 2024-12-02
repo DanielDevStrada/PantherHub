@@ -27,8 +27,8 @@ class QuestionView(View):
         question = QuestionModelForm(request.POST)
         if question.is_valid():
             question.save()
-            return redirect('questions_all')
-        return render(request, self.template_name, {'form': question})
+            return redirect("questions_all")
+        return render(request, self.template_name, {"form": question})
 
 
 class QuestionCreateView(View):
@@ -39,33 +39,30 @@ class QuestionCreateView(View):
         return render(request, self.template_name, {"form": question})
 
     def post(self, request):
-        question = QuestionModelForm(request.POST)
-        if question.is_valid():
-            question.save()
-            return redirect("questions_all")
-        else:
-            return render(request, self.template_name, {"form": question})
+        form = QuestionModelForm(request.POST)
+        if form.is_valid():
+            form.save()
+        return redirect("questions_all")
 
 
-class QuestionUpdateView(View):
+class QuestionEditView(View):
     template_name = "questions_edit.html"
 
     def get(self, request, pk):
         question_model = get_object_or_404(Question, pk=pk)
-        question = QuestionModelForm(instance=question_model)
-        return render(request, self.template_name, {"form": question})
+        form = QuestionModelForm(instance=question_model)
+        return render(request, self.template_name, {"form": form})
 
     def post(self, request, pk):
         question_model = get_object_or_404(Question, pk=pk)
-        question = QuestionModelForm(
+        form = QuestionModelForm(
             request.POST, request.FILES, instance=question_model
         )
 
-        if question.is_valid():
-            question.save()
-            return redirect("questions_all")
-        else:
-            return render(request, self.template_name, {"form": question})
+        if form.is_valid():
+            form.save()
+        return redirect("questions_all")
+
 
 
 class QuestionDeleteView(View):

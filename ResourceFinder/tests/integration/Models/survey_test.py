@@ -17,18 +17,22 @@ class SurveyIntegrationTest(TestCase):
         self.question = Question.objects.create(
             questionID=1,
             questionText="What is your favorite color?",
-            replies=["Red", "Green", "Blue"],
-            resourceAnswers=["Red"],
+            replies="Red, Green, Blue",
+            resourceAnswers="Red: True",
             questionType="Multiple Choice",
             isActive=True,
         )
-        self.survey = Survey.objects.create(surveyID=1, isActive=True)
+
         self.resource = Resource.objects.create(
             resourceID=1,
             resourceName="abc123",
-            survey=self.survey,
             resourcePhone="123-456-7890",
             resourceAddress="123 Main St",
+        )
+        self.survey = Survey.objects.create(
+            surveyID=1,
+            isActive=True,
+            resourceName=self.resource,
         )
         self.surveyQuestion = SurveyQuestion.objects.create(
             surveyQuestionID=1,
@@ -36,6 +40,7 @@ class SurveyIntegrationTest(TestCase):
             questionID=self.question,
             isActive=True,
         )
+
 
     def test_WhenSurveyIsDeleted_ThenResourceShouldRemain(self):
         self.assertEqual(Resource.objects.count(), 1, msg="Resource should be created")
@@ -65,8 +70,17 @@ class SurveyIntegrationTest(TestCase):
         )
 
     def test_WhenSurveyIsDeleted_OtherSurveyQuestionsRemain(self):
-        # Create additional Survey and SurveyQuestion
-        survey2 = Survey.objects.create(surveyID=2, isActive=True)
+        resource2 = Resource.objects.create(
+            resourceID=2,
+            resourceName="def456",
+            resourcePhone="098-765-4321",
+            resourceAddress="456 Elm St",
+        )
+        survey2 = Survey.objects.create(
+            surveyID=2,
+            isActive=True,
+            resourceName=resource2
+        )
         survey_question2 = SurveyQuestion.objects.create(
             surveyQuestionID=2,
             surveyID=survey2,

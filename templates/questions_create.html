@@ -5,7 +5,7 @@
     <title>Title</title>
 </head>
 <body>
-<form action="" method="post">
+<form action="" method="post" enctype="multipart/form-data">
     {% csrf_token %}
     <table>
         <tr>
@@ -17,9 +17,7 @@
     <button type="submit">Create</button>
 </form>
 <p>
-    <a href="{% url 'index' %}">
-        <button>Cancel</button>
-    </a>
+    <a href="{% url 'questions_all' %}" class="delete-btn">Cancel</a>
 </p>
 </body>
 </html>

@@ -28,7 +28,7 @@ class DepartmentViewTests(TestCase):
         ), "Expected response to contain 'Test Department'"
 
     def test_department_create_view_get(self):
-        response = self.client.get(reverse("create_department"))
+        response = self.client.get(reverse("departments_create"))
         assert (
             response.status_code == 200
         ), "Expected status code 200 for create_department view"
@@ -41,7 +41,7 @@ class DepartmentViewTests(TestCase):
 
     def test_department_create_view_post(self):
         response = self.client.post(
-            reverse("create_department"),
+            reverse("departments_create"),
             {
                 "departmentName": "New Department",
                 "departmentPhone": "987-654-3210",
@@ -61,7 +61,7 @@ class DepartmentViewTests(TestCase):
 
     def test_department_update_view_get(self):
         response = self.client.get(
-            reverse("edit_department", args=[self.department.departmentID])
+            reverse("departments_edit", args=[self.department.departmentID])
         )
         assert (
             response.status_code == 200
@@ -75,7 +75,7 @@ class DepartmentViewTests(TestCase):
 
     def test_department_update_view_post(self):
         response = self.client.post(
-            reverse("edit_department", args=[self.department.departmentID]),
+            reverse("departments_edit", args=[self.department.departmentID]),
             {
                 "departmentName": "Updated Department",
                 "departmentPhone": "987-654-3210",
@@ -96,7 +96,7 @@ class DepartmentViewTests(TestCase):
 
     def test_department_delete_view_get(self):
         response = self.client.get(
-            reverse("delete_department", args=[self.department.departmentID])
+            reverse("departments_delete", args=[self.department.departmentID])
         )
         assert (
             response.status_code == 200
@@ -107,7 +107,7 @@ class DepartmentViewTests(TestCase):
 
     def test_department_delete_view_post(self):
         response = self.client.post(
-            reverse("delete_department", args=[self.department.departmentID])
+            reverse("departments_delete", args=[self.department.departmentID])
         )
         assert (
             response.status_code == 302

@@ -5,10 +5,10 @@
     <title>Confirm Delete</title>
 </head>
 <body>
-    <h1>Are you sure you want to delete the survey "{{ survey.name }}"?</h1>
-    <form method="post">
+    <h1>Are you sure you want to delete the survey for "{{ survey.resourceName }}"?</h1>
+    <form action="" method="post">
         {% csrf_token %}
-        <button type="submit">Yes, delete</button>
+        <button type="submit" class="delete-btn">delete</button>
         <a href="{% url 'surveys_all' %}"><button type="button">Cancel</button></a>
     </form>
 </body>

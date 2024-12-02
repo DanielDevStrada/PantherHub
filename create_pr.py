@@ -1,12 +1,12 @@
 import requests
 
 # Azure DevOps API URL for creating pull requests
-url = 'https://dev.azure.com/UWM-Capstone/PantherHub/_apis/git/repositories/PantherHub/pullrequests?api-version=6.0'
+url = "https://dev.azure.com/UWM-Capstone/PantherHub/_apis/git/repositories/PantherHub/pullrequests?api-version=6.0"
 
 # Request headers (replace with your Azure DevOps PAT)
 headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Python Pull Request ***REMOVED***',  # Use your Personal Access Token (PAT) for authentication
+    "Content-Type": "application/json",
+    "Authorization": "Python Pull Request ***REMOVED***",  # Use your Personal Access Token (PAT) for authentication
 }
 
 # Request payload (replace with your pull request details)
@@ -14,7 +14,7 @@ data = {
     "sourceRefName": "refs/heads/feature-branch",
     "targetRefName": "refs/heads/main",
     "title": "My Pull Request",
-    "description": "Detailed description of changes"
+    "description": "Detailed description of changes",
 }
 
 # Send POST request to create pull request
