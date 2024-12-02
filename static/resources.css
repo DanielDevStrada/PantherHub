@@ -7,10 +7,18 @@
     --darkgoldenrod: #b8860b;
     --red: #ff0000;
     --firebrick: #b22222;
+    --jet: #333333;
+    --white: #ffffff;
+    --mikado-yellow: #ffc40c;
 }
 
 body {
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    background-color: var(--gainsboro);
+    color: var(--jet);
+    margin: 0;
+    padding: 0;
 }
 
 /* Container */
@@ -37,8 +45,9 @@ body {
 .resource-image {
     max-width: 100%;
     display: block;
-    margin: 0;
+    margin: 0 auto;
     object-fit: cover;
+    border-radius: 8px;
 }
 
 .resource-description {
@@ -55,7 +64,7 @@ body {
 }
 
 .similar-container h2 {
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     color: var(--jet);
     text-align: center;
 }
@@ -100,6 +109,8 @@ ul li {
     border: none;
     cursor: pointer;
     font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .edit-btn:hover {
@@ -116,8 +127,11 @@ ul li {
     border: none;
     cursor: pointer;
     font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.3s;
 }
 
 .delete-btn:hover {
     background-color: var(--firebrick);
 }
+

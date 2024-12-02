@@ -28,14 +28,15 @@ class QuestionView(View):
         if question.is_valid():
             question.save()
             return redirect('questions_all')
-        return render(request, self.template_name, {'question_form': question})
+        return render(request, self.template_name, {'form': question})
+
 
 class QuestionCreateView(View):
     template_name = "questions_create.html"
 
     def get(self, request):
         question = QuestionModelForm()
-        return render(request, self.template_name, {"question_form": question})
+        return render(request, self.template_name, {"form": question})
 
     def post(self, request):
         question = QuestionModelForm(request.POST)
@@ -43,7 +44,7 @@ class QuestionCreateView(View):
             question.save()
             return redirect("questions_all")
         else:
-            return render(request, self.template_name, {"question_form": question})
+            return render(request, self.template_name, {"form": question})
 
 
 class QuestionUpdateView(View):
@@ -52,7 +53,7 @@ class QuestionUpdateView(View):
     def get(self, request, pk):
         question_model = get_object_or_404(Question, pk=pk)
         question = QuestionModelForm(instance=question_model)
-        return render(request, self.template_name, {"question_form": question})
+        return render(request, self.template_name, {"form": question})
 
     def post(self, request, pk):
         question_model = get_object_or_404(Question, pk=pk)
@@ -64,7 +65,7 @@ class QuestionUpdateView(View):
             question.save()
             return redirect("questions_all")
         else:
-            return render(request, self.template_name, {"question_form": question})
+            return render(request, self.template_name, {"form": question})
 
 
 class QuestionDeleteView(View):
@@ -72,7 +73,7 @@ class QuestionDeleteView(View):
 
     def get(self, request, pk):
         question = get_object_or_404(Question, pk=pk)
-        return render(request, self.template_name, {"question_form": question})
+        return render(request, self.template_name, {"form": question})
 
     def post(self, request, pk):
         question = get_object_or_404(Question, pk=pk)

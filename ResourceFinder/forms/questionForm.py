@@ -6,9 +6,8 @@ import json
 
 
 class QuestionModelForm(ModelForm):
-    resourceAnswers = forms.ModelMultipleChoiceField(
-        queryset=Resource.objects.all(),
-        widget=forms.CheckboxSelectMultiple(attrs={'class': 'custom-checkbox'}),
+    resourceAnswers = forms.CharField(
+        widget=forms.Textarea(attrs={'placeholder': 'Enter replies, separated by commas'}),
         required=False,
         label="Resource Answers"
     )
@@ -30,16 +29,18 @@ class QuestionModelForm(ModelForm):
             "isActive",
         ]
 
-    def clean_resourceAnswers(self):
-        selected_resources = self.cleaned_data.get("resourceAnswers")
+    def clean_resource_answers(self):
+        resourceAnswers = self.cleaned_data.get("resourceAnswers")
 
-        if not selected_resources:
+        if not resourceAnswers:
             return json.dumps([])
 
-        serialized_resources = [
-            {"id": resource.resourceID, "name": resource.resourceName} for resource in selected_resources
-        ]
-        return json.dumps(serialized_resources)
+        resourceAnswers_list = []
+        for item in resourceAnswers.split(","):
+            reply, bool_value = item.split(":")
+            resourceAnswers_list.append({"reply": reply.strip(), "bool": bool(bool_value.strip())})
+
+        return json.dumps(resourceAnswers_list)
 
     def clean_replies(self):
         replies = self.cleaned_data.get("replies")

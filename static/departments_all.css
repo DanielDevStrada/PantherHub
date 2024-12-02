@@ -1,0 +1,137 @@
+:root {
+    --dimgray: #696969;
+    --gainsboro: #dcdcdc;
+    --royalblue: #4169e1;
+    --darkslateblue: #004080;
+    --goldenrod: #daa520;
+    --darkgoldenrod: #b8860b;
+    --red: #ff0000;
+    --firebrick: #b22222;
+    --jet: #333333;
+    --white: #ffffff;
+    --mikado-yellow: #ffc40c;
+}
+
+/* General Styles */
+body {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    background-color: var(--gainsboro);
+    color: var(--jet);
+    margin: 0;
+    padding: 0;
+}
+
+/* Container */
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Resource */
+.resource-background {
+    margin-bottom: 20px;
+}
+
+.resource-info {
+    font-weight: bold;
+    color: var(--jet);
+}
+
+.resource-image {
+    max-width: 100%;
+    display: block;
+    margin: 0 auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.resource-description {
+    margin-top: 10px;
+    line-height: 1.6;
+    color: var(--dimgray);
+}
+
+/* Similar Resources */
+.similar-container {
+    margin-top: 20px;
+    border-top: 1px solid var(--gainsboro);
+    padding-top: 15px;
+}
+
+.similar-container h2 {
+    font-size: 1.5rem;
+    color: var(--jet);
+    text-align: center;
+}
+
+.similar-resources ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.similar-resources li {
+    margin: 10px 0;
+}
+
+.similar-resources li a {
+    text-decoration: none;
+    color: var(--royalblue);
+    transition: color 0.3s;
+}
+
+.similar-resources li a:hover {
+    color: var(--darkslateblue);
+}
+
+/* List */
+ul li {
+    margin: 20px 0;
+}
+
+/* Buttons */
+.buttons-position {
+    position: sticky;
+    bottom: 82%;
+    margin-left: 20px;
+}
+
+/* Edit Button */
+.edit-btn {
+    background-color: var(--jet);
+    color: var(--mikado-yellow);
+    padding: 10px 15px;
+    margin-left: 0;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.edit-btn:hover {
+    background-color: var(--mikado-yellow);
+    color: var(--jet);
+}
+
+/* Delete Button */
+.delete-btn {
+    background-color: var(--red);
+    color: var(--white);
+    padding: 10px 15px;
+    margin-left: 0;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.delete-btn:hover {
+    background-color: var(--firebrick);
+}

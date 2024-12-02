@@ -48,16 +48,20 @@
     </div>
 </div>
 <div class="buttons-position">
-    <a href="{% url 'resources_edit' resource.pk %}">
-        <button class="edit-btn">Edit</button>
-    </a>
-
-    <a href="{% url 'resources_delete' resource.pk %}">
-        <button class="delete-btn">Delete</button>
-    </a>
+    <button class="edit-btn modal-trigger" data-url="{% url 'resources_edit' resource.pk %}">Edit</button>
+    <button class="delete-btn modal-trigger" data-url="{% url 'resources_delete' resource.pk %}">Delete</button>
 </div>
+
+<div id="createModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="createDialog" class="modal-dialog"></div>
+    </div>
+</div>
+
 <footer>
     <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
 </footer>
+<script type="module" src="{% static 'utils/initializer.js' %}"></script>
 </body>
 </html>

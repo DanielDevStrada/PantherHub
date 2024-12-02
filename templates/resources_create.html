@@ -1,25 +1,24 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-<form action="" method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    <table>
-        <tr>
-            <th>Field Name</th>
-            <th>Input</th>
-        </tr>
-        {{ resource_form.as_table }}
-    </table>
-    <button type="submit" class="create-btn">Create</button>
-</form>
-<p>
-    <a href="{% url 'resources_all' %}">
-        <button type="button" class="cancel-btn">Cancel</button>
-    </a>
-</p>
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <title>Create Resource</title>
+            <link rel="stylesheet" href="{% static 'modal.css' %}">
+
+    </head>
+    <body>
+        <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <table>
+                <tr>
+                    <th>Field Name</th>
+                    <th>Input</th>
+                </tr>
+                {{ resource_form.as_table }}
+            </table>
+            <button type="submit" class="create-btn">Create</button>
+            <button type="reset" id="cancel-btn" class="cancel-btn">Reset</button>
+        </form>
+    </body>
 </html>

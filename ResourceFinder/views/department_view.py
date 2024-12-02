@@ -35,7 +35,7 @@ class DepartmentCreateView(View):
         return render(request, self.template_name, {"form": form})
 
 
-class DepartmentUpdateView(generic.edit.UpdateView):
+class DepartmentEditView(generic.edit.UpdateView):
     model = Department
     form_class = DepartmentModelForm
     template_name = "departments_edit.html"
