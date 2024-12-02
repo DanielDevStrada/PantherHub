@@ -46,7 +46,7 @@ class QuestionCreateView(View):
             return render(request, self.template_name, {"question_form": question})
 
 
-class QuestionUpdateView(View):
+class QuestionEditView(View):
     template_name = "questions_edit.html"
 
     def get(self, request, pk):

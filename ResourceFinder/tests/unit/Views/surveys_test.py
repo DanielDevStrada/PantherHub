@@ -48,7 +48,7 @@ class SurveyViewsTest(TestCase):
 
     def test_get_single_survey(self):
         response = self.client.get(
-            reverse("survey_detail", kwargs={"pk": self.survey.pk})
+            reverse("surveys_detail", kwargs={"pk": self.survey.pk})
         )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
@@ -58,12 +58,12 @@ class SurveyViewsTest(TestCase):
         )
 
     def test_get_single_survey_404(self):
-        response = self.client.get(reverse("survey_detail", kwargs={"pk": 999}))
+        response = self.client.get(reverse("surveys_detail", kwargs={"pk": 999}))
         self.assertEqual(response.status_code, 404, msg=self.NONEXISTENT_SURVEY_MSG)
 
     def test_post_survey_with_valid_answers_displays_resources(self):
         response = self.client.post(
-            reverse("survey_detail", kwargs={"pk": self.survey.pk}),
+            reverse("surveys_detail", kwargs={"pk": self.survey.pk}),
             data={f"question_{self.question.pk}": "Red"},
         )
         self.assertEqual(response.status_code, 200)
@@ -89,7 +89,7 @@ class SurveyViewsTest(TestCase):
 
     def test_post_survey_with_invalid_answers(self):
         response = self.client.post(
-            reverse("survey_detail", kwargs={"pk": self.survey.pk}),
+            reverse("surveys_detail", kwargs={"pk": self.survey.pk}),
             data={
                 f"question_{self.question.pk}": "Invalid Answer"
             },  # An answer that doesn't match any valid choice
@@ -106,7 +106,7 @@ class SurveyViewsTest(TestCase):
 
     def test_get_resources_no_exact_match(self):
         response = self.client.post(
-            reverse("survey_detail", kwargs={"pk": self.survey.pk}),
+            reverse("surveys_detail", kwargs={"pk": self.survey.pk}),
             data={
                 f"question_{self.question.pk}": "Green"
             },  # An answer that doesn’t match resourceAnswers
@@ -137,7 +137,7 @@ class SurveyViewsTest(TestCase):
         )
 
         response = self.client.post(
-            reverse("survey_detail", kwargs={"pk": self.survey.pk}),
+            reverse("surveys_detail", kwargs={"pk": self.survey.pk}),
             data={
                 f"question_{self.question.pk}": "Red",
                 f"question_{question2.pk}": "Red",
@@ -155,6 +155,53 @@ class SurveyViewsTest(TestCase):
             "Resources should be returned for multiple matching answers",
         )
 
+    def test_get_survey_update(self):
+        response = self.client.get(
+            reverse("surveys_edit", kwargs={"pk": self.survey.pk}),
+        )
+        self.assertEqual(response.status_code, 200)
+
+    def test_get_survey_update_returns_404_for_nonexistent_key(self):
+        response = self.client.get(reverse("resources_edit", kwargs={"pk": 999}))
+        self.assertEqual(response.status_code, 404, msg=self.NONEXISTENT_SURVEY_MSG)
+
+    def test_post_survey_update(self):
+        new_resource = Resource.objects.create(
+            resourceName="New Resource",
+            department=self.department1,
+            resourcePhone="(100)000-0000",
+            resourceAddress="100 E. New Resource Ave."
+        )
+
+        update_data = {
+            "resourceName": new_resource.pk,
+            "isActive": False,
+            "questions": [self.question.pk],
+        }
+        response = self.client.post(
+            reverse("surveys_edit", kwargs={"pk": self.survey.pk}), data=update_data
+        )
+        self.assertEqual(response.status_code, 302)
+
+        self.survey.refresh_from_db()
+
+        self.assertEqual(self.survey.resourceName.pk, update_data["resourceName"])
+        self.assertEqual(self.survey.isActive, update_data["isActive"])
+        self.assertEqual(
+            list(self.survey.questions.values_list("pk", flat=True)),
+            update_data["questions"],
+        )
+
+    def test_post_survey_update_invalid_data(self):
+        update_data = {}
+
+        response = self.client.post(
+            reverse("surveys_edit", kwargs={"pk": self.survey.pk}), data=update_data
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "This field is required")
+
     def test_get_survey_create(self):
         response = self.client.get(reverse("surveys_create"))
         self.assertEqual(response.status_code, 200)
@@ -166,7 +213,7 @@ class SurveyViewsTest(TestCase):
             "questions": [self.question.pk],
         }
         response = self.client.post(reverse("surveys_create"), data=create_data)
-        self.assertEqual(response.status_code, 302)  # should be 302
+        self.assertEqual(response.status_code, 302)
 
         new_survey = Survey.objects.get(surveyID=self.survey.surveyID)
 
@@ -183,6 +230,23 @@ class SurveyViewsTest(TestCase):
         response = self.client.post(reverse("surveys_create"), data=create_data)
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "This field is required")
+
+    def test_get_survey_delete(self):
+        response = self.client.get(
+            reverse("surveys_delete", kwargs={"pk": self.survey.pk})
+        )
+        self.assertEqual(response.status_code, 200)
+
+    def test_get_survey_delete_returns_404_for_nonexistent_key(self):
+        response = self.client.get(reverse("resources_delete", kwargs={"pk": 999}))
+        self.assertEqual(response.status_code, 404, msg=self.NONEXISTENT_SURVEY_MSG)
+
+    def test_post_survey_delete(self):
+        response = self.client.post(
+            reverse("surveys_delete", kwargs={"pk": self.survey.pk}),
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(Survey.objects.filter(pk=self.survey.pk).exists())
 
     def test_post_surveys_all(self):
         create_data = {

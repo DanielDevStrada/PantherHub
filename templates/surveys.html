@@ -14,6 +14,10 @@
         </a>
     </div>
 
+    <a href="{% url 'surveys_edit' survey.pk %}">Edit</a>
+
+    <a href="{% url 'surveys_delete' survey.pk %}">Delete</a>
+
     <!-- Single Survey Form -->
     <h1>Survey {{ survey.surveyID }}</h1>
     <form method="post">
