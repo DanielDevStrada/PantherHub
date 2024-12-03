@@ -56,7 +56,7 @@ class QuestionEditView(View):
         # Ensure the data is JSON serialized for the form
         form = QuestionModelForm(initial={
             "questionText": question.questionText,
-            "replies": ", ".join(question.replies),  # Convert list to comma-separated string
+            "replies": ", ".join(question.replies),
             "resourceAnswers": ", ".join(
                 [f"{item['reply']}: {item['bool']}" for item in question.resourceAnswers]
             ),

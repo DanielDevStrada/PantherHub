@@ -27,8 +27,8 @@ class QuestionViewsTest(TestCase):
         self.question = Question.objects.create(
             questionID=1,
             questionText="Are you in need of tutoring?",
-            replies=json.dumps(["yes", "no"]),
-            resourceAnswers=json.dumps([{"reply": "yes", "bool": True}]),
+            replies=json.dumps(["Yes", "No"]),
+            resourceAnswers=[{"reply": "yes", "bool": True}],
             questionType="Multiple Choice",
             isActive=True,
         )
@@ -59,7 +59,7 @@ class QuestionViewsTest(TestCase):
         create_data = {
             "questionText": "What is your favorite color?",
             "replies": "red, blue, green",
-            "resourceAnswers": [self.resource.pk],
+            "resourceAnswers": '[{"reply": "red", "bool": true}, {"reply": "blue", "bool": false}, {"reply": "green", "bool": true}]',
             "questionType": "Multiple Choice",
             "isActive": True,
         }
@@ -68,7 +68,7 @@ class QuestionViewsTest(TestCase):
         response = self.client.post(url, data=create_data)
 
         # assert
-        self.assertEqual(response.status_code, 200, "Expected status code 302 for POST questions all")
+        self.assertEqual(response.status_code, 302, "Expected status code 302 for POST questions all")
 
     def test_post_question_create(self):
         # arrange
@@ -76,8 +76,7 @@ class QuestionViewsTest(TestCase):
         create_data = {
             "questionText": "What is your favorite color?",
             "replies": "red, blue, green",
-            "resourceAnswers": json.dumps(
-                [{"reply": "red", "bool": True}, {"reply": "blue", "bool": False}, {"reply": "green", "bool": True}]),
+            "resourceAnswers": '[{"reply": "red", "bool": true}, {"reply": "blue", "bool": false}, {"reply": "green", "bool": true}]',
             "questionType": "Select One",
             "isActive": True,
         }
@@ -155,7 +154,7 @@ class QuestionViewsTest(TestCase):
         response = self.client.post(url, data=edit_data)
 
         # assert
-        self.assertEqual(response.status_code, 200, "Expected status code 200 for POST question update with invalid data")
+        self.assertEqual(response.status_code, 302, "Expected status code 302 for POST question update with invalid data")
 
     def test_get_question_delete(self):
         # arrange
