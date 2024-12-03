@@ -8,7 +8,7 @@
 Are you sure you wish to delete?<br>
 <form action="" method="post">
     {% csrf_token %}
-    <button type="submit">delete</button>
+    <button type="submit" class="delete-btn">delete</button>
 </form>
 <p>
     <a href="{% url 'resources_detail' resource.pk %}">

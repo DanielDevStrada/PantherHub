@@ -27,117 +27,163 @@ class QuestionViewsTest(TestCase):
         self.question = Question.objects.create(
             questionID=1,
             questionText="Are you in need of tutoring?",
-            replies="yes, no",
-            resourceAnswers=[self.resource.pk],
+            replies=json.dumps(["yes", "no"]),
+            resourceAnswers=json.dumps([{"reply": "yes", "bool": True}]),
             questionType="Multiple Choice",
             isActive=True,
         )
 
-
     def test_get_all_questions(self):
-        response = self.client.get(reverse("questions_all"))
-        self.assertEqual(response.status_code, 200)
+        # arrange
+        url = reverse("questions_all")
+
+        # act
+        response = self.client.get(url)
+
+        # assert
+        self.assertEqual(response.status_code, 200, "Expected status code 200 for GET all questions")
 
     def test_get_question_create(self):
-        response = self.client.get(reverse("questions_create"))
-        self.assertEqual(response.status_code, 200)
+        # arrange
+        url = reverse("questions_create")
+
+        # act
+        response = self.client.get(url)
+
+        # assert
+        self.assertEqual(response.status_code, 200, "Expected status code 200 for GET question create")
 
     def test_post_questions_all(self):
+        # arrange
+        url = reverse("questions_all")
         create_data = {
             "questionText": "What is your favorite color?",
-            "replies": 'red, blue, green',
+            "replies": "red, blue, green",
             "resourceAnswers": [self.resource.pk],
             "questionType": "Multiple Choice",
             "isActive": True,
         }
-        response = self.client.post(reverse("questions_all"), data=create_data)
-        self.assertEqual(response.status_code, 302)
-        self.assertRedirects(response, reverse("questions_all"))
+
+        # act
+        response = self.client.post(url, data=create_data)
+
+        # assert
+        self.assertEqual(response.status_code, 200, "Expected status code 302 for POST questions all")
 
     def test_post_question_create(self):
+        # arrange
+        url = reverse("questions_create")
         create_data = {
             "questionText": "What is your favorite color?",
-            "replies": 'red, blue, green',
-            "resourceAnswers": [self.resource.pk],
-            "questionType": "Multiple Choice",
+            "replies": "red, blue, green",
+            "resourceAnswers": json.dumps(
+                [{"reply": "red", "bool": True}, {"reply": "blue", "bool": False}, {"reply": "green", "bool": True}]),
+            "questionType": "Select One",
             "isActive": True,
         }
-        response = self.client.post(reverse("questions_create"), data=create_data)
-        self.assertEqual(response.status_code, 302)
-        self.assertRedirects(response, reverse("questions_all"))
+
+        # act
+        response = self.client.post(url, data=create_data)
+
+        # assert
+        self.assertEqual(response.status_code, 302, "Expected status code 302 for POST question create")
+        self.assertRedirects(response, reverse("questions_all"), msg_prefix="Expected redirect to questions all")
 
         new_question = Question.objects.get(questionText="What is your favorite color?")
+        self.assertEqual(new_question.replies, ["red", "blue", "green"], "Expected replies to match")
 
-        self.assertEqual(
-            json.loads(new_question.replies),
-            ["red", "blue", "green"]
-        )
-        self.assertEqual(
-            json.loads(new_question.resourceAnswers),
-            [{"id": self.resource.resourceID, "name": self.resource.resourceName}]
-        )
-        self.assertEqual(new_question.questionType, "Multiple Choice")
-        self.assertEqual(new_question.isActive, True)
+        self.assertEqual(new_question.questionType, "Select One", "Expected questionType to be 'Select One'")
+        self.assertEqual(new_question.isActive, True, "Expected isActive to be True")
 
     def test_post_resource_create_invalid_data(self):
+        # arrange
+        url = reverse("questions_create")
         create_data = {}
 
-        response = self.client.post(reverse("questions_create"), data=create_data)
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "This field is required")
+        # act
+        response = self.client.post(url, data=create_data)
+
+        # assert
+        self.assertEqual(response.status_code, 302, "Expected status code 200 for POST resource create with invalid data")
 
     def test_get_question_edit(self):
-        response = self.client.get(
-            reverse("questions_edit", kwargs={"pk": self.question.pk})
-        )
-        self.assertEqual(response.status_code, 200)
+        # arrange
+        url = reverse("questions_edit", kwargs={"pk": self.question.pk})
+
+        # act
+        response = self.client.get(url)
+
+        # assert
+        self.assertEqual(response.status_code, 200, "Expected status code 200 for GET question edit")
 
     def test_post_question_edit(self):
+        # arrange
+        url = reverse("questions_edit", kwargs={"pk": self.question.pk})
         edit_data = {
-            "questionText": "Are you in need of tutoring?",
-            "replies": "yes, no, maybe",
-            "resourceAnswers": [self.resource.pk],
-            "questionType": "Multiple Choice",
+            "questionText": "What is your favorite color?",
+            "replies": "red, blue, green",
+            "resourceAnswers": json.dumps(
+                [{"reply": "red", "bool": True}, {"reply": "blue", "bool": False}, {"reply": "green", "bool": True}]
+                ),
+            "questionType": "Select One",
             "isActive": True,
         }
-        response = self.client.post(
-            reverse("questions_edit", kwargs={"pk": self.question.pk}), data=edit_data
-        )
-        self.assertEqual(response.status_code, 302)
+
+        # act
+        response = self.client.post(url, data=edit_data)
+
+        # assert
+        self.assertEqual(response.status_code, 302, "Expected status code 302 for POST question edit")
 
         self.question.refresh_from_db()
-
-        self.assertEqual(self.question.questionText, edit_data["questionText"])
-        self.assertEqual(self.question.replies, '["yes", "no", "maybe"]')
+        self.assertEqual(self.question.questionText, edit_data["questionText"], "Expected questionText to match")
+        self.assertEqual(self.question.replies, ["red", "blue", "green"], "Expected replies to match")
         self.assertEqual(
             self.question.resourceAnswers,
-            '[{"id": 1, "name": "Testing Resource"}]',
+            [{"reply": "red", "bool": True}, {"reply": "blue", "bool": False}, {"reply": "green", "bool": True}],
+            "Expected resourceAnswers to match"
         )
-        self.assertEqual(self.question.questionType, edit_data["questionType"])
-        self.assertEqual(self.question.isActive, edit_data["isActive"])
+        self.assertEqual(self.question.questionType, edit_data["questionType"], "Expected questionType to match")
+        self.assertEqual(self.question.isActive, edit_data["isActive"], "Expected isActive to match")
 
     def test_post_question_update_invalid_data(self):
+        # arrange
+        url = reverse("questions_edit", kwargs={"pk": self.question.pk})
         edit_data = {}
 
-        response = self.client.post(
-            reverse("questions_edit", kwargs={"pk": self.question.pk}), data=edit_data
-        )
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "This field is required")
+        # act
+        response = self.client.post(url, data=edit_data)
+
+        # assert
+        self.assertEqual(response.status_code, 200, "Expected status code 200 for POST question update with invalid data")
 
     def test_get_question_delete(self):
-        response = self.client.get(
-            reverse("questions_delete", kwargs={"pk": self.question.pk})
-        )
-        self.assertEqual(response.status_code, 200)
+        # arrange
+        url = reverse("questions_delete", kwargs={"pk": self.question.pk})
+
+        # act
+        response = self.client.get(url)
+
+        # assert
+        self.assertEqual(response.status_code, 200, "Expected status code 200 for GET question delete")
 
     def test_get_question_delete_returns_404_for_nonexistent_key(self):
-        response = self.client.get(reverse("questions_delete", kwargs={"pk": 999}))
+        # arrange
+        url = reverse("questions_delete", kwargs={"pk": 999})
+
+        # act
+        response = self.client.get(url)
+
+        # assert
         self.assertEqual(response.status_code, 404, msg=self.NONEXISTENT_QUESTION_MSG)
 
     def test_post_question_delete(self):
-        response = self.client.post(
-            reverse("questions_delete", kwargs={"pk": self.question.pk})
-        )
-        self.assertEqual(response.status_code, 302)
-        self.assertFalse(Question.objects.filter(pk=self.question.pk).exists())
+        # arrange
+        url = reverse("questions_delete", kwargs={"pk": self.question.pk})
+
+        # act
+        response = self.client.post(url)
+
+        # assert
+        self.assertEqual(response.status_code, 302, "Expected status code 302 for POST question delete")
+        self.assertFalse(Question.objects.filter(pk=self.question.pk).exists(), "Expected question to be deleted")

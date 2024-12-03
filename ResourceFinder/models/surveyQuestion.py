@@ -1,6 +1,7 @@
 from django.db import models
-from .base import BaseModel
 
+
+from .base import BaseModel
 
 class SurveyQuestion(BaseModel):
     surveyQuestionID = models.AutoField(primary_key=True)
@@ -14,3 +15,6 @@ class SurveyQuestion(BaseModel):
 
     class Meta:
         unique_together = ("surveyID", "questionID")
+
+
+

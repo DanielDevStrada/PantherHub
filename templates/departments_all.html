@@ -1,11 +1,40 @@
 <!DOCTYPE html>
+{% load static %}
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Departments List</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'pantherhub-favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+    <link rel="stylesheet" href="{% static 'resources.css' %}">
+    <link rel="stylesheet" href="{% static 'resources_all.css' %}">
+    <link rel="stylesheet" href="{% static 'departments_all.css' %}">
+    <link rel="stylesheet" href="{% static 'modal.css' %}">
 </head>
 <body>
-    <h1>Departments</h1>
+<div class="banner">
+    <a href="{% url 'index' %}">
+        <img src="{% static 'pantherhub-logo-yellow.png' %}" alt="UWM PantherHub">
+    </a>
+</div>
+
+<h1>Departments</h1>
+<div id="createModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="createDialog" class="modal-dialog"></div>
+    </div>
+</div>
+
+<div class="button-container">
+    <button class="create-btn modal-trigger" data-url="{% url "departments_create" %}">
+        Create Department
+    </button>
+</div>
+
+<div class="container">
     <table>
         <thead>
             <tr>
@@ -20,13 +49,25 @@
                 <td>{{ department.departmentID }}</td>
                 <td>{{ department.departmentName }}</td>
                 <td>
-                    <a href="{% url 'edit_department' department.pk %}">Edit</a>
-                    <a href="{% url 'delete_department' department.pk %}">Delete</a>
+                    <button class="edit-btn modal-trigger" data-url="{% url 'departments_edit' department.pk %}">Edit</button>
+                    <button class="delete-btn modal-trigger" data-url="{% url 'departments_delete' department.pk %}">Delete</button>
                 </td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
-    <a href="{% url 'create_department' %}">Create New Department</a>
+</div>
+
+<div id="createModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="createDialog" class="modal-dialog"></div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
+</footer>
+<script type="module" src="{% static 'utils/initializer.js' %}"></script>
 </body>
 </html>

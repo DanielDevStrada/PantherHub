@@ -2,18 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Confirm Delete</title>
 </head>
 <body>
-Are you sure you wish to delete?<br>
-<form action="" method="post">
-    {% csrf_token %}
-    <button type="submit">Delete</button>
-</form>
-<p>
-    <a href="{% url 'surveys_detail' survey.pk %}">
-        Cancel
-    </a>
-</p>
+    <h1>Are you sure you want to delete the survey for "{{ survey.resourceName }}"?</h1>
+    <form action="{% url 'surveys_delete' survey.pk %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="delete-btn">delete</button>
+        <a href="{% url 'surveys_all' %}"><button type="button">Cancel</button></a>
+    </form>
 </body>
 </html>

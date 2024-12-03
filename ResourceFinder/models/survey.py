@@ -5,7 +5,7 @@ from ResourceFinder.models.surveyQuestion import SurveyQuestion
 
 class Survey(BaseModel):
     surveyID = models.AutoField(primary_key=True)
-    resourceName = models.ForeignKey(
+    resourceName = models.OneToOneField(
         "ResourceFinder.resource", null=True, on_delete=models.CASCADE
     )
     isActive = models.BooleanField(default=True)

@@ -5,39 +5,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Surveys</title>
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+    <link rel="stylesheet" href="{% static 'surveys_all.css' %}">
     <link rel="stylesheet" href="{% static 'surveys.css' %}">
 </head>
 <body>
     <div class="banner">
         <a href="{% url 'index' %}">
-        <img src="{% static 'pantherhub_logo.png' %}" alt="UWM PantherHub">
+            <img src="{% static 'pantherhub_logo.png' %}" alt="UWM PantherHub">
         </a>
     </div>
 
-    <a href="{% url 'surveys_edit' survey.pk %}">Edit</a>
+    <div class="survey-container">
+        <h1>Survey {{ survey.surveyID }}</h1>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+            {% endfor %}
+            <button type="submit">Submit</button>
+        </form>
 
-    <a href="{% url 'surveys_delete' survey.pk %}">Delete</a>
-
-    <!-- Single Survey Form -->
-    <h1>Survey {{ survey.surveyID }}</h1>
-    <form method="post">
-        {% csrf_token %}
-        {% for field in form %}
-            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-            {{ field }}
-        {% endfor %}
-        <button type="submit">Submit</button>
-    </form>
-
-    {% if resources %}
-    <h2>Recommended Resources</h2>
-    <ul>
-        {% for resource in resources %}
-        <li><a href="{% url 'resources_detail' resource.pk %}">{{ resource.resourceName }}</a></li>
-        {% endfor %}
-    </ul>
-    {% endif %}
-
+        {% if resources %}
+            <h2>Recommended Resources</h2>
+            <ul>
+                {% for resource in resources %}
+                    <li><a href="{% url 'resources_detail' resource.pk %}">{{ resource.resourceName }}</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
 </body>
 </html>
 

@@ -12,14 +12,9 @@
             <th>Field Name</th>
             <th>Input</th>
         </tr>
-        {{ resource_form.as_table }}
+        {{ form.as_table }}
     </table>
-    <button type="submit">Save changes</button>
+    <button type="submit" class="edit-btn">Save changes</button>
 </form>
-<p>
-    <a href="{% url 'resources_detail' resource.pk %}">
-        Cancel
-    </a>
-</p>
 </body>
 </html>

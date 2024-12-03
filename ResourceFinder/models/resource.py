@@ -1,12 +1,8 @@
 import hashlib
 import os
 from importlib.resources import Resource
-
 from django.db import models
 from django.dispatch import receiver
-
-from django.forms import ModelForm
-
 from ResourceFinder.models.department import Department
 from .base import BaseModel
 
