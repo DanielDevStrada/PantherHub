@@ -63,11 +63,11 @@ class ResourceCreateView(View):
 
 
 class ResourceDeleteView(View):
-    template_name = "resource_delete.html"
+    template_name = "resources_delete.html"
 
     def get(self, request, pk):
         resource = get_object_or_404(Resource, pk=pk)
-        return render(request, self.template_name, {"form": resource})
+        return render(request, self.template_name, {"resource": resource})
 
     def post(self, request, pk):
         resource = get_object_or_404(Resource, pk=pk)
