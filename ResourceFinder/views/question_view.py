@@ -1,5 +1,6 @@
 import json
 
+from django.http import JsonResponse
 from django.views import View
 from django.shortcuts import render, redirect, get_object_or_404
 
@@ -51,20 +52,27 @@ class QuestionEditView(View):
     template_name = "questions_edit.html"
 
     def get(self, request, pk):
-        question_model = get_object_or_404(Question, pk=pk)
-        form = QuestionModelForm(instance=question_model)
-        return render(request, self.template_name, {"form": form, "question": question_model})
+        question = get_object_or_404(Question, pk=pk)
+        # Ensure the data is JSON serialized for the form
+        form = QuestionModelForm(initial={
+            "questionText": question.questionText,
+            "replies": ", ".join(question.replies),  # Convert list to comma-separated string
+            "resourceAnswers": ", ".join(
+                [f"{item['reply']}: {item['bool']}" for item in question.resourceAnswers]
+            ),
+            "questionType": question.questionType,
+            "isActive": question.isActive,
+        })
+        return render(request, self.template_name, {"form": form, "question": question})
 
     def post(self, request, pk):
-        question_model = get_object_or_404(Question, pk=pk)
-        form = QuestionModelForm(request.POST, request.FILES, instance=question_model)
+        question = get_object_or_404(Question, pk=pk)
+        form = QuestionModelForm(request.POST, instance=question)
         if form.is_valid():
-            question = form.save(commit=False)
-            question.resourceAnswers = json.loads(request.POST.get('resourceAnswers', '[]'))
+            question.resourceAnswers = form.cleaned_data["resourceAnswers"]
             question.save()
-            return redirect("questions_all")
-        return render(request, self.template_name, {"form": form, "question": question_model}, status=200)
 
+        return redirect("questions_all")
 
 class QuestionDeleteView(View):
     template_name = "questions_delete.html"

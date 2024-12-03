@@ -1,3 +1,5 @@
+import json
+
 from django import forms
 from django.forms import ModelForm
 from ResourceFinder.models.question import Question
@@ -58,6 +60,15 @@ class QuestionModelForm(ModelForm):
 
         resource_answers_list = []
         try:
+            # Check if resourceAnswers is a double-encoded JSON string
+            if resourceAnswers.startswith('[') and resourceAnswers.endswith(']'):
+                try:
+                    resource_answers_list = json.loads(resourceAnswers)
+                    if all(isinstance(item, dict) for item in resource_answers_list):
+                        return resource_answers_list
+                except json.JSONDecodeError:
+                    pass
+
             for item in resourceAnswers.split(","):
                 # Split by `:` to get the reply and bool value
                 reply, bool_value = item.split(":")
