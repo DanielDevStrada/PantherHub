@@ -130,7 +130,7 @@ urlpatterns = [
     path(
         "questions/edit/<int:pk>/",
         QuestionEditView.as_view(template_name="questions_edit.html"),
-        name="questions_edit",
+        name="questions_edit"
     ),
     path(
         "questions/delete/<int:pk>/",

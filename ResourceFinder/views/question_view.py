@@ -1,3 +1,5 @@
+import json
+
 from django.views import View
 from django.shortcuts import render, redirect, get_object_or_404
 
@@ -51,28 +53,27 @@ class QuestionEditView(View):
     def get(self, request, pk):
         question_model = get_object_or_404(Question, pk=pk)
         form = QuestionModelForm(instance=question_model)
-        return render(request, self.template_name, {"form": form})
+        return render(request, self.template_name, {"form": form, "question": question_model})
 
     def post(self, request, pk):
         question_model = get_object_or_404(Question, pk=pk)
-        form = QuestionModelForm(
-            request.POST, request.FILES, instance=question_model
-        )
-
+        form = QuestionModelForm(request.POST, request.FILES, instance=question_model)
         if form.is_valid():
-            form.save()
-        return redirect("questions_all")
-
+            question = form.save(commit=False)
+            question.resourceAnswers = json.loads(request.POST.get('resourceAnswers', '[]'))
+            question.save()
+            return redirect("questions_all")
+        return render(request, self.template_name, {"form": form, "question": question_model}, status=200)
 
 
 class QuestionDeleteView(View):
     template_name = "questions_delete.html"
 
     def get(self, request, pk):
-        question = get_object_or_404(Question, pk=pk)
-        return render(request, self.template_name, {"form": question})
+        question_model = get_object_or_404(Question, pk=pk)
+        return render(request, self.template_name, {"question": question_model})
 
     def post(self, request, pk):
-        question = get_object_or_404(Question, pk=pk)
-        question.delete()
+        question_model = get_object_or_404(Question, pk=pk)
+        question_model.delete()
         return redirect("questions_all")

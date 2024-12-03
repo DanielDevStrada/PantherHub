@@ -122,7 +122,9 @@ class QuestionViewsTest(TestCase):
         edit_data = {
             "questionText": "What is your favorite color?",
             "replies": "red, blue, green",
-            "resourceAnswers": "red: true, blue: false, green: true",
+            "resourceAnswers": json.dumps(
+                [{"reply": "red", "bool": True}, {"reply": "blue", "bool": False}, {"reply": "green", "bool": True}]
+                ),
             "questionType": "Select One",
             "isActive": True,
         }
@@ -153,7 +155,7 @@ class QuestionViewsTest(TestCase):
         response = self.client.post(url, data=edit_data)
 
         # assert
-        self.assertEqual(response.status_code, 302, "Expected status code 200 for POST question update with invalid data")
+        self.assertEqual(response.status_code, 200, "Expected status code 200 for POST question update with invalid data")
 
     def test_get_question_delete(self):
         # arrange

@@ -1,9 +1,6 @@
 import json
-
-from django.db import transaction
 from django.views import View
-from django.views.generic.edit import DeleteView
-from django.urls import reverse, reverse_lazy
+from django.urls import reverse
 from django.shortcuts import render, get_object_or_404, redirect
 from ResourceFinder.forms.surveyEditForm import SurveyEditForm
 from ResourceFinder.models.survey import Survey
@@ -86,28 +83,33 @@ class SurveyView(View):
         else:
             return render(request, self.template_name, {"survey": survey, "form": form})
 
+
 class SurveyCreateView(View):
     template_name = "surveys_create.html"
 
     def get(self, request):
-        survey = SurveyCreationForm()
-        return render(request, self.template_name, {"form": survey})
+        form = SurveyCreationForm()
+        return render(request, self.template_name, {"form": form})
 
     def post(self, request):
-        survey = SurveyCreationForm(request.POST)
-
-        if survey.is_valid():
-            survey = survey.save()
-            return redirect("survey_detail", survey.pk)
-        else:
-            return render(request, self.template_name, {"form": survey})
+        form = SurveyCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("surveys_all")
+        return render(request, self.template_name, {"form": form})
 
 
-class SurveyDeleteView(DeleteView):
-    model = Survey
+class SurveyDeleteView(View):
     template_name = "surveys_delete.html"
-    context_object_name = "survey"
-    success_url = reverse_lazy("surveys_all")
+
+    def get(self, request, pk):
+        survey = get_object_or_404(Survey, pk=pk)
+        return render(request, self.template_name, {"survey": survey})
+
+    def post(self, request, pk):
+        survey = get_object_or_404(Survey, pk=pk)
+        survey.delete()
+        return redirect("surveys_all")
 
 
 class SurveyEditView(View):
@@ -121,28 +123,9 @@ class SurveyEditView(View):
     def post(self, request, pk):
         survey = get_object_or_404(Survey, pk=pk)
         form = SurveyEditForm(request.POST, instance=survey)
+        print(request.POST)
         if form.is_valid():
-            with transaction.atomic():
-                # Save the survey first (this is where you update the survey itself)
-                survey = form.save()
-
-                # Now handle the intermediate SurveyQuestion entities
-                current_question_ids = [int(q_id) for q_id in request.POST.getlist(
-                    'questions')]  # assuming 'questions' is a list of question IDs
-                existing_question_ids = set(
-                    survey.questions.values_list('id', flat=True))  # existing question IDs linked to this survey
-
-                # Find which questions to add (those that are selected but not currently linked)
-                new_question_ids = set(current_question_ids) - existing_question_ids
-                for new_question_id in new_question_ids:
-                    question = Question.objects.get(id=new_question_id)
-                    SurveyQuestion.objects.create(survey=survey, question=question)
-
-                # Find which questions to remove (those that are no longer selected)
-                questions_to_remove = existing_question_ids - set(current_question_ids)
-                for remove_question_id in questions_to_remove:
-                    SurveyQuestion.objects.filter(survey=survey, question_id=remove_question_id).delete()
-
+            form.save(commit=True)
             return redirect(reverse("surveys_all"))
 
         return render(request, self.template_name, {"form": form, "survey": survey})

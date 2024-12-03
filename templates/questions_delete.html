@@ -6,14 +6,11 @@
 </head>
 <body>
 Are you sure you wish to delete?<br>
-<form action="" method="post">
+<form action="{% url 'questions_delete' question.pk %}" method="post">
     {% csrf_token %}
-    <button type="submit">Delete</button>
+    <button type="submit" class="delete-btn">Delete</button>
 </form>
-<p>
-    <a href="{% url 'questions_all' %}">
-        <button>Cancel</button>
-    </a>
-</p>
-</body>
+        <br>
+        <a href="{% url 'questions_all' %}" class="edit-btn">Cancel</a>
+    </body>
 </html>

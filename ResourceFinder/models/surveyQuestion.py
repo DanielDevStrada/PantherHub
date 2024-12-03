@@ -1,6 +1,5 @@
 from django.db import models
-from django.db.models.signals import post_delete
-from django.dispatch import receiver
+
 
 from .base import BaseModel
 
@@ -18,6 +17,4 @@ class SurveyQuestion(BaseModel):
         unique_together = ("surveyID", "questionID")
 
 
-@receiver(post_delete, sender="ResourceFinder.survey")
-def delete_survey_questions(sender, instance, **kwargs):
-    SurveyQuestion.objects.filter(surveyID=instance).delete()
+

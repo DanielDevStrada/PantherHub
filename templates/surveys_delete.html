@@ -6,7 +6,7 @@
 </head>
 <body>
     <h1>Are you sure you want to delete the survey for "{{ survey.resourceName }}"?</h1>
-    <form action="" method="post">
+    <form action="{% url 'surveys_delete' survey.pk %}" method="post">
         {% csrf_token %}
         <button type="submit" class="delete-btn">delete</button>
         <a href="{% url 'surveys_all' %}"><button type="button">Cancel</button></a>
