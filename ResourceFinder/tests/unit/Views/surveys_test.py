@@ -55,7 +55,7 @@ class SurveyViewsTest(TestCase):
 
     def test_get_single_survey(self):
         # arrange
-        url = reverse("survey_detail", kwargs={"pk": self.survey.pk})
+        url = reverse("surveys_detail", kwargs={"pk": self.survey.pk})
 
         # act
         response = self.client.get(url)
@@ -70,7 +70,7 @@ class SurveyViewsTest(TestCase):
 
     def test_get_single_survey_404(self):
         # arrange
-        url = reverse("survey_detail", kwargs={"pk": 999})
+        url = reverse("surveys_detail", kwargs={"pk": 999})
 
         # act
         response = self.client.get(url)
@@ -80,7 +80,7 @@ class SurveyViewsTest(TestCase):
 
     def test_post_survey_with_valid_answers_displays_resources(self):
         # arrange
-        url = reverse("survey_detail", kwargs={"pk": self.survey.pk})
+        url = reverse("surveys_detail", kwargs={"pk": self.survey.pk})
         data = {f"question_{self.question.pk}": "Red"}
 
         # act
@@ -110,7 +110,7 @@ class SurveyViewsTest(TestCase):
 
     def test_post_survey_with_invalid_answers(self):
         # arrange
-        url = reverse("survey_detail", kwargs={"pk": self.survey.pk})
+        url = reverse("surveys_detail", kwargs={"pk": self.survey.pk})
         data = {f"question_{self.question.pk}": "Invalid Answer"}
 
         # act
@@ -129,7 +129,7 @@ class SurveyViewsTest(TestCase):
 
     def test_get_resources_no_exact_match(self):
         # arrange
-        url = reverse("survey_detail", kwargs={"pk": self.survey.pk})
+        url = reverse("surveys_detail", kwargs={"pk": self.survey.pk})
         data = {f"question_{self.question.pk}": "Green"}
 
         # act
@@ -161,7 +161,7 @@ class SurveyViewsTest(TestCase):
         SurveyQuestion.objects.create(
             surveyID=self.survey, questionID=question2, isActive=True
         )
-        url = reverse("survey_detail", kwargs={"pk": self.survey.pk})
+        url = reverse("surveys_detail", kwargs={"pk": self.survey.pk})
         data = {
             f"question_{self.question.pk}": "Red",
             f"question_{question2.pk}": "Red",

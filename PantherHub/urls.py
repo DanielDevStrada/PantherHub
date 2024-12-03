@@ -100,7 +100,7 @@ urlpatterns = [
     path(
         "surveys/<int:pk>/",
         SurveyView.as_view(template_name="surveys.html"),
-        name="survey_detail",
+        name="surveys_detail",
     ),
     path(
         "surveys/create/",
