@@ -1,8 +1,6 @@
 import json
-
 from django import forms
 from django.forms import ModelForm
-
 from ResourceFinder.models.survey import Survey
 
 
