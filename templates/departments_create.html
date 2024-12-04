@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Department</title>
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+    <link rel="stylesheet" href="{% static 'modal.css' %}">
+</head>
+<body>
+    <h1>Create a New Department</h1>
+    <form method="post" action="{% url 'departments_create' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="create-btn">Create</button>
+        <button type="reset" id="cancel-btn" class="cancel-btn">Reset</button>
+    </form>
+</body>
+</html>

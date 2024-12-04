@@ -1,25 +1,23 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Create Survey</title>
+    <link rel="stylesheet" href="{% static 'modal.css' %}">
 </head>
 <body>
-<form action="" method="post">
+<form action="{% url 'surveys_create'%}" method="post">
     {% csrf_token %}
     <table>
         <tr>
             <th>Field Name</th>
             <th>Input</th>
         </tr>
-        {{ survey_form.as_table }}
+        {{ form.as_table }}
     </table>
     <button type="submit" class="create-btn">Create</button>
+    <button type="reset" class="cancel-btn">Reset</button>
 </form>
-<p>
-    <a href="{% url 'surveys_all' %}">
-        <button type="button" class="cancel-btn">Cancel</button>
-    </a>
-</p>
 </body>
 </html>

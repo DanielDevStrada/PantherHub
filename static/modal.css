@@ -1,0 +1,83 @@
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
+    padding: 20px;
+    box-sizing: border-box; /* Include padding in total width/height */
+}
+
+.modal-content {
+    background-color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    margin: 10% auto; /* Adjusted for better vertical positioning */
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--gray);
+    border-radius: 20px;
+    width: 90%; /* Take up most of the screen width on small devices */
+    max-width: 600px; /* Limit maximum width */
+    position: relative;
+    box-sizing: border-box; /* Include padding and border in element's total width/height */
+    overflow: hidden; /* Prevent content overflow */
+}
+
+.modal-dialog {
+    width: 100%;
+    max-width: 100%; /* Ensure it doesn't exceed modal-content width */
+    box-sizing: border-box;
+}
+
+.modal-dialog form input,
+.modal-dialog form textarea,
+.modal-dialog form select {
+    width: 100%; /* Full width for inputs */
+    max-width: 100%; /* Ensure inputs scale properly */
+    margin-bottom: 10px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 32px;
+    color: var(--tomato);
+    padding: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.close:hover,
+.close:focus {
+    background-color: var(--firebrick);
+    transform: scale(1.1); /* Slight hover effect */
+    text-decoration: none;
+}
+
+/* Add media query for smaller screens */
+@media (max-width: 768px) {
+    .modal-content {
+        margin: 5% auto; /* Reduce top margin for smaller screens */
+        padding: 15px; /* Adjust padding */
+    }
+
+    .modal-dialog form input,
+    .modal-dialog form textarea,
+    .modal-dialog form select {
+        font-size: 14px; /* Adjust font size for readability */
+    }
+
+    .close {
+        font-size: 28px; /* Smaller close button */
+    }
+}

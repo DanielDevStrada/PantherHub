@@ -8,6 +8,7 @@
     <title>UWM PantherHub</title>
 	<link rel="icon" type="image/x-icon" href="{% static 'pantherhub-favicon.png' %}">
     <link rel="stylesheet" href="{% static 'homepage.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static 'base.css' %}">
 </head>
 <body>
     <header>
@@ -46,11 +47,17 @@
                     <option value="online">Online</option>
                 </select>
                 <button class="search-btn">Search</button>
-                <a href="{% url 'resources_all' %}">
-                    <button class="search-btn">All Resources</button>
+                <a class="search-btn" href="{% url 'resources_all' %}">
+                    All Resources
                 </a>
-                <a href="{% url 'surveys_all' %}">
-                    <button class="search-btn">All Surveys</button>
+                <a class="search-btn" href="{% url 'departments_all' %}">
+                    All Departments
+                </a>
+                <a class="search-btn" href="{% url 'surveys_all' %}">
+                    All Surveys
+                </a>
+                <a class="search-btn" href="{% url 'questions_all' %}">
+                    All Questions
                 </a>
             </section>
 
@@ -62,7 +69,7 @@
                     <ul>
                         {% for survey in surveys %}
                         <li>
-                            <a href="{% url 'survey_detail' survey.pk %}">Survey {{ survey.surveyID }}</a>
+                            <a href="{% url 'surveys_detail' survey.pk %}">Survey {{ survey.surveyID }}</a>
                         </li>
                         {% empty %}
                         <li>No surveys available at the moment.</li>

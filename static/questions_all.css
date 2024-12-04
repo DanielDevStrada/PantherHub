@@ -1,0 +1,139 @@
+:root {
+    --antiflash-white: #f0f0f0;
+    --jet: #333;
+    --mikado-yellow: #f8bf03;
+    --palegoldenrod: #eee8aa;
+    --white: #fff;
+    --lawngreen: #7cfc00;
+    --limegreen: #32cd32;
+    --darkgray: #a9a9a9;
+    --gray: #808080;
+    --tomato: #ff6347;
+    --red: #ff0000;
+    --firebrick: #b22222;
+    --brown: #a52a2a;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--antiflash-white);
+    margin: 0;
+    padding: 0;
+    min-width: 607px;
+}
+.banner {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: var(--jet);
+}
+.banner a {
+    text-decoration: none;
+}
+.banner img {
+    height: 50px;
+    width: auto;
+}
+.close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 28px;
+    color: var(--darkgray);
+    cursor: pointer;
+}
+.close:hover,
+.close:focus {
+    color: black;
+    cursor: pointer;
+    text-decoration: none;
+}
+.button-container {
+    text-align: center;
+    margin: 20px 0;
+}
+.create-btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--white);
+    background-color: var(--mikado-yellow);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+.create-btn:hover {
+    background-color: var(--lawngreen);
+    transform: scale(1.05);
+}
+.create-btn:active {
+    background-color: var(--limegreen);
+}
+ul {
+    list-style-type: none;
+    max-width: 600px;
+    margin: 0 auto 20px;
+    padding: 0;
+}
+ul li {
+    background-color: white;
+    border: 1px solid var(--white);
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+ul li:hover {
+    background-color: var(--palegoldenrod);
+}
+ul a {
+    text-decoration: none;
+    color: var(--jet);
+    font-weight: bold;
+}
+h1 {
+    font-size: 2rem;
+    text-align: center;
+    margin: 20px 0;
+    color: var(--jet);
+}
+footer {
+    background-color: var(--jet);
+    color: var(--white);
+    text-align: center;
+    padding: 2px 0;
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    font-weight: bold;
+}
+.button-align{
+    display: inline-block;
+    margin-left: auto;
+    gap: 10px;
+}
+.edit-btn {
+    background-color: var(--jet);
+    color: var(--mikado-yellow);
+    padding: 10px 15px;
+    margin-left: 0;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+.edit-btn:hover {
+    background-color: var(--mikado-yellow);
+    color: var(--jet);
+}
+.delete-btn {
+    background-color: var(--red);
+    color: var(--white);
+    padding: 10px 15px;
+    margin-left: 0;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+.delete-btn:hover {
+    background-color: var(--firebrick);
+}

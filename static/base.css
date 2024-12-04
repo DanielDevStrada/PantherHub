@@ -1,0 +1,36 @@
+:root {
+    --antiflash-white: #f0f0f0;
+    --jet: #333;
+    --mikado-yellow: #f8bf03;
+    --white: #fff;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--antiflash-white);
+    color: var(--jet);
+    margin: 0;
+    padding: 0;
+    min-width: 607px;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 2px 0;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    font-weight: bold;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    box-sizing: border-box;
+}
+
