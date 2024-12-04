@@ -1,12 +1,17 @@
 import json
+import os
+import django
 from django.test import TestCase
-from django.core.exceptions import ValidationError
+
+os.environ["DJANGO_SETTINGS_MODULE"] = "PantherHub.settings"
+django.setup()
+
 from ResourceFinder.forms.surveyEditForm import SurveyEditForm
 from ResourceFinder.models.question import Question
 from ResourceFinder.models.survey import Survey
 
 
-class SurveyEditFormTest(TestCase):
+class TestSurveyEditForm(TestCase):
     def setUp(self):
         self.question1 = Question.objects.create(
             questionText="Question 1?",
@@ -17,8 +22,8 @@ class SurveyEditFormTest(TestCase):
         )
         self.question2 = Question.objects.create(
             questionText="Question 2?",
-            replies=json.dumps(["yes", "no"]),
-            resourceAnswers=json.dumps([{"reply": "yes", "bool": True}]),
+            replies=["yes", "no"],
+            resourceAnswers=[{"reply": "yes", "bool": True}],
             questionType="multiple_choice",
             isActive=False
         )
