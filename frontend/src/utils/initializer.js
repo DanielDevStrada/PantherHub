@@ -18,7 +18,3 @@ export function resetModalInstance() {
 document.addEventListener('DOMContentLoaded', () => {
     new Modal('createModal', '.modal-trigger', '.close', '.cancel-btn');
 });
-document.addEventListener('DOMContentLoaded', () => {
-    initializeModal();
-    setupFolderToggle();
-});
