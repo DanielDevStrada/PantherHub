@@ -9,7 +9,7 @@ https://docs.djangoproject.com/en/5.0/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.0/ref/settings/
 """
-
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-qs+dvam1&ly-6*)vf!_#gv+as^799i01@%!6l3zm_2xvcr+o7&"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver"]
+ALLOWED_HOSTS = ["Daniel339.pythonanywhere.com"]
 
 
 # Application definition
@@ -81,6 +81,17 @@ if "test" in sys.argv or "pytest" in sys.argv:
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": ":memory:",
+        }
+    }
+elif os.getenv('DJANGO_PRODUCTION') == 'True':
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': '$PantherHub',
+            'USER': 'Daniel339',
+            'PASSWORD': 'mysqlpassword',
+            'HOST': 'Daniel339.mysql.pythonanywhere-services.com',
+            'PORT': '3306',
         }
     }
 else:
