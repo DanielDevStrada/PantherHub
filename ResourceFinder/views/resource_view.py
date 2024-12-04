@@ -24,25 +24,23 @@ class ResourceView(View):
         )
 
 
-class ResourceUpdateView(View):
+class ResourceEditView(View):
     template_name = "resource_edit.html"
 
     def get(self, request, pk):
         resource_model = get_object_or_404(Resource, pk=pk)
         resource = ResourceModelForm(instance=resource_model)
-        return render(request, self.template_name, {"form": resource})
+        return render(request, self.template_name, {"form": resource, "pk": pk})
 
     def post(self, request, pk):
         resource_model = get_object_or_404(Resource, pk=pk)
-        resource = ResourceModelForm(
-            request.POST, request.FILES, instance=resource_model
-        )
+        resource = ResourceModelForm(request.POST, request.FILES, instance=resource_model)
 
         if resource.is_valid():
             resource.save()
             return redirect("resources_detail", pk=pk)
         else:
-            return render(request, self.template_name, {"form": resource})
+            return render(request, self.template_name, {"form": resource, "pk": pk})
 
 
 class ResourceCreateView(View):

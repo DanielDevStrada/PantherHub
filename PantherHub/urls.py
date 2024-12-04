@@ -24,7 +24,7 @@ from ResourceFinder.views.question_view import (
     QuestionDeleteView,
 )
 from ResourceFinder.views.resource_view import (
-    ResourceUpdateView,
+    ResourceEditView,
     ResourceDeleteView,
     ResourceCreateView,
     AllResourcesView,
@@ -78,7 +78,7 @@ urlpatterns = [
     ),
     path(
         "resources/edit/<int:pk>/",
-        ResourceUpdateView.as_view(template_name="resources_edit.html"),
+        ResourceEditView.as_view(template_name="resources_edit.html"),
         name="resources_edit",
     ),
     path(
