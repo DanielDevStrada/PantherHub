@@ -6,9 +6,9 @@
 </head>
 <body>
 Are you sure you wish to delete?<br>
-<form action="" method="post">
+<form action="{% url 'resources_delete' resource.pk %}" method="post">
     {% csrf_token %}
-    <button type="submit">delete</button>
+    <button type="submit" class="delete-btn">delete</button>
 </form>
 <p>
     <a href="{% url 'resources_detail' resource.pk %}">

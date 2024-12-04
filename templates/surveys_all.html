@@ -4,7 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <title>All Surveys</title>
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+    <link rel="stylesheet" href="{% static 'resources.css' %}">
     <link rel="stylesheet" href="{% static 'surveys_all.css' %}">
+    <link rel="stylesheet" href="{% static 'modal.css' %}">
+
 </head>
 
 <body>
@@ -28,7 +32,11 @@
     </div>
     <ul>
         {% for survey in surveys %}
-        <li><a href="{% url 'surveys_detail' survey.pk %}">Survey {{ survey.surveyID }}</a></li>
+        <li>
+            <a href="{% url 'surveys_detail' survey.pk %}">{{ survey.resourceName }}</a>
+            <button class="edit-btn modal-trigger" data-url="{% url 'surveys_edit' survey.pk %}">Edit</button>
+            <button class="delete-btn modal-trigger" data-url="{% url 'surveys_delete' survey.pk %}">Delete</button>
+        </li>
         {% empty %}
         <li>No surveys available at the moment.</li>
         {% endfor %}
@@ -36,6 +44,6 @@
     <footer>
         <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
     </footer>
-    <script type="module" src="{% static 'pages/surveys_all.js' %}"></script>
+    <script type="module" src="{% static 'utils/initializer.js' %}"></script>
 </body>
 </html>

@@ -107,64 +107,6 @@ footer {
     bottom: 0;
     font-weight: bold;
 }
-.modal {
-    display: none; /* Hidden by default */
-    position: fixed; /* Stay in place */
-    z-index: 1; /* Sit on top */
-    left: 0;
-    top: 0;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    overflow: auto; /* Enable scroll if needed */
-    background-color: rgb(0,0,0); /* Fallback color */
-    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-    padding: 20px;
-}
-.modal-content {
-    background-color: var(--white);
-    display: flex;
-    flex-direction: column;
-    align-content: center;
-    margin: 15% auto;
-    padding: 10px;
-    justify-content: center;
-    align-items: center;
-    border: 2px solid var(--gray);
-    border-radius: 20px;
-    width: 50%;
-    position: relative;
-}
-.cancel-btn {
-    background-color: var(--tomato);
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.3s ease;
-}
-.cancel-btn:hover {
-    background-color: var(--firebrick);
-    transform: scale(1.05);
-}
-.cancel-btn:active {
-    background-color: var(--brown);
-}
-.modal-dialog form input,
-.modal-dialog form textarea,
-.modal-dialog form select {
-    width: 100%;
-    max-width: 400px;
-    margin-bottom: 10px;
-    padding: 10px;
-    box-sizing: border-box;
-}
-.custom-checkbox {
-    display: flex;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 10px;
-}
 .button-align{
     display: inline-block;
     margin-left: auto;

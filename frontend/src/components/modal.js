@@ -1,8 +1,9 @@
 class Modal {
-    constructor(modalId, triggerSelector, closeSelector) {
+    constructor(modalId, triggerSelector, closeSelector, cancelSelector) {
         this.modal = document.getElementById(modalId);
         this.triggers = document.querySelectorAll(triggerSelector);
         this.closeBtn = this.modal.querySelector(closeSelector);
+        this.cancelBtn = this.modal.querySelector(cancelSelector);
 
         this.init();
     }
@@ -19,6 +20,13 @@ class Modal {
             this.close();
         });
 
+         if (this.cancelBtn) {
+            this.cancelBtn.addEventListener('click', (event) => {
+                event.preventDefault();
+                this.close();
+            });
+        }
+
         window.addEventListener('click', (event) => {
             if (event.target === this.modal) {
                 this.close();
@@ -26,7 +34,7 @@ class Modal {
         });
     }
 
-open(url) {
+    open(url) {
         fetch(url)
             .then(response => response.text())
             .then(html => {
@@ -43,9 +51,7 @@ open(url) {
         // Clear modal content
         const modalDialog = this.modal.querySelector('.modal-dialog');
         modalDialog.innerHTML = '';
-
     }
-
 }
 
 export default Modal;

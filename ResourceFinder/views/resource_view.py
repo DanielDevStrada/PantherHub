@@ -29,20 +29,18 @@ class ResourceEditView(View):
 
     def get(self, request, pk):
         resource_model = get_object_or_404(Resource, pk=pk)
-        resource_form = ResourceModelForm(instance=resource_model)
-        return render(request, self.template_name, {"resource_form": resource_form, "resource": resource_model})
+        resource = ResourceModelForm(instance=resource_model)
+        return render(request, self.template_name, {"form": resource, "pk": pk})
 
     def post(self, request, pk):
         resource_model = get_object_or_404(Resource, pk=pk)
-        resource_form = ResourceModelForm(
-            request.POST, request.FILES, instance=resource_model
-        )
+        resource = ResourceModelForm(request.POST, request.FILES, instance=resource_model)
 
-        if resource_form.is_valid():
-            resource_form.save()
+        if resource.is_valid():
+            resource.save()
             return redirect("resources_detail", pk=pk)
         else:
-            return render(request, self.template_name, {"resource_form": resource_form, "resource": resource_model})
+            return render(request, self.template_name, {"form": resource, "pk": pk})
 
 
 class ResourceCreateView(View):
@@ -50,7 +48,7 @@ class ResourceCreateView(View):
 
     def get(self, request):
         resource = ResourceModelForm()
-        return render(request, self.template_name, {"resource_form": resource})
+        return render(request, self.template_name, {"form": resource})
 
     def post(self, request):
         resource = ResourceModelForm(request.POST, request.FILES)
@@ -59,11 +57,11 @@ class ResourceCreateView(View):
             resource = resource.save()
             return redirect("resources_detail", resource.pk)
         else:
-            return render(request, self.template_name, {"resource_form": resource})
+            return render(request, self.template_name, {"form": resource})
 
 
 class ResourceDeleteView(View):
-    template_name = "resource_delete.html"
+    template_name = "resources_delete.html"
 
     def get(self, request, pk):
         resource = get_object_or_404(Resource, pk=pk)

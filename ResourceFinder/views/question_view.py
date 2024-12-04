@@ -1,3 +1,6 @@
+import json
+
+from django.http import JsonResponse
 from django.views import View
 from django.shortcuts import render, redirect, get_object_or_404
 
@@ -27,54 +30,58 @@ class QuestionView(View):
         question = QuestionModelForm(request.POST)
         if question.is_valid():
             question.save()
-            return redirect('questions_all')
-        return render(request, self.template_name, {'question_form': question})
+            return redirect("questions_all")
+        return render(request, self.template_name, {"form": question})
+
 
 class QuestionCreateView(View):
     template_name = "questions_create.html"
 
     def get(self, request):
         question = QuestionModelForm()
-        return render(request, self.template_name, {"question_form": question})
+        return render(request, self.template_name, {"form": question})
 
     def post(self, request):
-        question = QuestionModelForm(request.POST)
-        if question.is_valid():
-            question.save()
-            return redirect("questions_all")
-        else:
-            return render(request, self.template_name, {"question_form": question})
+        form = QuestionModelForm(request.POST)
+        if form.is_valid():
+            form.save()
+        return redirect("questions_all")
 
 
 class QuestionEditView(View):
     template_name = "questions_edit.html"
 
     def get(self, request, pk):
-        question_model = get_object_or_404(Question, pk=pk)
-        question = QuestionModelForm(instance=question_model)
-        return render(request, self.template_name, {"question_form": question})
+        question = get_object_or_404(Question, pk=pk)
+        # Ensure the data is JSON serialized for the form
+        form = QuestionModelForm(initial={
+            "questionText": question.questionText,
+            "replies": ", ".join(question.replies),
+            "resourceAnswers": ", ".join(
+                [f"{item['reply']}: {item['bool']}" for item in question.resourceAnswers]
+            ),
+            "questionType": question.questionType,
+            "isActive": question.isActive,
+        })
+        return render(request, self.template_name, {"form": form, "question": question})
 
     def post(self, request, pk):
-        question_model = get_object_or_404(Question, pk=pk)
-        question = QuestionModelForm(
-            request.POST, request.FILES, instance=question_model
-        )
-
-        if question.is_valid():
+        question = get_object_or_404(Question, pk=pk)
+        form = QuestionModelForm(request.POST, instance=question)
+        if form.is_valid():
+            question.resourceAnswers = form.cleaned_data["resourceAnswers"]
             question.save()
-            return redirect("questions_all")
-        else:
-            return render(request, self.template_name, {"question_form": question})
 
+        return redirect("questions_all")
 
 class QuestionDeleteView(View):
     template_name = "questions_delete.html"
 
     def get(self, request, pk):
-        question = get_object_or_404(Question, pk=pk)
-        return render(request, self.template_name, {"question_form": question})
+        question_model = get_object_or_404(Question, pk=pk)
+        return render(request, self.template_name, {"question": question_model})
 
     def post(self, request, pk):
-        question = get_object_or_404(Question, pk=pk)
-        question.delete()
+        question_model = get_object_or_404(Question, pk=pk)
+        question_model.delete()
         return redirect("questions_all")

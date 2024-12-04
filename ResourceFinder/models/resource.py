@@ -1,12 +1,8 @@
 import hashlib
 import os
 from importlib.resources import Resource
-
 from django.db import models
 from django.dispatch import receiver
-
-from django.forms import ModelForm
-
 from ResourceFinder.models.department import Department
 from .base import BaseModel
 
@@ -14,7 +10,7 @@ from .base import BaseModel
 class Resource(BaseModel):
     resourceID = models.AutoField(primary_key=True)
     resourceName = models.CharField(max_length=255, unique=True)
-    department = models.ForeignKey(Department, null=True, on_delete=models.PROTECT)
+    department = models.ForeignKey(Department, null=True, on_delete=models.CASCADE)
     resourcePhone = models.CharField(max_length=20)
     resourceAddress = models.CharField(max_length=255)
     resourceDescription = models.TextField(max_length=1000, blank=True)

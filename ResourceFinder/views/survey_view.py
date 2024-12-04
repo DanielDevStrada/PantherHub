@@ -1,5 +1,8 @@
+import json
 from django.views import View
+from django.urls import reverse
 from django.shortcuts import render, get_object_or_404, redirect
+from ResourceFinder.forms.surveyEditForm import SurveyEditForm
 from ResourceFinder.models.survey import Survey
 from ResourceFinder.models.question import Question
 from ResourceFinder.models.resource import Resource
@@ -8,20 +11,66 @@ from ResourceFinder.forms.surveyForm import SurveyForm, SurveyCreationForm
 
 
 # pragma: no cover
+def get_resources_from_answers(user_answers):
+    matching_question_ids = set()
+    for field_name, answer in user_answers.items():
+        question_id = int(field_name.split("_")[1])
+        question = Question.objects.get(pk=question_id)
+
+        if isinstance(question.resourceAnswers, str):
+            resource_answers = json.loads(question.resourceAnswers)
+        else:
+            resource_answers = question.resourceAnswers
+
+        for resource_answer in resource_answers:
+            if resource_answer["reply"] == answer and resource_answer["bool"]:
+                matching_question_ids.add(question_id)
+
+    active_survey_questions = SurveyQuestion.objects.filter(
+        questionID_id__in=matching_question_ids, isActive=True
+    )
+
+    # Collect unique resource IDs from active surveys
+    resource_ids = {
+        sq.surveyID.resourceName.pk
+        for sq in active_survey_questions
+        if sq.surveyID.isActive and sq.surveyID.resourceName
+    }
+
+    # Retrieve and return the matching resources
+    resources = Resource.objects.filter(pk__in=resource_ids).distinct()
+    return resources
+
+
 class SurveyView(View):
     template_name = "surveys.html"
 
     def get(self, request, pk):
         survey = get_object_or_404(Survey, pk=pk)
+        survey_questions = SurveyQuestion.objects.filter(surveyID=survey.surveyID)
+        resource_answers = []
+        for survey_question in survey_questions:
+            question = survey_question.questionID  # Access the associated Question
+            if question.resourceAnswers:
+                resource_answers.append({
+                    'questionText': question.questionText,
+                    'resourceAnswers': question.resourceAnswers
+                })
         form = SurveyForm(survey=survey)
-        return render(request, self.template_name, {"survey": survey, "form": form})
+
+        context = {
+            'survey': survey,
+            'resource_answers': resource_answers,
+            'form': form
+        }
+        return render(request, self.template_name, context)
 
     def post(self, request, pk):
         survey = get_object_or_404(Survey, pk=pk)
         form = SurveyForm(survey=survey, data=request.POST)
         if form.is_valid():
             user_answers = form.cleaned_data
-            resources = self.get_resources_from_answers(user_answers)
+            resources = get_resources_from_answers(user_answers)
             return render(
                 request,
                 self.template_name,
@@ -34,60 +83,21 @@ class SurveyView(View):
         else:
             return render(request, self.template_name, {"survey": survey, "form": form})
 
-    def get_resources_from_answers(self, user_answers):
-        question_ids_with_exact_match = set()
-
-        for field_name, answer in user_answers.items():
-            question_id = int(field_name.split("_")[1])
-            question = Question.objects.get(pk=question_id)
-
-            if answer in question.resourceAnswers:
-                question_ids_with_exact_match.add(question_id)
-
-        resource_ids = set()
-        for question_id in question_ids_with_exact_match:
-            survey_questions = SurveyQuestion.objects.filter(questionID_id=question_id)
-            for sq in survey_questions:
-                if sq.surveyID.resourceName:
-                    resource_ids.add(sq.surveyID.resourceName.pk)
-
-        resources = Resource.objects.filter(pk__in=resource_ids)
-        return resources
-
-
-class SurveyEditView(View):
-    template_name = 'survey_edit.html'
-
-    def get(self, request, pk):
-        survey_model = get_object_or_404(Survey, pk=pk)
-        survey_form = SurveyCreationForm(instance=survey_model)
-        return render(request, self.template_name, {'survey_form': survey_form, 'survey': survey_model})
-
-    def post(self, request, pk):
-        survey_model = get_object_or_404(Survey, pk=pk)
-        survey_form = SurveyCreationForm(request.POST, instance=survey_model)
-
-        if survey_form.is_valid():
-            survey_form.save()
-            return redirect('surveys_detail', pk=pk)
-        else:
-            return render(request, self.template_name, {'survey_form': survey_form, 'survey': survey_model})
 
 class SurveyCreateView(View):
     template_name = "surveys_create.html"
 
     def get(self, request):
-        survey = SurveyCreationForm()
-        return render(request, self.template_name, {"survey_form": survey})
+        form = SurveyCreationForm()
+        return render(request, self.template_name, {"form": form})
 
     def post(self, request):
-        survey = SurveyCreationForm(request.POST)
+        form = SurveyCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("surveys_all")
+        return render(request, self.template_name, {"form": form})
 
-        if survey.is_valid():
-            survey = survey.save()
-            return redirect("surveys_detail", survey.pk)
-        else:
-            return render(request, self.template_name, {"survey_form": survey})
 
 class SurveyDeleteView(View):
     template_name = "surveys_delete.html"
@@ -101,6 +111,26 @@ class SurveyDeleteView(View):
         survey.delete()
         return redirect("surveys_all")
 
+
+class SurveyEditView(View):
+    template_name = "surveys_edit.html"
+
+    def get(self, request, pk):
+        survey = get_object_or_404(Survey, pk=pk)
+        form = SurveyEditForm(instance=survey)
+        return render(request, self.template_name, {"form": form, "survey": survey})
+
+    def post(self, request, pk):
+        survey = get_object_or_404(Survey, pk=pk)
+        form = SurveyEditForm(request.POST, instance=survey)
+        print(request.POST)
+        if form.is_valid():
+            form.save(commit=True)
+            return redirect(reverse("surveys_all"))
+
+        return render(request, self.template_name, {"form": form, "survey": survey})
+
+
 class AllSurveysView(View):
     template_name = "surveys_all.html"
 
@@ -113,4 +143,4 @@ class AllSurveysView(View):
         if survey.is_valid():
             survey.save()
             return redirect("surveys_all")
-        return render(request, self.template_name, {"survey_form": survey})
+        return render(request, self.template_name, {"form": survey})

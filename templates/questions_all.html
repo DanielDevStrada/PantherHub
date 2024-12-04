@@ -7,6 +7,8 @@
     <title>All Questions</title>
     <link rel="icon" type="image/x-icon" href="{% static 'pantherhub-favicon.png' %}">
     <link rel="stylesheet" href="{% static 'questions_all.css' %}">
+    <link rel="stylesheet" href="{% static 'modal.css' %}">
+
 </head>
 
 <body>
@@ -34,8 +36,8 @@
         <li>
             <span>{{ question.questionText }}</span>
             <div class="button-align">
-                <a href="{% url 'questions_edit' question.pk %}" class="edit-btn">Edit</a>
-                <a href="{% url 'questions_delete' question.pk %}" class="delete-btn">Delete</a>
+                <button class="edit-btn modal-trigger" data-url="{% url 'questions_edit' question.pk %}">Edit</button>
+                <button class="delete-btn modal-trigger" data-url="{% url 'questions_delete' question.pk %}">Delete</button>
             </div>
         </li>
         {% empty %}
@@ -45,6 +47,6 @@
     <footer>
         <p>&copy; 2024 UWM PantherHub | All Rights Reserved</p>
     </footer>
-    <script type="module" src="{% static 'pages/questions_all.js' %}"></script>
+    <script type="module" src="{% static 'utils/initializer.js' %}"></script>
 </body>
 </html>
