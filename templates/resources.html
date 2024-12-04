@@ -32,7 +32,7 @@
     {% endif %}
     <span class="resource-info">Address: {{ resource.resourceAddress }}</span>
     <p><span class="resource-info">Phone Number: {{ resource.resourcePhone }}</span></p>
-    <p class="resource-description">{{ resource.resourceDescription }}</p>
+    <p class="resource-description">{{ resource.resourceDescription|linebreaks|urlize }}</p>
 </div>
     <div class="similar-container">
         <h2>Similar Resources</h2>
