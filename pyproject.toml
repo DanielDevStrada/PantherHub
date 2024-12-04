@@ -4,6 +4,9 @@ version = "0.1.0"
 description = "Resource Finder: Assisting in connecting Panthers to UWM's services"
 authors = ["Daniel <88170820+SleepingLink1@users.noreply.github.com>"]
 readme = "README.md"
+packages = [{ include = "pantherhub" }]
+
+
 
 [tool.poetry.dependencies]
 python = "^3.10"
