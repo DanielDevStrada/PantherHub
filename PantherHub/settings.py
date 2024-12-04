@@ -143,6 +143,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [
     BASE_DIR / "static",
     BASE_DIR / "frontend/src",
+    BASE_DIR / "staticfiles"
 ]
 
 # Default primary key field type
