@@ -6,7 +6,7 @@
 </head>
 <body>
     <h1>Edit Department</h1>
-    <form method="post" action="">
+    <form action="{% url 'departments_edit' department.pk %}" method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit" class="edit-btn">Save changes</button>
