@@ -32,7 +32,7 @@ Follow the official Poetry installation guide or use the following command:
 Install project dependencies:
 poetry install
 npm install
-pip install -r requirements.txt
+
 
 Activate the virtual environment:
 poetry shell
@@ -49,6 +49,7 @@ python manage.py runserver
 
 Run Tests:
 poetry run pytest
+npm test
 
 Usage
 
